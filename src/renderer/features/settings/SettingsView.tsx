@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Button from '../../components/ui/Button'
 import { useAppStore } from '../../state/useAppStore'
 
@@ -8,6 +9,7 @@ import LanguageSettings from './LanguageSettings'
 import UpdateSettings from './UpdateSettings'
 
 const SettingsView = () => {
+  const { t } = useTranslation()
   const cacheStats = useAppStore((s) => s.cacheStats)
   const assetCacheStats = useAppStore((s) => s.assetCacheStats)
   const saveSettings = useAppStore((s) => s.saveSettings)
@@ -30,9 +32,9 @@ const SettingsView = () => {
   const handleClearPresets = async () => {
     if (
       await openConfirm({
-        title: 'Clear Saved Presets',
-        message: 'Clear all saved presets? This cannot be undone.',
-        confirmText: 'Clear Presets',
+        title: t('settings.dangerZone.clearPresetsTitle'),
+        message: t('settings.dangerZone.clearPresetsMessage'),
+        confirmText: t('settings.dangerZone.clearPresetsButton'),
         danger: true
       })
     ) {
@@ -43,9 +45,9 @@ const SettingsView = () => {
   const handleResetDefaults = async () => {
     if (
       await openConfirm({
-        title: 'Reset Settings',
-        message: 'Reset all settings to default values?',
-        confirmText: 'Reset',
+        title: t('settings.dangerZone.resetSettingsTitle'),
+        message: t('settings.dangerZone.resetSettingsMessage'),
+        confirmText: t('common.reset'),
         danger: true
       })
     ) {
@@ -56,9 +58,9 @@ const SettingsView = () => {
   const handleClearCache = async () => {
     if (
       await openConfirm({
-        title: 'Clear Icon Cache',
-        message: 'Clear the extracted icon cache? Skinforge can restore it from the bundled icon pack.',
-        confirmText: 'Clear Cache',
+        title: t('settings.cache.clearCacheTitle'),
+        message: t('settings.cache.clearCacheMessage'),
+        confirmText: t('settings.cache.clearCache'),
         danger: true
       })
     ) {
@@ -69,9 +71,9 @@ const SettingsView = () => {
   const handleClearAssetCache = async () => {
     if (
       await openConfirm({
-        title: 'Clear Cosmetic Asset Cache',
-        message: 'Remove downloaded Arcana, Persona, and terrain packages? They will be re-downloaded automatically when needed.',
-        confirmText: 'Clear Assets',
+        title: t('settings.cache.clearAssetsTitle'),
+        message: t('settings.cache.clearAssetsMessage'),
+        confirmText: t('settings.cache.clearAssets'),
         danger: true
       })
     ) {
@@ -88,10 +90,8 @@ const SettingsView = () => {
     <section id="tabSettings" className="flex-1 h-full overflow-y-auto p-8">
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
         <div>
-          <h3 className="text-xl font-extrabold text-white">Settings</h3>
-          <p className="text-xs text-slate-400 mt-1">
-            Configure <span data-app-name>Dota 2 SkinForge</span> preferences and Dota 2 path
-          </p>
+          <h3 className="text-xl font-extrabold text-white">{t('settings.title')}</h3>
+          <p className="text-xs text-slate-400 mt-1">{t('settings.subtitle', { appName: 'Dota 2 SkinForge' })}</p>
         </div>
 
         <LanguageSettings />
@@ -102,30 +102,30 @@ const SettingsView = () => {
 
         {/* Assets & Cache */}
         <div className="p-5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-purple-400">Assets & Icon Cache</div>
+          <div className="text-xs font-bold uppercase tracking-wider text-purple-400">{t('settings.cache.section')}</div>
           <div className="flex items-center justify-between gap-4 py-2 border-b border-white/5">
             <div>
-              <div className="text-xs font-semibold text-white">Local Icon Cache</div>
+              <div className="text-xs font-semibold text-white">{t('settings.cache.iconCache')}</div>
               <span id="iconCacheStatsLabel" className="text-[11px] text-slate-400 block mt-0.5">
-                {cacheCount} items cached ({cacheSize})
+                {t('settings.cache.iconCacheStats', { count: cacheCount, size: cacheSize })}
               </span>
             </div>
             <div>
               <Button id="btnClearIconCache" variant="secondary" size="sm" onClick={handleClearCache}>
-                Clear Cache
+                {t('settings.cache.clearCache')}
               </Button>
             </div>
           </div>
           <div className="flex items-center justify-between gap-4 py-2">
             <div>
-              <div className="text-xs font-semibold text-white">Downloaded Cosmetic Assets</div>
+              <div className="text-xs font-semibold text-white">{t('settings.cache.assetCache')}</div>
               <span id="assetCacheStatsLabel" className="text-[11px] text-slate-400 block mt-0.5">
-                {assetCount} {assetCount === 1 ? 'package' : 'packages'} cached ({assetSize})
+                {t('settings.cache.assetCacheStats', { count: assetCount, size: assetSize })}
               </span>
             </div>
             <div>
               <Button id="btnClearAssetCache" variant="secondary" size="sm" disabled={assetCount === 0} onClick={handleClearAssetCache}>
-                Clear Assets
+                {t('settings.cache.clearAssets')}
               </Button>
             </div>
           </div>
@@ -135,20 +135,20 @@ const SettingsView = () => {
 
         {/* Danger Zone */}
         <div className="p-5 rounded-xl bg-rose-500/5 border border-rose-500/20 flex flex-col gap-4">
-          <div className="text-xs font-bold uppercase tracking-wider text-rose-400">Danger Zone</div>
+          <div className="text-xs font-bold uppercase tracking-wider text-rose-400">{t('settings.dangerZone.section')}</div>
           <div className="flex items-center justify-between gap-4 py-2 border-b border-rose-500/10">
-            <div className="text-xs font-semibold text-white">Clear all saved presets</div>
+            <div className="text-xs font-semibold text-white">{t('settings.dangerZone.clearPresetsLabel')}</div>
             <div>
               <Button id="btnClearPresets" variant="danger" size="sm" onClick={handleClearPresets}>
-                Clear Presets
+                {t('settings.dangerZone.clearPresetsButton')}
               </Button>
             </div>
           </div>
           <div className="flex items-center justify-between gap-4 py-2">
-            <div className="text-xs font-semibold text-white">Reset all settings to default</div>
+            <div className="text-xs font-semibold text-white">{t('settings.dangerZone.resetSettingsLabel')}</div>
             <div>
               <Button id="btnResetSettings" variant="danger" size="sm" onClick={handleResetDefaults}>
-                Reset Settings
+                {t('settings.dangerZone.resetSettingsButton')}
               </Button>
             </div>
           </div>
@@ -157,10 +157,10 @@ const SettingsView = () => {
         {/* Save Row */}
         <div className="flex items-center gap-3 pt-2">
           <Button id="btnSaveSettings" variant="primary" onClick={handleSave}>
-            Save Settings
+            {t('settings.saveButton')}
           </Button>
           <span id="settingsSavedMsg" className={`text-xs font-semibold text-emerald-400 ${savedSuccess ? '' : 'hidden'}`}>
-            ✅ Saved!
+            ✅ {t('common.saved')}
           </span>
         </div>
       </div>

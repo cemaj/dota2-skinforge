@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import type { TrackedBugReportItem } from '../../../shared/ipc/bugReportPayloads.types'
 import { BUG_REPORT_LIMITS } from '../../../shared/bugReports'
+import i18n from '../../i18n'
 import type { Screenshot } from './useBugReportDraft'
 
 export function useBugReportHistory(setBusyImage: (busy: boolean) => void) {
@@ -31,9 +32,9 @@ export function useBugReportHistory(setBusyImage: (busy: boolean) => void) {
       const res = await window.skinforge.pickBugScreenshot()
       if (res.ok && res.mime && res.dataBase64)
         setReplyScreenshot({ mime: res.mime, dataBase64: res.dataBase64, sizeBytes: res.sizeBytes ?? 0 })
-      else if (!res.canceled) setReplyError(res.error ?? 'Could not attach that image.')
+      else if (!res.canceled) setReplyError(res.error ?? i18n.t('bugReport.errors.attachImage'))
     } catch (e) {
-      setReplyError(e instanceof Error ? e.message : 'Could not attach that image.')
+      setReplyError(e instanceof Error ? e.message : i18n.t('bugReport.errors.attachImage'))
     } finally {
       setBusyImage(false)
     }
@@ -55,10 +56,10 @@ export function useBugReportHistory(setBusyImage: (busy: boolean) => void) {
         setReplyText('')
         setReplyScreenshot(null)
       } else {
-        setReplyError(res.error ?? 'Could not post your update.')
+        setReplyError(res.error ?? i18n.t('bugReport.errors.postUpdate'))
       }
     } catch (e) {
-      setReplyError(e instanceof Error ? e.message : 'Could not post your update.')
+      setReplyError(e instanceof Error ? e.message : i18n.t('bugReport.errors.postUpdate'))
     } finally {
       setSendingReply(false)
     }

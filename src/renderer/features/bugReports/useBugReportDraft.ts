@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type RefObject } from 'react'
 import { BUG_REPORT_LIMITS, redactSensitive, type BugReportDiagnostics } from '../../../shared/bugReports'
+import i18n from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 
 type ReportPhase = 'editing' | 'sending' | 'sent' | 'duplicate'
@@ -68,7 +69,7 @@ export function useBugReportDraft(
       .catch(() => {
         if (cancelled) return
         setContext(null)
-        setError('Could not load diagnostic information. Please close and reopen this dialog.')
+        setError(i18n.t('bugReport.errors.loadDiagnostics'))
       })
     void loadReports()
     return () => {
@@ -96,9 +97,9 @@ export function useBugReportDraft(
       const res = await window.skinforge.captureBugScreenshot()
       if (el) el.style.visibility = 'visible'
       if (res.ok && res.mime && res.dataBase64) setScreenshot({ mime: res.mime, dataBase64: res.dataBase64, sizeBytes: res.sizeBytes ?? 0 })
-      else setError(res.error ?? 'Could not capture the window.')
+      else setError(res.error ?? i18n.t('bugReport.errors.captureWindow'))
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not capture the window.')
+      setError(e instanceof Error ? e.message : i18n.t('bugReport.errors.captureWindow'))
     } finally {
       if (overlayRef.current) overlayRef.current.style.visibility = 'visible'
       setBusyImage(false)
@@ -111,9 +112,9 @@ export function useBugReportDraft(
     try {
       const res = await window.skinforge.pickBugScreenshot()
       if (res.ok && res.mime && res.dataBase64) setScreenshot({ mime: res.mime, dataBase64: res.dataBase64, sizeBytes: res.sizeBytes ?? 0 })
-      else if (!res.canceled) setError(res.error ?? 'Could not attach that image.')
+      else if (!res.canceled) setError(res.error ?? i18n.t('bugReport.errors.attachImage'))
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not attach that image.')
+      setError(e instanceof Error ? e.message : i18n.t('bugReport.errors.attachImage'))
     } finally {
       setBusyImage(false)
     }
@@ -137,15 +138,15 @@ export function useBugReportDraft(
         setIssueUrl(res.issueUrl)
         setPhase(res.duplicate ? 'duplicate' : 'sent')
         void loadReports()
-        useAppStore.getState().addLog(res.duplicate ? 'Bug report already exists.' : 'Bug report submitted. Thank you!', 'success')
+        useAppStore.getState().addLog(res.duplicate ? i18n.t('logs.bugReportDuplicate') : i18n.t('logs.bugReportSent'), 'success')
       } else {
         setPhase('editing')
-        setError(res.error ?? 'Failed to send the report.')
-        useAppStore.getState().addLog(`Bug report failed: ${res.error ?? 'unknown error'}`, 'error')
+        setError(res.error ?? i18n.t('bugReport.errors.sendReport'))
+        useAppStore.getState().addLog(i18n.t('logs.bugReportFailed', { error: res.error ?? i18n.t('common.unknownError') }), 'error')
       }
     } catch (e) {
       setPhase('editing')
-      setError(e instanceof Error ? e.message : 'Failed to send the report.')
+      setError(e instanceof Error ? e.message : i18n.t('bugReport.errors.sendReport'))
     }
   }
   const previewText = context

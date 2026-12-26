@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next'
 import { isValidModFolder, isValidProxyUrl } from '../../../shared/constants/appConfig'
 import Button from '../../components/ui/Button'
 import ToggleSwitch from '../../components/ui/ToggleSwitch'
 import { useAppStore } from '../../state/useAppStore'
 
 function GameSettingsFields() {
+  const { t } = useTranslation()
   const dotaPath = useAppStore((s) => s.dotaPath)
   const settings = useAppStore((s) => s.settings)
   const updateSettings = useAppStore((s) => s.updateSettings)
@@ -13,26 +15,28 @@ function GameSettingsFields() {
     <>
       {/* Installation */}
       <div className="p-5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-4">
-        <div className="text-xs font-bold uppercase tracking-wider text-purple-400">Dota 2 Installation</div>
+        <div className="text-xs font-bold uppercase tracking-wider text-purple-400">{t('settings.installation.section')}</div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-b border-white/5">
-          <div className="text-xs font-semibold text-white min-w-45">Game Directory</div>
+          <div className="text-xs font-semibold text-white min-w-45">{t('settings.installation.gameDir')}</div>
           <div className="flex-1 flex items-center gap-2.5">
             <code
               id="settingsDotaPath"
+              dir="ltr"
               className="px-3 py-1.5 rounded-lg bg-black/40 border border-white/10 font-mono text-xs text-slate-300 flex-1 truncate"
             >
-              {dotaPath || 'Not detected'}
+              {dotaPath || t('common.notDetected')}
             </code>
             <Button id="btnChangePathSettings" variant="ghost" size="sm" onClick={selectDotaDirectory}>
-              Browse...
+              {t('settings.installation.browse')}
             </Button>
           </div>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2">
-          <div className="text-xs font-semibold text-white min-w-45">Mod Folder Name</div>
+          <div className="text-xs font-semibold text-white min-w-45">{t('settings.installation.modFolder')}</div>
           <div className="flex-1 flex flex-col gap-1">
             <input
               type="text"
+              dir="ltr"
               id="settingsModFolder"
               className="w-full max-w-xs bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-400 outline-none focus:border-purple-500/50"
               value={settings.modFolder}
@@ -46,13 +50,9 @@ function GameSettingsFields() {
               }}
             />
             {settings.modFolder.trim() && !isValidModFolder(settings.modFolder) ? (
-              <span className="text-[11px] text-amber-400">
-                Use 1–64 letters, numbers, hyphens, or underscores (not a core Dota folder). Invalid names fall back to skinforge.
-              </span>
+              <span className="text-[11px] text-amber-400">{t('settings.installation.modFolderInvalid')}</span>
             ) : (
-              <span className="text-[11px] text-slate-400">
-                Folder created inside the game directory. Letters, numbers, hyphens, and underscores only.
-              </span>
+              <span className="text-[11px] text-slate-400">{t('settings.installation.modFolderHint')}</span>
             )}
           </div>
         </div>
@@ -60,11 +60,11 @@ function GameSettingsFields() {
 
       {/* Behavior */}
       <div className="p-5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-4">
-        <div className="text-xs font-bold uppercase tracking-wider text-purple-400">Behavior</div>
+        <div className="text-xs font-bold uppercase tracking-wider text-purple-400">{t('settings.behavior.section')}</div>
         <div className="flex items-center justify-between gap-4 py-2 border-b border-white/5">
           <div>
-            <div className="text-xs font-semibold text-white">Auto-detect game updates</div>
-            <span className="text-[11px] text-slate-400 block mt-0.5">Show banner when Steam resets your mod files</span>
+            <div className="text-xs font-semibold text-white">{t('settings.behavior.autoDetect')}</div>
+            <span className="text-[11px] text-slate-400 block mt-0.5">{t('settings.behavior.autoDetectDesc')}</span>
           </div>
           <div>
             <ToggleSwitch id="settingAutoDetect" checked={settings.autoDetect} onChange={(val) => updateSettings({ autoDetect: val })} />
@@ -72,8 +72,8 @@ function GameSettingsFields() {
         </div>
         <div className="flex items-center justify-between gap-4 py-2 border-b border-white/5">
           <div>
-            <div className="text-xs font-semibold text-white">Launch Dota 2 after applying</div>
-            <span className="text-[11px] text-slate-400 block mt-0.5">Automatically launch Dota 2 once mods are applied</span>
+            <div className="text-xs font-semibold text-white">{t('settings.behavior.launchAfter')}</div>
+            <span className="text-[11px] text-slate-400 block mt-0.5">{t('settings.behavior.launchAfterDesc')}</span>
           </div>
           <div>
             <ToggleSwitch id="settingLaunchAfter" checked={settings.launchAfter} onChange={(val) => updateSettings({ launchAfter: val })} />
@@ -81,8 +81,8 @@ function GameSettingsFields() {
         </div>
         <div className="flex items-center justify-between gap-4 py-2 border-b border-white/5">
           <div>
-            <div className="text-xs font-semibold text-white">Confirm before restore</div>
-            <span className="text-[11px] text-slate-400 block mt-0.5">Ask for confirmation before removing mods</span>
+            <div className="text-xs font-semibold text-white">{t('settings.behavior.confirmRestore')}</div>
+            <span className="text-[11px] text-slate-400 block mt-0.5">{t('settings.behavior.confirmRestoreDesc')}</span>
           </div>
           <div>
             <ToggleSwitch
@@ -94,8 +94,8 @@ function GameSettingsFields() {
         </div>
         <div className="flex items-center justify-between gap-4 py-2">
           <div>
-            <div className="text-xs font-semibold text-white">Auto-check for app updates</div>
-            <span className="text-[11px] text-slate-400 block mt-0.5">Check for new releases of SkinForge at launch</span>
+            <div className="text-xs font-semibold text-white">{t('settings.behavior.autoCheckUpdates')}</div>
+            <span className="text-[11px] text-slate-400 block mt-0.5">{t('settings.behavior.autoCheckUpdatesDesc')}</span>
           </div>
           <div>
             <ToggleSwitch
@@ -109,12 +109,13 @@ function GameSettingsFields() {
 
       {/* Network */}
       <div className="p-5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-4">
-        <div className="text-xs font-bold uppercase tracking-wider text-purple-400">Network</div>
+        <div className="text-xs font-bold uppercase tracking-wider text-purple-400">{t('settings.network.section')}</div>
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 py-2">
-          <div className="text-xs font-semibold text-white min-w-45 pt-1.5">Proxy URL</div>
+          <div className="text-xs font-semibold text-white min-w-45 pt-1.5">{t('settings.network.proxyUrl')}</div>
           <div className="flex-1 flex flex-col gap-1">
             <input
               type="text"
+              dir="ltr"
               id="settingsProxyUrl"
               className="w-full max-w-md bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-400 outline-none focus:border-purple-500/50 font-mono"
               value={settings.proxyUrl ?? ''}
@@ -128,14 +129,9 @@ function GameSettingsFields() {
               }}
             />
             {(settings.proxyUrl ?? '').trim() && !isValidProxyUrl(settings.proxyUrl ?? '') ? (
-              <span className="text-[11px] text-amber-400">
-                Enter a valid proxy URL (http, https, socks4, or socks5, e.g. socks5://127.0.0.1:1080). Leave blank to use your system proxy
-                or VPN.
-              </span>
+              <span className="text-[11px] text-amber-400">{t('settings.network.proxyInvalid')}</span>
             ) : (
-              <span className="text-[11px] text-slate-400">
-                Optional. Leave blank to use your Windows system proxy or VPN. Useful if your ISP blocks or resets asset downloads.
-              </span>
+              <span className="text-[11px] text-slate-400">{t('settings.network.proxyHint')}</span>
             )}
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { Bug, CheckCircle2, ExternalLink } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import { useAppStore } from '../../state/useAppStore'
@@ -11,6 +12,7 @@ import { useBugReportHistory } from './useBugReportHistory'
 type Tab = 'new' | 'history'
 
 const BugReportModal = () => {
+  const { t } = useTranslation()
   const isOpen = useAppStore((s) => s.isBugReportOpen)
   const setOpen = useAppStore((s) => s.setBugReportOpen)
 
@@ -43,10 +45,10 @@ const BugReportModal = () => {
           <span className="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
             <Bug className="size-4.5" />
           </span>
-          Report a Bug
+          {t('bugReport.title')}
         </span>
       }
-      subtitle="Creates a public issue on our GitHub repository."
+      subtitle={t('bugReport.subtitle')}
     >
       <div className="flex items-center gap-1 px-6 pt-3 pb-2 border-b border-white/5 shrink-0">
         <button
@@ -57,7 +59,7 @@ const BugReportModal = () => {
             tab === 'new' ? 'bg-purple-500/20 text-purple-200 border border-purple-500/30' : 'text-slate-400 hover:text-white'
           }`}
         >
-          New Report
+          {t('bugReport.tabNew')}
         </button>
         <button
           type="button"
@@ -70,7 +72,7 @@ const BugReportModal = () => {
             tab === 'history' ? 'bg-purple-500/20 text-purple-200 border border-purple-500/30' : 'text-slate-400 hover:text-white'
           }`}
         >
-          My Reports
+          {t('bugReport.tabHistory')}
           {reports.length > 0 && (
             <span className="px-1.5 py-0.2 rounded-full bg-white/10 text-[10px] text-slate-200">{reports.length}</span>
           )}
@@ -82,16 +84,16 @@ const BugReportModal = () => {
       ) : done ? (
         <div className="p-8 flex flex-col items-center text-center gap-3">
           <CheckCircle2 className="size-12 text-emerald-400" />
-          <h4 className="text-lg font-bold text-white">{phase === 'duplicate' ? 'Already reported' : 'Report sent. Thank you!'}</h4>
+          <h4 className="text-lg font-bold text-white">
+            {phase === 'duplicate' ? t('bugReport.alreadyReportedTitle') : t('bugReport.sentTitle')}
+          </h4>
           <p className="text-sm text-slate-400 max-w-sm">
-            {phase === 'duplicate'
-              ? 'This bug has already been reported, so no new issue was created.'
-              : 'Your report was created as a GitHub issue and will be reviewed.'}
+            {phase === 'duplicate' ? t('bugReport.alreadyReportedBody') : t('bugReport.sentBody')}
           </p>
           <div className="flex flex-wrap justify-center gap-2 mt-2">
             {issueUrl && (
               <Button variant="ghost" onClick={() => window.skinforge.openExternal(issueUrl)}>
-                <ExternalLink className="size-4" /> View issue
+                <ExternalLink className="size-4" /> {t('bugReport.viewIssue')}
               </Button>
             )}
             <Button
@@ -101,9 +103,9 @@ const BugReportModal = () => {
                 void loadReports()
               }}
             >
-              My Reports
+              {t('bugReport.tabHistory')}
             </Button>
-            <Button onClick={() => setOpen(false)}>Close</Button>
+            <Button onClick={() => setOpen(false)}>{t('common.close')}</Button>
           </div>
         </div>
       ) : (

@@ -8,7 +8,7 @@ import { listCategories, listHeroes } from '../../shared/armory/armoryCatalog'
 import { resolveAppSettings, type AppSettings } from '../../shared/settings/appSettings'
 import { detectSystemLanguage } from '../../shared/settings/languages'
 import type { StepProgress } from '../../shared/ipc/payloads.types'
-import { syncDocumentLanguage } from '../i18n'
+import i18n, { syncDocumentLanguage } from '../i18n'
 import { createLoadoutSlice, type LoadoutSlice } from '../features/armory/state/loadoutSlice'
 import { createLogsSlice, type LogsSlice } from './slices/logsSlice'
 import { createNavigationSlice, type NavigationSlice } from './slices/navigationSlice'
@@ -69,7 +69,7 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
             const prevRunning = get().status?.dotaRunning
             set({ status: liveStatus, patchAlertVisible: isPatchReset(liveStatus, get().settings.autoDetect) })
             if (prevRunning && !liveStatus.dotaRunning) {
-              addLog('Dota 2 closed — ready to apply or restore mods.', 'info')
+              addLog(i18n.t('logs.dotaClosed'), 'info')
             }
           })
         }
@@ -119,11 +119,11 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
             .catch(() => {})
         }
 
-        addLog(`Loaded ${heroes.length} heroes from local database.`, 'success')
+        addLog(i18n.t('logs.loadedHeroes', { count: heroes.length }), 'success')
         if (dotaPath) {
-          addLog(`Dota 2 installation identified: ${dotaPath}`, 'info')
+          addLog(i18n.t('logs.dotaIdentified', { path: dotaPath }), 'info')
         } else {
-          addLog('Dota 2 directory not automatically found. Please set it in Settings.', 'warn')
+          addLog(i18n.t('logs.dotaNotFound'), 'warn')
         }
 
         // Check for updates automatically in background if enabled
@@ -135,7 +135,7 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
         }
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err)
-        addLog(`Initialization error: ${msg}`, 'error')
+        addLog(i18n.t('logs.initError', { error: msg }), 'error')
       }
     })()
     return initAppPromise

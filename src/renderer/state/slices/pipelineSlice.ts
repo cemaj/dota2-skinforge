@@ -2,6 +2,7 @@ import type { StateCreator } from 'zustand'
 import { countEquippedSlots } from '../../features/armory/state/loadoutSlots'
 import { countAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
 import type { PipelineStatus, StepProgress } from '../../../shared/ipc/payloads.types'
+import i18n from '../../i18n'
 import type { AppStoreState } from '../useAppStore'
 import { launchDota } from '../../features/launch/state/launchDota'
 import { readJsonStorage, removeStorageKeys, STORAGE_KEYS, writeJsonStorage } from '../storage'
@@ -63,7 +64,7 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
         // Keep stillRunning = true if live check fails.
       }
       if (stillRunning) {
-        await state.openAlert('Dota 2 Is Running', 'Dota 2 is currently running. Please close Dota 2 before applying mods.')
+        await state.openAlert(i18n.t('dialogs.dotaRunningTitle'), i18n.t('dialogs.dotaRunningMessage'))
         return
       }
     }
@@ -73,41 +74,39 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
     const totalSelected = countEquippedSlots(equipped)
     const totalIcons = countAbilityIconOverrides(state.heroAbilityIcons)
     if (totalSelected + totalIcons === 0) {
-      state.addLog('No cosmetics or ability icon overrides are selected.', 'warn')
-      await state.openAlert(
-        'Nothing Selected',
-        'Equip a cosmetic or choose an ability icon before applying mods. Use Restore to remove an installed mod pack.'
-      )
+      state.addLog(i18n.t('logs.nothingSelected'), 'warn')
+      await state.openAlert(i18n.t('dialogs.nothingSelectedTitle'), i18n.t('dialogs.nothingSelectedMessage'))
       return
     }
 
     clearProgressTimer()
-    set({ isBusy: true, canCancel: true, progress: { step: 1, total: 8, message: 'Preparing custom items and VPK package...' } })
-    state.addLog(`Building the mod pack with ${totalSelected} cosmetic slot(s) and ${totalIcons} ability icon override(s)...`, 'info')
+    set({ isBusy: true, canCancel: true, progress: { step: 1, total: 8, message: i18n.t('logs.preparingPack') } })
+    state.addLog(i18n.t('logs.buildingPack', { slots: totalSelected, icons: totalIcons }), 'info')
 
     try {
       const res = await window.skinforge.installMods(state.dotaPath, equipped, state.heroCustomizations, state.heroAbilityIcons)
       if (res?.success) {
         const count = res.patchedCount || 0
         state.addLog(
-          count === 0
-            ? 'Notice: 0 items were matched with the items schema. Please select valid cosmetics.'
-            : `Installed the mod pack with ${count} patched item blocks.`,
+          count === 0 ? i18n.t('logs.zeroItemsMatched') : i18n.t('logs.installedPack', { count }),
           count === 0 ? 'warn' : 'success'
         )
-        set({ progress: { step: 8, total: 8, message: count === 0 ? 'Notice: 0 items applied' : 'Mods installed' } })
+        set({
+          progress: {
+            step: 8,
+            total: 8,
+            message: count === 0 ? i18n.t('logs.zeroItemsApplied') : i18n.t('logs.modsInstalled')
+          }
+        })
 
         const skipped = (res.report?.skipped ?? []).filter((s) => !s.reason?.includes('already provides it'))
         if (skipped.length) {
-          state.addLog(
-            `${skipped.length} selection(s) could not be applied: ` +
-              skipped
-                .slice(0, 4)
-                .map((s) => `${s.hero}/${s.slot}`)
-                .join(', ') +
-              (skipped.length > 4 ? '...' : ''),
-            'warn'
-          )
+          const items =
+            skipped
+              .slice(0, 4)
+              .map((s) => `${s.hero}/${s.slot}`)
+              .join(', ') + (skipped.length > 4 ? '...' : '')
+          state.addLog(i18n.t('logs.skippedSelections', { count: skipped.length, items }), 'warn')
         }
         for (const warning of res.report?.warnings ?? []) state.addLog(warning, 'warn')
 
@@ -120,18 +119,18 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
           void get().launchDota()
         }
       } else if (res?.cancelled) {
-        state.addLog('Apply Mods cancelled.', 'warn')
-        set({ progress: { step: 8, total: 8, message: 'Cancelled' } })
+        state.addLog(i18n.t('logs.applyCancelled'), 'warn')
+        set({ progress: { step: 8, total: 8, message: i18n.t('logs.cancelled') } })
       } else if (res) {
-        const msg = res.error || 'Unknown error'
-        state.addLog(`Installation failed: ${msg}`, 'error')
-        set({ progress: { step: 8, total: 8, message: 'Install failed' } })
-        await state.openAlert('Install Failed', `Failed to apply mods:\n${msg}`)
+        const msg = res.error || i18n.t('common.unknownError')
+        state.addLog(i18n.t('logs.installFailed', { error: msg }), 'error')
+        set({ progress: { step: 8, total: 8, message: i18n.t('logs.installFailedShort') } })
+        await state.openAlert(i18n.t('dialogs.installFailedTitle'), i18n.t('dialogs.installFailedMessage', { error: msg }))
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err)
-      state.addLog(`Installation error: ${msg}`, 'error')
-      await state.openAlert('Install Error', `Failed to apply mods: ${msg}`)
+      state.addLog(i18n.t('logs.installError', { error: msg }), 'error')
+      await state.openAlert(i18n.t('dialogs.installErrorTitle'), i18n.t('dialogs.installErrorMessage', { error: msg }))
     } finally {
       set({ isBusy: false, canCancel: false })
       scheduleProgressReset(get, set)
@@ -141,7 +140,7 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
   cancelInstall: async () => {
     if (!get().canCancel || typeof window.skinforge?.cancelInstall !== 'function') return
     set({ canCancel: false })
-    get().addLog('Cancelling build...', 'warn')
+    get().addLog(i18n.t('logs.cancellingBuild'), 'warn')
     await window.skinforge.cancelInstall().catch(() => false)
   },
 
@@ -151,9 +150,9 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
 
     if (state.settings.confirmRestore) {
       const confirmed = await state.openConfirm({
-        title: 'Restore Game Files',
-        message: 'Restore clean game files? This will deactivate all modded cosmetics.',
-        confirmText: 'Restore',
+        title: i18n.t('dialogs.restoreTitle'),
+        message: i18n.t('dialogs.restoreMessage'),
+        confirmText: i18n.t('topbar.restore'),
         danger: true
       })
       if (!confirmed) {
@@ -162,26 +161,26 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
     }
 
     clearProgressTimer()
-    set({ isBusy: true, progress: { step: 2, total: 10, message: 'Restoring original game configuration...' } })
-    state.addLog('Restoring vanilla Dota 2 game files...', 'info')
+    set({ isBusy: true, progress: { step: 2, total: 10, message: i18n.t('logs.restoringConfig') } })
+    state.addLog(i18n.t('logs.restoringFiles'), 'info')
 
     try {
       const res = await window.skinforge.uninstallMods(state.dotaPath)
       if (res && res.success) {
-        state.addLog('Vanilla restoration complete! Game is now unmodded.', 'success')
-        set({ progress: { step: 10, total: 10, message: 'Restored' } })
+        state.addLog(i18n.t('logs.restoreComplete'), 'success')
+        set({ progress: { step: 10, total: 10, message: i18n.t('logs.restored') } })
         const status = await window.skinforge.checkStatus(state.dotaPath)
         removeStorageKeys(STORAGE_KEYS.lastAppliedSignature)
         set({ status, patchAlertVisible: false, lastAppliedSignature: null })
       } else if (res) {
-        const msg = res.error || 'Unknown error'
-        state.addLog(`Restore failed: ${msg}`, 'error')
-        await state.openAlert('Restore Failed', `Failed to restore:\n${msg}`)
+        const msg = res.error || i18n.t('common.unknownError')
+        state.addLog(i18n.t('logs.restoreFailed', { error: msg }), 'error')
+        await state.openAlert(i18n.t('dialogs.restoreFailedTitle'), i18n.t('dialogs.restoreFailedMessage', { error: msg }))
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err)
-      state.addLog(`Restore error: ${msg}`, 'error')
-      await state.openAlert('Restore Error', `Failed to restore: ${msg}`)
+      state.addLog(i18n.t('logs.restoreError', { error: msg }), 'error')
+      await state.openAlert(i18n.t('dialogs.restoreErrorTitle'), i18n.t('dialogs.restoreErrorMessage', { error: msg }))
     } finally {
       set({ isBusy: false })
       scheduleProgressReset(get, set)
@@ -190,13 +189,13 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
 
   refreshStatus: async () => {
     if (!window.skinforge || typeof window.skinforge.checkStatus !== 'function') return
-    get().addLog('Refreshing status...', 'info')
+    get().addLog(i18n.t('logs.refreshingStatus'), 'info')
     try {
       const status = await window.skinforge.checkStatus(get().dotaPath)
       set({ status, patchAlertVisible: isPatchReset(status, get().settings.autoDetect) })
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err)
-      get().addLog(`Status refresh failed: ${msg}`, 'error')
+      get().addLog(i18n.t('logs.statusRefreshFailed', { error: msg }), 'error')
     }
   },
 

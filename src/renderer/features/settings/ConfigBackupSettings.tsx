@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { resolveAppSettings } from '../../../shared/settings/appSettings'
 import { BACKUP_STORAGE_KEYS, buildConfigBackup, parseConfigBackup, type BackupStorageKey } from '../../../shared/settings/configBackup'
 import Button from '../../components/ui/Button'
@@ -6,6 +7,7 @@ import { removeStorageKeys, STORAGE_KEYS, writeJsonStorage } from '../../state/s
 import { useAppStore } from '../../state/useAppStore'
 
 const ConfigBackupSettings = () => {
+  const { t } = useTranslation()
   const settings = useAppStore((s) => s.settings)
   const dotaPath = useAppStore((s) => s.dotaPath)
   const updateSettings = useAppStore((s) => s.updateSettings)
@@ -40,8 +42,8 @@ const ConfigBackupSettings = () => {
     link.download = `skinforge-config-${date}.json`
     link.click()
     URL.revokeObjectURL(url)
-    addLog(`Exported configuration backup (skinforge-config-${date}.json).`, 'success')
-    showFeedback('success', 'Configuration exported!')
+    addLog(t('logs.exportedBackup', { filename: `skinforge-config-${date}.json` }), 'success')
+    showFeedback('success', t('settings.backup.exportedFeedback'))
   }
 
   const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -52,24 +54,24 @@ const ConfigBackupSettings = () => {
     const text = await file.text()
     const parsed = parseConfigBackup(text)
     if (!parsed.ok) {
-      addLog(`Config import failed: ${parsed.error}`, 'error')
+      addLog(t('logs.importBackupFailed', { error: parsed.error }), 'error')
       showFeedback('error', parsed.error)
       return
     }
 
     const { backup, summary } = parsed
     const parts = [
-      `${summary.equippedHeroes} equipped hero(es)`,
-      `${summary.presets} full preset(s)`,
-      `${summary.heroPresets} hero preset(s)`,
-      `${summary.favorites} favorite(s)`
+      t('settings.backup.partHeroes', { count: summary.equippedHeroes }),
+      t('settings.backup.partPresets', { count: summary.presets }),
+      t('settings.backup.partHeroPresets', { count: summary.heroPresets }),
+      t('settings.backup.partFavorites', { count: summary.favorites })
     ]
-    if (summary.hasSettings) parts.push('app settings')
+    if (summary.hasSettings) parts.push(t('settings.backup.partSettings'))
 
     const confirmed = await openConfirm({
-      title: 'Import Configuration Backup',
-      message: `Restore ${parts.join(', ')}? Your current loadouts and presets will be replaced.`,
-      confirmText: 'Import & Reload'
+      title: t('settings.backup.importTitle'),
+      message: t('settings.backup.importMessage', { parts: parts.join(', ') }),
+      confirmText: t('settings.backup.importConfirm')
     })
     if (!confirmed) return
 
@@ -82,24 +84,26 @@ const ConfigBackupSettings = () => {
 
     if (backup.settings) {
       // Preserve this machine's detected Dota 2 path when present so cross-PC transfers keep working.
-      const merged = resolveAppSettings({ ...backup.settings, dotaPath: dotaPath || backup.settings.dotaPath || '' }, dotaPath)
+      const merged = resolveAppSettings(
+        { ...backup.settings, dotaPath: dotaPath || backup.settings.dotaPath || '' },
+        dotaPath,
+        settings.language
+      )
       updateSettings(merged, { persist: false })
       await saveSettings()
     }
 
-    addLog('Imported configuration backup. Reloading app...', 'success')
+    addLog(t('logs.importedBackup'), 'success')
     window.location.reload()
   }
 
   return (
     <div className="p-5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-4">
-      <div className="text-xs font-bold uppercase tracking-wider text-purple-400">Config Backup & Transfer</div>
+      <div className="text-xs font-bold uppercase tracking-wider text-purple-400">{t('settings.backup.section')}</div>
       <div className="flex items-center justify-between gap-4 py-1">
         <div>
-          <div className="text-xs font-semibold text-white">Export or Import Configuration</div>
-          <span className="text-[11px] text-slate-400 block mt-0.5">
-            Save or transfer your equipped loadouts, presets, styles, ability icons, favorites, and settings as a JSON file.
-          </span>
+          <div className="text-xs font-semibold text-white">{t('settings.backup.title')}</div>
+          <span className="text-[11px] text-slate-400 block mt-0.5">{t('settings.backup.description')}</span>
           {feedback && (
             <span className={`text-[11px] font-semibold block mt-1.5 ${feedback.kind === 'error' ? 'text-rose-400' : 'text-emerald-400'}`}>
               {feedback.text}
@@ -115,10 +119,10 @@ const ConfigBackupSettings = () => {
             onChange={(e) => void handleImportFile(e)}
           />
           <Button id="btnExportConfig" variant="secondary" size="sm" onClick={handleExport}>
-            Export Config
+            {t('settings.backup.exportButton')}
           </Button>
           <Button id="btnImportConfig" variant="secondary" size="sm" onClick={() => fileInputRef.current?.click()}>
-            Import Config
+            {t('settings.backup.importButton')}
           </Button>
         </div>
       </div>

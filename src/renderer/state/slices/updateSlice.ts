@@ -1,5 +1,6 @@
 import type { StateCreator } from 'zustand'
 import type { ReleaseNotesInfo, UpdateDownloadProgress, UpdateInfo } from '../../../shared/ipc/updatePayloads.types'
+import i18n from '../../i18n'
 import type { AppStoreState } from '../useAppStore'
 
 type WhatsNewInfo = ReleaseNotesInfo & { loading?: boolean }
@@ -65,7 +66,7 @@ export const createUpdateSlice: StateCreator<AppStoreState, [], [], UpdateSlice>
 
     set({ updateStatus: 'checking' })
     if (manual) {
-      get().addLog('Checking for updates...', 'info')
+      get().addLog(i18n.t('logs.checkingUpdates'), 'info')
     }
 
     try {
@@ -73,25 +74,25 @@ export const createUpdateSlice: StateCreator<AppStoreState, [], [], UpdateSlice>
       if (info.error) {
         set({ updateStatus: 'error', updateInfo: info })
         if (manual) {
-          get().addLog(`Update check failed: ${info.error}`, 'error')
+          get().addLog(i18n.t('logs.updateCheckFailed', { error: info.error }), 'error')
         }
         return
       }
 
       if (info.updateAvailable) {
         set({ updateStatus: 'available', updateInfo: info, isUpdateModalOpen: manual || !get().isWhatsNewOpen })
-        get().addLog(`A new version of SkinForge is available: ${info.displayVersion}!`, 'success')
+        get().addLog(i18n.t('logs.updateAvailable', { version: info.displayVersion ?? '' }), 'success')
       } else {
         set({ updateStatus: 'up-to-date', updateInfo: info })
         if (manual) {
-          get().addLog(`SkinForge is up to date (${info.currentVersion || 'current'}).`, 'info')
+          get().addLog(i18n.t('logs.upToDate', { version: info.currentVersion || 'current' }), 'info')
         }
       }
     } catch (err: unknown) {
       const errMsg = err instanceof Error ? err.message : String(err)
       set({ updateStatus: 'error' })
       if (manual) {
-        get().addLog(`Update check error: ${errMsg}`, 'error')
+        get().addLog(i18n.t('logs.updateCheckError', { error: errMsg }), 'error')
       }
     }
   },
@@ -101,7 +102,7 @@ export const createUpdateSlice: StateCreator<AppStoreState, [], [], UpdateSlice>
     if (get().updateStatus === 'downloading') return
 
     set({ updateStatus: 'downloading', updateProgress: null, downloadedUpdateSha256: null })
-    get().addLog(`Downloading update: ${filename}...`, 'info')
+    get().addLog(i18n.t('logs.downloadingUpdate', { filename }), 'info')
 
     let cleanup: (() => void) | undefined
     if (typeof window.skinforge.onUpdateProgress === 'function') {
@@ -120,16 +121,16 @@ export const createUpdateSlice: StateCreator<AppStoreState, [], [], UpdateSlice>
           downloadedUpdatePath: res.filePath,
           downloadedUpdateSha256: res.sha256
         })
-        get().addLog(`Update downloaded and integrity verified (SHA-256: ${res.sha256.slice(0, 12)}...)`, 'success')
+        get().addLog(i18n.t('logs.updateDownloaded', { hash: res.sha256.slice(0, 12) }), 'success')
       } else {
         set({ updateStatus: 'error' })
-        get().addLog(`Failed to download update: ${res?.error || 'Unknown error'}`, 'error')
+        get().addLog(i18n.t('logs.updateDownloadFailed', { error: res?.error || i18n.t('common.unknownError') }), 'error')
       }
     } catch (err: unknown) {
       if (cleanup) cleanup()
       const msg = err instanceof Error ? err.message : String(err)
       set({ updateStatus: 'error' })
-      get().addLog(`Download failed: ${msg}`, 'error')
+      get().addLog(i18n.t('logs.downloadFailed', { error: msg }), 'error')
     }
   },
 
@@ -138,18 +139,18 @@ export const createUpdateSlice: StateCreator<AppStoreState, [], [], UpdateSlice>
     if (isInstallingUpdate || !downloadedUpdatePath || !window.skinforge || typeof window.skinforge.installUpdate !== 'function') return
 
     isInstallingUpdate = true
-    get().addLog('Launching verified update installer...', 'info')
+    get().addLog(i18n.t('logs.launchingInstaller'), 'info')
     try {
       const res = await window.skinforge.installUpdate({
         filePath: downloadedUpdatePath,
         expectedSha256: downloadedUpdateSha256 || undefined
       })
       if (res && !res.ok) {
-        get().addLog(`Failed to launch update: ${res.error || 'Unknown error'}`, 'error')
+        get().addLog(i18n.t('logs.launchUpdateFailed', { error: res.error || i18n.t('common.unknownError') }), 'error')
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err)
-      get().addLog(`Failed to launch update: ${msg}`, 'error')
+      get().addLog(i18n.t('logs.launchUpdateFailed', { error: msg }), 'error')
     } finally {
       isInstallingUpdate = false
     }

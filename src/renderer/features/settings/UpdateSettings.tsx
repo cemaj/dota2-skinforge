@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next'
 import { APP_CONFIG } from '../../../shared/constants/appConfig'
 import Button from '../../components/ui/Button'
 import { useAppStore } from '../../state/useAppStore'
 
 function UpdateSettings() {
+  const { t } = useTranslation()
   const checkForUpdates = useAppStore((s) => s.checkForUpdates)
   const updateStatus = useAppStore((s) => s.updateStatus)
   const updateInfo = useAppStore((s) => s.updateInfo)
@@ -11,41 +13,45 @@ function UpdateSettings() {
 
   return (
     <div className="p-5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-4">
-      <div className="text-xs font-bold uppercase tracking-wider text-purple-400">Application Updates</div>
+      <div className="text-xs font-bold uppercase tracking-wider text-purple-400">{t('settings.updates.section')}</div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2">
         <div>
           <div className="text-xs font-semibold text-white flex items-center gap-2">
-            <span>SkinForge Version</span>
-            <span className="font-mono text-purple-300 font-bold">{appInfo?.displayVersion || APP_CONFIG.displayVersion}</span>
+            <span>{t('settings.updates.versionLabel')}</span>
+            <span dir="ltr" className="font-mono text-purple-300 font-bold">
+              {appInfo?.displayVersion || APP_CONFIG.displayVersion}
+            </span>
             {updateStatus === 'up-to-date' && (
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold">
-                Up to date
+                {t('settings.updates.upToDate')}
               </span>
             )}
             {(updateStatus === 'available' || updateStatus === 'downloaded') && updateInfo?.displayVersion && (
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 font-semibold">
-                {updateStatus === 'downloaded' ? `Ready: ${updateInfo.displayVersion}` : `New: ${updateInfo.displayVersion}`}
+                {updateStatus === 'downloaded'
+                  ? t('settings.updates.readyBadge', { version: updateInfo.displayVersion })
+                  : t('settings.updates.newBadge', { version: updateInfo.displayVersion })}
               </span>
             )}
           </div>
           <span className="text-[11px] text-slate-400 block mt-0.5">
             {updateStatus === 'checking'
-              ? 'Checking GitHub for new releases...'
+              ? t('settings.updates.statusChecking')
               : updateStatus === 'downloading'
-                ? 'Downloading update...'
+                ? t('settings.updates.statusDownloading')
                 : updateStatus === 'downloaded'
-                  ? `Update ${updateInfo?.displayVersion ?? ''} is downloaded and ready to install.`
+                  ? t('settings.updates.statusDownloaded', { version: updateInfo?.displayVersion ?? '' })
                   : updateStatus === 'available'
-                    ? `A newer version (${updateInfo?.displayVersion}) is ready to download.`
+                    ? t('settings.updates.statusAvailable', { version: updateInfo?.displayVersion ?? '' })
                     : updateStatus === 'error'
-                      ? 'Could not connect to GitHub releases.'
-                      : 'Checks the official GitHub repository for new releases.'}
+                      ? t('settings.updates.statusError')
+                      : t('settings.updates.statusIdle')}
           </span>
         </div>
         <div className="flex items-center gap-2">
           {(updateStatus === 'available' || updateStatus === 'downloaded') && (
             <Button id="btnViewUpdate" variant="primary" size="sm" onClick={() => setUpdateModalOpen(true)}>
-              {updateStatus === 'downloaded' ? 'Install Update' : 'View Update'}
+              {updateStatus === 'downloaded' ? t('settings.updates.installUpdate') : t('settings.updates.viewUpdate')}
             </Button>
           )}
           <Button
@@ -55,7 +61,7 @@ function UpdateSettings() {
             onClick={() => checkForUpdates(true)}
             disabled={updateStatus === 'checking' || updateStatus === 'downloading'}
           >
-            {updateStatus === 'checking' ? 'Checking...' : 'Check for Updates'}
+            {updateStatus === 'checking' ? t('common.checking') : t('settings.updates.checkForUpdates')}
           </Button>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { ExternalLink, Sparkles } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import ReleaseNotesMarkdown from '../../components/ui/ReleaseNotesMarkdown'
 import { useAppStore } from '../../state/useAppStore'
 
 const WhatsNewModal = () => {
+  const { t } = useTranslation()
   const isOpen = useAppStore((s) => s.isWhatsNewOpen)
   const info = useAppStore((s) => s.whatsNewInfo)
   const dismiss = useAppStore((s) => s.dismissWhatsNew)
@@ -23,10 +25,10 @@ const WhatsNewModal = () => {
       title={
         <span className="flex items-center gap-2">
           <Sparkles className="size-4 text-purple-300" />
-          What&apos;s new in v{info.version}?
+          {t('updates.whatsNew.title', { version: info.version })}
         </span>
       }
-      subtitle="Thanks for updating Dota 2 SkinForge. Here are the latest changes."
+      subtitle={t('updates.whatsNew.subtitle')}
     >
       <div className="p-6 flex flex-col gap-5">
         {info.releaseNotes ? (
@@ -35,11 +37,7 @@ const WhatsNewModal = () => {
           </ReleaseNotesMarkdown>
         ) : (
           <div className="rounded-xl bg-purple-500/10 border border-purple-500/20 p-4 text-sm text-slate-300 leading-relaxed">
-            {info.loading
-              ? 'Loading release notes…'
-              : info.error
-                ? 'Release notes could not be loaded right now. You can check this version’s release page for details.'
-                : 'This update includes fixes and improvements. More updates are on the way.'}
+            {info.loading ? t('updates.whatsNew.loading') : info.error ? t('updates.whatsNew.loadError') : t('updates.whatsNew.fallback')}
           </div>
         )}
 
@@ -50,13 +48,13 @@ const WhatsNewModal = () => {
               onClick={openReleasePage}
               className="text-xs text-purple-300 hover:text-purple-200 inline-flex items-center gap-1.5 cursor-pointer"
             >
-              View release page <ExternalLink className="size-3" />
+              {t('updates.whatsNew.viewReleasePage')} <ExternalLink className="size-3" />
             </button>
           ) : (
             <span />
           )}
           <Button variant="primary" onClick={() => void dismiss()}>
-            Let&apos;s go
+            {t('updates.whatsNew.letsGo')}
           </Button>
         </div>
       </div>
