@@ -77,6 +77,10 @@ export async function handleRequest(request: Request, env: Env, deps: Deps = {})
   if (!validated.ok) return json({ ok: false, code: 'invalid', error: validated.error }, 400)
   const report = validated.value
 
+  if (report.diagnostics.appRepo && report.diagnostics.appRepo.toLowerCase() !== env.GITHUB_REPO.toLowerCase()) {
+    return json({ ok: false, code: 'invalid', error: 'This build is from a fork — please report bugs to the fork repository.' }, 403)
+  }
+
   const fingerprint = await computeFingerprint(report.title, report.description)
   const known = await env.STATE.get(`fp:${fingerprint}`)
   if (known) {

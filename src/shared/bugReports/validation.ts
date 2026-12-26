@@ -58,6 +58,10 @@ function cleanDiagnostics(raw: unknown): BugReportDiagnostics {
     locale: s('locale'),
     totalMemoryMB: Number.isFinite(d.totalMemoryMB) ? Math.max(0, Math.round(d.totalMemoryMB as number)) : 0
   }
+  if (typeof d.appRepo === 'string') {
+    const repo = cleanText(d.appRepo, BUG_REPORT_LIMITS.diagnosticValueMax).replace(/\n/g, ' ')
+    if (repo) out.appRepo = repo
+  }
   if (typeof d.activeTab === 'string') out.activeTab = s('activeTab')
   if (typeof d.dotaFound === 'boolean') out.dotaFound = d.dotaFound
   if (typeof d.modsInstalled === 'boolean') out.modsInstalled = d.modsInstalled

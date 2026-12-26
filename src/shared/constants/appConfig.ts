@@ -12,7 +12,8 @@ export interface AppConfig {
   cdnUrl: string
   /**
    * HTTPS endpoint of the bug-report relay (`workers/bug-report`). Public by design: it holds no
-   * secret. Leave empty until the Worker is deployed; the in-app form then reports "not configured".
+   * secret. Forks should point `githubRepo` to their own repo and either deploy their own Worker
+   * or leave `bugReportUrl` empty so fork reports are not sent upstream.
    */
   bugReportUrl: string
 }

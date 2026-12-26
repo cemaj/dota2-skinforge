@@ -89,3 +89,26 @@ test('worker: screenshot is validated by magic bytes and linked from the issue',
   assert.ok(puts[0].endsWith('.png'))
   assert.ok(String(JSON.parse(String(calls[0].init.body)).body).includes(`https://img.test/${puts[0]}`))
 })
+
+test('worker: rejects reports whose appRepo points to a different fork repository', async () => {
+  const env: Env = { GITHUB_TOKEN: 't', GITHUB_REPO: 'javadag/dota2-skinforge', STATE: new MemKV() }
+  const calls: { url: string; init: RequestInit }[] = []
+  const deps = { fetchImpl: githubFetch(calls), now: () => 99 }
+
+  const base = validBody()
+  const forkRes = await handleRequest(
+    workerRequest({ ...base, diagnostics: { ...base.diagnostics, appRepo: 'other/dota2-skinforge' } }, '6.6.6.6'),
+    env,
+    deps
+  )
+  assert.equal(forkRes.status, 403)
+  assert.equal(calls.length, 0)
+
+  const officialRes = await handleRequest(
+    workerRequest({ ...base, diagnostics: { ...base.diagnostics, appRepo: 'Javadag/Dota2-SkinForge' } }, '7.7.7.7'),
+    env,
+    deps
+  )
+  assert.equal(officialRes.status, 201)
+  assert.equal(calls.length, 1)
+})

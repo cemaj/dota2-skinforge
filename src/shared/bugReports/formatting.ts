@@ -50,6 +50,7 @@ export function buildIssueBody(payload: BugReportPayload, screenshotUrl?: string
         `| | |`,
         `|---|---|`,
         `| App | ${d.appName} ${d.appVersion}${d.packaged ? '' : ' (dev build)'} |`,
+        d.appRepo ? `| Repository | ${d.appRepo} |` : '',
         `| OS | ${d.platform} ${d.osRelease} (${d.arch}) |`,
         `| Electron / Chrome / Node | ${d.electron} / ${d.chrome} / ${d.node} |`,
         `| Locale | ${d.locale} |`,

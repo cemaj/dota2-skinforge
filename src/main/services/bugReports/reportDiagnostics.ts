@@ -51,6 +51,7 @@ export function getCapturedErrors(): string {
 export interface DiagnosticsInput {
   appName: string
   appVersion: string
+  appRepo?: string
   packaged: boolean
   locale: string
   activeTab?: string
@@ -62,6 +63,7 @@ export function collectDiagnostics(input: DiagnosticsInput): BugReportDiagnostic
   return {
     appName: input.appName,
     appVersion: input.appVersion,
+    appRepo: input.appRepo,
     packaged: input.packaged,
     platform: os.platform(),
     osRelease: os.release(),

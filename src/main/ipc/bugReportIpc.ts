@@ -30,6 +30,7 @@ export function registerBugReportIpc(getMainWindow: () => BrowserWindow | null) 
     const diagnostics: BugReportDiagnostics = collectDiagnostics({
       appName: APP_CONFIG.name,
       appVersion: getRuntimeAppVersion(),
+      appRepo: APP_CONFIG.githubRepo,
       packaged: app.isPackaged,
       locale: app.getLocale(),
       activeTab: input?.activeTab,

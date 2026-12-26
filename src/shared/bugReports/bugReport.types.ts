@@ -4,6 +4,8 @@ export type ScreenshotMime = 'image/png' | 'image/jpeg' | 'image/webp'
 export interface BugReportDiagnostics {
   appName: string
   appVersion: string
+  /** `owner/repo` the build targets; lets the relay reject reports from forks pointing at another repo. */
+  appRepo?: string
   packaged: boolean
   platform: string
   osRelease: string
