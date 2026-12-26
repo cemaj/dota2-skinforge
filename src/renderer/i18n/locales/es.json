@@ -115,13 +115,13 @@
     "noMatchingEntries": "No hay resultados coincidentes.",
     "attributes": {
       "all": "TODO",
-      "str": "FUE",
+      "str": "STR",
       "agi": "AGI",
       "int": "INT",
       "uni": "UNI",
-      "strength": "Fuerza",
-      "agility": "Agilidad",
-      "intelligence": "Inteligencia",
+      "strength": "Strength",
+      "agility": "Agility",
+      "intelligence": "Intelligence",
       "universal": "Universal"
     },
     "sidebar": {

@@ -115,14 +115,14 @@
     "noMatchingEntries": "لا توجد نتائج مطابقة.",
     "attributes": {
       "all": "الكل",
-      "str": "قوة",
-      "agi": "رشاقة",
-      "int": "ذكاء",
-      "uni": "شامل",
-      "strength": "القوة",
-      "agility": "الرشاقة",
-      "intelligence": "الذكاء",
-      "universal": "شامل"
+      "str": "STR",
+      "agi": "AGI",
+      "int": "INT",
+      "uni": "UNI",
+      "strength": "Strength",
+      "agility": "Agility",
+      "intelligence": "Intelligence",
+      "universal": "Universal"
     },
     "sidebar": {
       "global": "عام",

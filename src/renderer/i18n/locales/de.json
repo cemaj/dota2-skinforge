@@ -116,12 +116,12 @@
     "attributes": {
       "all": "ALLE",
       "str": "STR",
-      "agi": "GES",
+      "agi": "AGI",
       "int": "INT",
       "uni": "UNI",
-      "strength": "Stärke",
-      "agility": "Beweglichkeit",
-      "intelligence": "Intelligenz",
+      "strength": "Strength",
+      "agility": "Agility",
+      "intelligence": "Intelligence",
       "universal": "Universal"
     },
     "sidebar": {

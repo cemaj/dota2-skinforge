@@ -115,14 +115,14 @@
     "noMatchingEntries": "Ничего не найдено.",
     "attributes": {
       "all": "ВСЕ",
-      "str": "СИЛ",
-      "agi": "ЛОВ",
-      "int": "ИНТ",
-      "uni": "УНИ",
-      "strength": "Сила",
-      "agility": "Ловкость",
-      "intelligence": "Интеллект",
-      "universal": "Универсальный"
+      "str": "STR",
+      "agi": "AGI",
+      "int": "INT",
+      "uni": "UNI",
+      "strength": "Strength",
+      "agility": "Agility",
+      "intelligence": "Intelligence",
+      "universal": "Universal"
     },
     "sidebar": {
       "global": "Глобальные",

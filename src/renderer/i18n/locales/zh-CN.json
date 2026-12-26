@@ -115,14 +115,14 @@
     "noMatchingEntries": "没有匹配的条目。",
     "attributes": {
       "all": "全部",
-      "str": "力量",
-      "agi": "敏捷",
-      "int": "智力",
-      "uni": "全才",
-      "strength": "力量",
-      "agility": "敏捷",
-      "intelligence": "智力",
-      "universal": "全才"
+      "str": "STR",
+      "agi": "AGI",
+      "int": "INT",
+      "uni": "UNI",
+      "strength": "Strength",
+      "agility": "Agility",
+      "intelligence": "Intelligence",
+      "universal": "Universal"
     },
     "sidebar": {
       "global": "全局",
