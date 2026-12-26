@@ -9,6 +9,7 @@ import fs from 'fs'
 import path from 'path'
 import { APP_CONFIG, normalizeProxyUrl, sanitizeModFolder } from '../../../shared/constants/appConfig'
 import type { AppSettingsPayload } from '../../../shared/settings/appSettings'
+import { isSupportedLanguage } from '../../../shared/settings/languages'
 import { getElectronApp, getSettingsFilePath } from './appPaths'
 
 export function readStoredSettings(): AppSettingsPayload {
@@ -34,6 +35,9 @@ export function writeStoredSettings(settings: AppSettingsPayload): void {
   }
   if (typeof next.proxyUrl === 'string') {
     next.proxyUrl = normalizeProxyUrl(next.proxyUrl) ?? ''
+  }
+  if (next.language !== undefined && !isSupportedLanguage(next.language)) {
+    next.language = 'en'
   }
   fs.mkdirSync(path.dirname(file), { recursive: true })
   fs.writeFileSync(file, JSON.stringify(next, null, 2), 'utf-8')
