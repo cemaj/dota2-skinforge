@@ -1,33 +1,32 @@
 import { Play } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import Button from '../../components/ui/Button'
 import { buildLaunchArgsString, DEFAULT_LAUNCH_OPTIONS, type LaunchOptionsSettings } from '../../../shared/settings/launchOptions'
+import Button from '../../components/ui/Button'
 import { useAppStore } from '../../state/useAppStore'
+
+type BooleanLaunchOptionKey = 'novid' | 'map' | 'high' | 'console' | 'nojoy' | 'dx11'
+
+const LAUNCH_FLAG_CARDS: ReadonlyArray<{ key: BooleanLaunchOptionKey; id: string; flag: string }> = [
+  { key: 'novid', id: 'twNovid', flag: '-novid' },
+  { key: 'map', id: 'twMap', flag: '-map dota' },
+  { key: 'high', id: 'twHigh', flag: '-high' },
+  { key: 'console', id: 'twConsole', flag: '-console' },
+  { key: 'nojoy', id: 'twNojoy', flag: '-nojoy' },
+  { key: 'dx11', id: 'twDx11', flag: '-dx11' }
+]
 
 const LaunchView = () => {
   const { t } = useTranslation()
   const settings = useAppStore((s) => s.settings)
   const updateSettings = useAppStore((s) => s.updateSettings)
   const launchDota = useAppStore((s) => s.launchDota)
-
   const [copied, setCopied] = useState(false)
 
-  const launchOpts = {
-    ...DEFAULT_LAUNCH_OPTIONS,
-    ...(settings.launchOptions || {})
-  }
+  const launchOpts = { ...DEFAULT_LAUNCH_OPTIONS, ...(settings.launchOptions || {}) }
 
   const setOption = <K extends keyof LaunchOptionsSettings>(key: K, value: LaunchOptionsSettings[K], persist = true) => {
-    updateSettings(
-      {
-        launchOptions: {
-          ...launchOpts,
-          [key]: value
-        }
-      },
-      { persist }
-    )
+    updateSettings({ launchOptions: { ...launchOpts, [key]: value } }, { persist })
   }
 
   const launchString = buildLaunchArgsString(launchOpts)
@@ -51,119 +50,29 @@ const LaunchView = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <label className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 cursor-pointer transition-all hover:bg-white/[0.07] hover:border-white/20 select-none">
-            <div className="flex flex-col gap-1 min-w-0">
-              <span className="text-xs font-bold text-white flex items-center gap-2">
-                {t('launch.options.novid.title')}{' '}
-                <code dir="ltr" className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/40 text-purple-300">
-                  -novid
-                </code>
-              </span>
-              <span className="text-[11px] text-slate-400">{t('launch.options.novid.desc')}</span>
-            </div>
-            <input
-              type="checkbox"
-              id="twNovid"
-              className="w-4 h-4 accent-purple-500 rounded cursor-pointer"
-              checked={launchOpts.novid}
-              onChange={(e) => setOption('novid', e.target.checked)}
-            />
-          </label>
-
-          <label className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 cursor-pointer transition-all hover:bg-white/[0.07] hover:border-white/20 select-none">
-            <div className="flex flex-col gap-1 min-w-0">
-              <span className="text-xs font-bold text-white flex items-center gap-2">
-                {t('launch.options.map.title')}{' '}
-                <code dir="ltr" className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/40 text-purple-300">
-                  -map dota
-                </code>
-              </span>
-              <span className="text-[11px] text-slate-400">{t('launch.options.map.desc')}</span>
-            </div>
-            <input
-              type="checkbox"
-              id="twMap"
-              className="w-4 h-4 accent-purple-500 rounded cursor-pointer"
-              checked={launchOpts.map}
-              onChange={(e) => setOption('map', e.target.checked)}
-            />
-          </label>
-
-          <label className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 cursor-pointer transition-all hover:bg-white/[0.07] hover:border-white/20 select-none">
-            <div className="flex flex-col gap-1 min-w-0">
-              <span className="text-xs font-bold text-white flex items-center gap-2">
-                {t('launch.options.high.title')}{' '}
-                <code dir="ltr" className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/40 text-purple-300">
-                  -high
-                </code>
-              </span>
-              <span className="text-[11px] text-slate-400">{t('launch.options.high.desc')}</span>
-            </div>
-            <input
-              type="checkbox"
-              id="twHigh"
-              className="w-4 h-4 accent-purple-500 rounded cursor-pointer"
-              checked={launchOpts.high}
-              onChange={(e) => setOption('high', e.target.checked)}
-            />
-          </label>
-
-          <label className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 cursor-pointer transition-all hover:bg-white/[0.07] hover:border-white/20 select-none">
-            <div className="flex flex-col gap-1 min-w-0">
-              <span className="text-xs font-bold text-white flex items-center gap-2">
-                {t('launch.options.console.title')}{' '}
-                <code dir="ltr" className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/40 text-purple-300">
-                  -console
-                </code>
-              </span>
-              <span className="text-[11px] text-slate-400">{t('launch.options.console.desc')}</span>
-            </div>
-            <input
-              type="checkbox"
-              id="twConsole"
-              className="w-4 h-4 accent-purple-500 rounded cursor-pointer"
-              checked={launchOpts.console}
-              onChange={(e) => setOption('console', e.target.checked)}
-            />
-          </label>
-
-          <label className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 cursor-pointer transition-all hover:bg-white/[0.07] hover:border-white/20 select-none">
-            <div className="flex flex-col gap-1 min-w-0">
-              <span className="text-xs font-bold text-white flex items-center gap-2">
-                {t('launch.options.nojoy.title')}{' '}
-                <code dir="ltr" className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/40 text-purple-300">
-                  -nojoy
-                </code>
-              </span>
-              <span className="text-[11px] text-slate-400">{t('launch.options.nojoy.desc')}</span>
-            </div>
-            <input
-              type="checkbox"
-              id="twNojoy"
-              className="w-4 h-4 accent-purple-500 rounded cursor-pointer"
-              checked={launchOpts.nojoy}
-              onChange={(e) => setOption('nojoy', e.target.checked)}
-            />
-          </label>
-
-          <label className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 cursor-pointer transition-all hover:bg-white/[0.07] hover:border-white/20 select-none">
-            <div className="flex flex-col gap-1 min-w-0">
-              <span className="text-xs font-bold text-white flex items-center gap-2">
-                {t('launch.options.dx11.title')}{' '}
-                <code dir="ltr" className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/40 text-purple-300">
-                  -dx11
-                </code>
-              </span>
-              <span className="text-[11px] text-slate-400">{t('launch.options.dx11.desc')}</span>
-            </div>
-            <input
-              type="checkbox"
-              id="twDx11"
-              className="w-4 h-4 accent-purple-500 rounded cursor-pointer"
-              checked={launchOpts.dx11}
-              onChange={(e) => setOption('dx11', e.target.checked)}
-            />
-          </label>
+          {LAUNCH_FLAG_CARDS.map(({ key, id, flag }) => (
+            <label
+              key={key}
+              className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-4 cursor-pointer transition-all hover:bg-white/[0.07] hover:border-white/20 select-none"
+            >
+              <div className="flex flex-col gap-1 min-w-0">
+                <span className="text-xs font-bold text-white flex items-center gap-2">
+                  {t(`launch.options.${key}.title`)}{' '}
+                  <code dir="ltr" className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/40 text-purple-300">
+                    {flag}
+                  </code>
+                </span>
+                <span className="text-[11px] text-slate-400">{t(`launch.options.${key}.desc`)}</span>
+              </div>
+              <input
+                type="checkbox"
+                id={id}
+                className="w-4 h-4 accent-purple-500 rounded cursor-pointer"
+                checked={launchOpts[key]}
+                onChange={(e) => setOption(key, e.target.checked)}
+              />
+            </label>
+          ))}
         </div>
 
         <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-2">
