@@ -6,7 +6,9 @@
 import { create } from 'zustand'
 import { listCategories, listHeroes } from '../../shared/armory/armoryCatalog'
 import { resolveAppSettings, type AppSettings } from '../../shared/settings/appSettings'
+import { detectSystemLanguage } from '../../shared/settings/languages'
 import type { StepProgress } from '../../shared/ipc/payloads.types'
+import { syncDocumentLanguage } from '../i18n'
 import { createLoadoutSlice, type LoadoutSlice } from '../features/armory/state/loadoutSlice'
 import { createLogsSlice, type LogsSlice } from './slices/logsSlice'
 import { createNavigationSlice, type NavigationSlice } from './slices/navigationSlice'
@@ -92,7 +94,12 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
           // ignore
         }
 
-        const settings = resolveAppSettings(savedSettings, dotaPath)
+        const detectedLanguage =
+          typeof navigator !== 'undefined'
+            ? detectSystemLanguage(navigator.languages?.length ? navigator.languages : navigator.language ? [navigator.language] : [])
+            : 'en'
+        const settings = resolveAppSettings(savedSettings, dotaPath, detectedLanguage)
+        syncDocumentLanguage(settings.language)
         set({ dotaPath, status, patchAlertVisible: isPatchReset(status, settings.autoDetect), settings })
 
         const installedVersion = window.appInfo?.version

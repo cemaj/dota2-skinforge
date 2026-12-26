@@ -1,0 +1,615 @@
+{
+  "common": {
+    "cancel": "取消",
+    "confirm": "确认",
+    "ok": "确定",
+    "close": "关闭",
+    "delete": "删除",
+    "save": "保存",
+    "saved": "已保存！",
+    "reset": "重置",
+    "refresh": "刷新",
+    "later": "稍后",
+    "copy": "复制",
+    "copied": "已复制！",
+    "remove": "移除",
+    "all": "全部",
+    "default": "默认",
+    "active": "已启用",
+    "checking": "检查中...",
+    "working": "处理中...",
+    "notDetected": "未检测到",
+    "unknownError": "未知错误"
+  },
+  "errorBoundary": {
+    "title": "出现了一些问题",
+    "description": "SkinForge 遇到了意外的界面错误。重新加载通常可以恢复正常。",
+    "reload": "重新加载"
+  },
+  "nav": {
+    "cosmetics": "饰品",
+    "heroes": "英雄",
+    "world": "世界",
+    "interface": "界面",
+    "libraryAndTools": "库与工具",
+    "presets": "预设",
+    "launch": "启动项",
+    "settings": "设置",
+    "about": "关于",
+    "reportBug": "反馈问题",
+    "language": "语言",
+    "status": {
+      "checking": "检查中...",
+      "modsActiveVpk": "模组已启用 (vpk 就绪)",
+      "modsActive": "模组已启用",
+      "vanilla": "原版 (无模组)",
+      "dotaNotFound": "未找到 Dota 2"
+    }
+  },
+  "topbar": {
+    "running": "运行中",
+    "globalSearchTitle": "快速搜索英雄、套装和饰品 (Ctrl+K)",
+    "play": "开始游戏",
+    "playTitle": "通过 Steam 启动 Dota 2",
+    "applyMods": "应用模组",
+    "applyModsUnappliedTitle": "您有尚未应用的饰品更改",
+    "applyModsTitle": "构建并应用所选饰品",
+    "unappliedChanges": "未应用的更改",
+    "clearAll": "全部清空",
+    "clearAllTitle": "清空已装备的饰品和技能图标替换",
+    "clearAllEmptyTitle": "未选择任何饰品或技能图标替换",
+    "restore": "恢复原版",
+    "restoreTitle": "恢复 Dota 2 原始游戏文件（从 Dota 2 中卸载模组）",
+    "refreshTitle": "刷新状态",
+    "categories": {
+      "hero": {
+        "name": "英雄饰品",
+        "title": "英雄与饰品",
+        "sub": "选择任意英雄以自定义各个槽位的饰品"
+      },
+      "world": {
+        "name": "世界与环境",
+        "title": "世界与环境",
+        "sub": "自定义地图地形、天气、信使、守卫、小兵、防御塔和音乐包"
+      },
+      "interface": {
+        "name": "界面与音效",
+        "title": "界面与音效",
+        "sub": "自定义播音员、界面皮肤、鼠标指针、载入画面和纹章"
+      }
+    },
+    "tabs": {
+      "presets": {
+        "title": "饰品预设",
+        "sub": "管理并快速应用完整装备预设"
+      },
+      "launch": {
+        "title": "Steam 启动选项",
+        "sub": "调整启动参数以优化帧率和引擎启动速度"
+      },
+      "settings": {
+        "title": "偏好与存储",
+        "sub": "配置游戏目录和自动化选项"
+      },
+      "about": {
+        "title": "关于 {{appName}}",
+        "sub": "架构说明与安全保障"
+      }
+    },
+    "patchAlert": {
+      "prefix": "Steam 已更新 Dota 2 — 您的模组已被重置。",
+      "cta": "立即重新应用？",
+      "button": "快速重新应用"
+    }
+  },
+  "console": {
+    "title": "活动日志",
+    "ready": "就绪",
+    "copyTitle": "复制活动日志",
+    "clearTitle": "清空活动日志"
+  },
+  "armory": {
+    "searchPlaceholder": "搜索英雄、小兵、音乐、天气...",
+    "equipped": "已装备",
+    "favorites": "收藏",
+    "noMatchingEntries": "没有匹配的条目。",
+    "attributes": {
+      "all": "全部",
+      "str": "力量",
+      "agi": "敏捷",
+      "int": "智力",
+      "uni": "全才",
+      "strength": "力量",
+      "agility": "敏捷",
+      "intelligence": "智力",
+      "universal": "全才"
+    },
+    "sidebar": {
+      "global": "全局",
+      "slotBadge_one": "{{count}} 槽位",
+      "slotBadge_other": "{{count}} 槽位",
+      "iconBadge_one": "{{count}} 图标",
+      "iconBadge_other": "{{count}} 图标",
+      "abilityIconBadge_one": "{{count}} 个技能图标",
+      "abilityIconBadge_other": "{{count}} 个技能图标",
+      "pinFavorite": "添加到收藏",
+      "removeFavorite": "取消收藏",
+      "favoriteAria": "收藏 {{name}}",
+      "unfavoriteAria": "取消收藏 {{name}}"
+    },
+    "empty": {
+      "title": "选择物品或英雄",
+      "description": "选择任意英雄、小兵、信使、音乐包或天气效果以配置饰品"
+    },
+    "header": {
+      "cosmeticCategory": "饰品分类",
+      "resetToDefault": "恢复默认",
+      "defaultModel": "默认模型",
+      "persona": "身心",
+      "completeSet": "完整套装"
+    },
+    "summary": {
+      "activeSetLabel": "当前套装：",
+      "equippedSetValue": "{{name}}（{{rarity}} 套装）",
+      "customLoadout": "自定义搭配（已修改 {{modified}}/{{total}}）",
+      "defaultLoadout": "默认装备",
+      "saveAsHeroPreset": "保存为英雄预设",
+      "personaPreset": "身心预设",
+      "heroPreset": "英雄预设",
+      "deleteHeroPresetTitle": "删除英雄预设",
+      "deleteHeroPresetMessage": "确定删除英雄预设“{{name}}”吗？",
+      "deleteHeroPresetAria": "删除英雄预设 {{name}}"
+    },
+    "slotCard": {
+      "officialBaseModel": "官方默认模型",
+      "piecesCount_one": "{{count}} 件",
+      "piecesCount_other": "{{count}} 件",
+      "recommendedNote": "为获得最佳效果，建议搭配 {{slot}} 槽位物品使用。",
+      "chooseSlotAria": "选择 {{slot}}：{{item}}",
+      "resetLoadoutAria": "将装备重置为默认",
+      "resetSlotAria": "将 {{slot}} 重置为默认",
+      "inspectAria": "预览 {{name}}",
+      "inspectTooltip": "查看大图预览"
+    },
+    "picker": {
+      "modalTitle": "{{hero}} 装备",
+      "searchAriaSets": "搜索套装",
+      "searchAriaCosmetics": "搜索饰品",
+      "searchSetsPlaceholder": "搜索套装或散件",
+      "searchCosmeticsPlaceholder": "搜索饰品",
+      "cosmeticsAria": "饰品",
+      "rarityAria": "稀有度",
+      "valveOfficialBase": "Valve 官方默认",
+      "noMatches": "没有符合筛选条件的饰品。",
+      "includedItems": "包含物品",
+      "equipEntireSet": "装备整套",
+      "equipEntireSetTitle": "装备“{{name}}”的全部 {{count}} 件物品"
+    },
+    "style": {
+      "tooltip": "款式：{{name}}",
+      "listboxAria": "物品款式"
+    },
+    "prismatic": {
+      "customLabel": "自定义 {{hex}}",
+      "tooltip": "棱彩颜色：{{label}} ({{hex}})",
+      "modalTitle": "棱彩宝石颜色",
+      "modalSubtitle": "{{item}} — 选择官方棱彩宝石或任意自定义颜色",
+      "customColor": "自定义颜色",
+      "pickCustomColorAria": "选择自定义颜色",
+      "officialGems": "官方棱彩宝石 ({{count}})",
+      "filterPlaceholder": "筛选宝石...",
+      "noMatches": "没有匹配“{{query}}”的棱彩宝石。"
+    },
+    "abilityIcons": {
+      "title": "技能图标",
+      "resetIcons": "重置图标",
+      "customIcon": "自定义图标",
+      "fromEquipped": "来自已装备饰品",
+      "defaultIcon": "默认图标",
+      "abilitySlot": "技能 {{slot}}",
+      "changeIconAria": "{{name}}。{{detail}}。更改图标",
+      "loading": "正在加载技能图标…",
+      "unavailable": "技能图标不可用，请检查 Dota 2 安装目录。",
+      "pickerSubtitle": "选择技能图标",
+      "searchPlaceholder": "搜索图标",
+      "libraryAria": "图标库",
+      "heroIcons": "英雄图标",
+      "allIcons": "全部图标",
+      "useLoadoutIcon": "使用装备图标",
+      "iconCount_one": "{{count}} 个图标",
+      "iconCount_other": "{{count}} 个图标",
+      "defaultPrefix": "默认 · {{name}}",
+      "noMatches": "没有匹配搜索的图标。",
+      "showMore": "显示更多"
+    },
+    "globalSearch": {
+      "placeholder": "跳转到任意英雄、套装、至宝、地形、信使...",
+      "noMatches": "没有匹配“{{query}}”的英雄、套装或饰品。"
+    },
+    "preview": {
+      "defaultTitle": "饰品",
+      "styleCaption": "款式：{{name}}",
+      "previewStyles": "预览款式 ({{count}})",
+      "includedPieces": "包含部件 ({{count}})",
+      "backToSetCover": "返回套装封面",
+      "equipSet": "装备套装",
+      "equip": "装备",
+      "previousItem": "上一项",
+      "nextItem": "下一项",
+      "zoomOut": "缩小",
+      "zoomIn": "放大",
+      "resetZoom": "重置缩放",
+      "zoomHint": "滚动鼠标或点击 + 缩放",
+      "normalSizeAria": "使用标准预览尺寸",
+      "expandSizeAria": "放大预览窗口",
+      "normalSizeTitle": "标准尺寸",
+      "largerFrameTitle": "大窗预览"
+    }
+  },
+  "presets": {
+    "title": "已保存的预设",
+    "subtitle": "保存并在所有英雄的完整饰品配置之间快速切换",
+    "newPreset": "新建预设",
+    "applyLoadout": "应用配置",
+    "deleteTitle": "删除预设",
+    "deleteMessage": "确定删除预设“{{name}}”吗？",
+    "emptyTitle": "暂无预设",
+    "emptyDescription": "搭配好饰品后，点击上方的“新建预设”即可保存所有英雄的完整快照。",
+    "summaryHeroes_one": "{{count}} 位英雄",
+    "summaryHeroes_other": "{{count}} 位英雄",
+    "summarySlots_one": "{{count}} 个已装备槽位",
+    "summarySlots_other": "{{count}} 个已装备槽位",
+    "summaryIcons_one": "{{count}} 个图标替换",
+    "summaryIcons_other": "{{count}} 个图标替换",
+    "modal": {
+      "saveHeroTitle": "保存 {{hero}} 预设",
+      "nameTitle": "命名您的预设",
+      "heroPlaceholder": "例如 {{hero}} 自定义套装",
+      "fullPlaceholder": "例如 我的 PA 至宝搭配",
+      "heroNameRequired": "请输入英雄预设名称。",
+      "presetNameRequired": "请输入预设名称。",
+      "saveHeroButton": "保存英雄预设",
+      "saveButton": "保存预设"
+    }
+  },
+  "launch": {
+    "title": "Steam 启动选项",
+    "subtitle": "优化 Dota 2 启动性能与行为。在此配置的选项会在点击“开始游戏”时自动生效。",
+    "options": {
+      "novid": {
+        "title": "跳过开场动画",
+        "desc": "启动时跳过 Valve 开场视频。"
+      },
+      "map": {
+        "title": "预加载地图",
+        "desc": "启动时将 Dota 地图预加载到内存，消除首局卡顿。"
+      },
+      "high": {
+        "title": "高 CPU 优先级",
+        "desc": "提升进程优先级，使团战帧率更流畅。"
+      },
+      "console": {
+        "title": "开发者控制台",
+        "desc": "启用游戏内控制台（按 ~ 键打开）。"
+      },
+      "nojoy": {
+        "title": "禁用手柄轮询",
+        "desc": "停止后台手柄检测以释放 CPU 资源。"
+      },
+      "dx11": {
+        "title": "强制 DirectX 11",
+        "desc": "强制使用 DX11 以提升旧显卡的兼容性或稳定性。"
+      }
+    },
+    "customArgs": {
+      "label": "额外启动参数",
+      "placeholder": "例如 -fullscreen -refresh 144 +exec autoexec.cfg",
+      "hint": "启动 Dota 2 时附加的可选命令行参数。"
+    },
+    "generated": {
+      "label": "生成的 Steam 启动参数：",
+      "playButton": "启动 Dota 2",
+      "playTitle": "使用这些参数启动 Dota 2",
+      "noParameters": "（无参数）",
+      "autoAppliedTitle": "由 SkinForge 自动应用",
+      "autoAppliedBody": "点击此处或顶栏的“开始游戏”时，SkinForge 会自动通过 Steam 使用这些参数启动 Dota 2。",
+      "steamHint": "若希望直接从 Steam 或桌面快捷方式启动时也生效：复制上方字符串，打开 Steam → 右键 Dota 2 → 属性 → 通用，粘贴到“启动选项”中。"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "subtitle": "配置 {{appName}} 偏好设置与 Dota 2 目录",
+    "saveButton": "保存设置",
+    "language": {
+      "section": "语言",
+      "label": "界面语言",
+      "description": "切换应用程序界面语言。Dota 2 英雄、物品和技能名称保持英文。"
+    },
+    "installation": {
+      "section": "Dota 2 安装目录",
+      "gameDir": "游戏目录",
+      "browse": "浏览...",
+      "modFolder": "模组文件夹名称",
+      "modFolderInvalid": "请使用 1–64 个字母、数字、连字符或下划线（不能为 Dota 核心目录）。无效名称将回退为 skinforge。",
+      "modFolderHint": "在游戏目录中创建的文件夹名称，仅限字母、数字、连字符和下划线。"
+    },
+    "behavior": {
+      "section": "行为",
+      "autoDetect": "自动检测游戏更新",
+      "autoDetectDesc": "当 Steam 重置模组文件时显示提示横幅",
+      "launchAfter": "应用后启动 Dota 2",
+      "launchAfterDesc": "模组应用完成后自动启动 Dota 2",
+      "confirmRestore": "恢复原版前确认",
+      "confirmRestoreDesc": "移除模组前弹出确认提示",
+      "autoCheckUpdates": "启动时自动检查更新",
+      "autoCheckUpdatesDesc": "启动时检查 SkinForge 新版本"
+    },
+    "network": {
+      "section": "网络",
+      "proxyUrl": "代理地址",
+      "proxyInvalid": "请输入有效的代理地址（http、https、socks4 或 socks5，例如 socks5://127.0.0.1:1080）。留空则使用系统代理或 VPN。",
+      "proxyHint": "可选。留空以使用系统代理或 VPN。如果网络阻止或重置资源下载，可在此配置。"
+    },
+    "backup": {
+      "section": "配置备份与迁移",
+      "title": "导出或导入配置",
+      "description": "将已装备的饰品、预设、款式、技能图标、收藏和设置导出或导入为 JSON 文件。",
+      "exportButton": "导出配置",
+      "importButton": "导入配置",
+      "exportedFeedback": "配置已导出！",
+      "importTitle": "导入配置备份",
+      "importMessage": "要恢复 {{parts}} 吗？您当前的搭配和预设将被替换。",
+      "importConfirm": "导入并重新加载",
+      "partHeroes_one": "{{count}} 位已装备英雄",
+      "partHeroes_other": "{{count}} 位已装备英雄",
+      "partPresets_one": "{{count}} 个完整预设",
+      "partPresets_other": "{{count}} 个完整预设",
+      "partHeroPresets_one": "{{count}} 个英雄预设",
+      "partHeroPresets_other": "{{count}} 个英雄预设",
+      "partFavorites_one": "{{count}} 个收藏",
+      "partFavorites_other": "{{count}} 个收藏",
+      "partSettings": "应用设置"
+    },
+    "cache": {
+      "section": "资源与图标缓存",
+      "iconCache": "本地图标缓存",
+      "iconCacheStats_one": "已缓存 {{count}} 项 ({{size}})",
+      "iconCacheStats_other": "已缓存 {{count}} 项 ({{size}})",
+      "clearCache": "清除缓存",
+      "clearCacheTitle": "清除图标缓存",
+      "clearCacheMessage": "清除已解压的图标缓存？SkinForge 可以从内置图标包重新恢复。",
+      "assetCache": "已下载的饰品资源包",
+      "assetCacheStats_one": "已缓存 {{count}} 个资源包 ({{size}})",
+      "assetCacheStats_other": "已缓存 {{count}} 个资源包 ({{size}})",
+      "clearAssets": "清除资源",
+      "clearAssetsTitle": "清除饰品资源缓存",
+      "clearAssetsMessage": "移除已下载的至宝、身心和地形资源包？需要时会自动重新下载。"
+    },
+    "updates": {
+      "section": "应用更新",
+      "versionLabel": "SkinForge 版本",
+      "upToDate": "已是最新",
+      "readyBadge": "就绪：{{version}}",
+      "newBadge": "新版本：{{version}}",
+      "statusChecking": "正在检查 GitHub 新版本...",
+      "statusDownloading": "正在下载更新...",
+      "statusDownloaded": "更新 {{version}} 已下载完成，随时可安装。",
+      "statusAvailable": "发现新版本 ({{version}}) 可供下载。",
+      "statusError": "无法连接到 GitHub Releases。",
+      "statusIdle": "从官方 GitHub 仓库检查新版本。",
+      "installUpdate": "安装更新",
+      "viewUpdate": "查看更新",
+      "checkForUpdates": "检查更新"
+    },
+    "dangerZone": {
+      "section": "危险操作",
+      "clearPresetsLabel": "清空所有已保存的预设",
+      "clearPresetsButton": "清空预设",
+      "clearPresetsTitle": "清空已保存的预设",
+      "clearPresetsMessage": "确定清空所有已保存的预设吗？此操作无法撤销。",
+      "resetSettingsLabel": "将所有设置恢复为默认",
+      "resetSettingsButton": "重置设置",
+      "resetSettingsTitle": "重置设置",
+      "resetSettingsMessage": "确定将所有设置恢复为默认值吗？"
+    }
+  },
+  "updates": {
+    "modal": {
+      "title": "发现可用更新",
+      "currentVersion": "当前版本：{{version}}",
+      "installed": "已安装",
+      "releaseNotes": "更新日志",
+      "viewOnGitHub": "在 GitHub 查看",
+      "noReleaseNotes": "未提供更新日志。",
+      "chooseFormat": "选择下载格式",
+      "portableTitle": "便携版",
+      "portableDesc": "单文件 .exe，免安装 ({{size}})",
+      "installerTitle": "Windows 安装包",
+      "installerDesc": "带快捷方式的安装程序 .exe ({{size}})",
+      "notAvailable": "此版本暂不提供",
+      "downloadedTitle": "更新下载成功！",
+      "downloadedDesc": "点击下方按钮启动新版本并关闭当前应用。",
+      "integrityVerified": "完整性已校验 (SHA-256: {{hash}}...)",
+      "downloadFailed": "自动下载更新失败，您可以直接从 GitHub Releases 手动下载。",
+      "linuxNotice": "Linux 暂未启用应用内自动更新。请从 GitHub Releases 下载最新 .AppImage 并替换当前文件。",
+      "downloadOnGitHub": "前往 GitHub Releases 下载",
+      "downloadAndUpdate": "下载并更新",
+      "installAndRestart": "立即安装并重启"
+    },
+    "progress": {
+      "downloading": "正在下载更新...",
+      "starting": "正在启动...",
+      "connecting": "正在连接..."
+    },
+    "whatsNew": {
+      "title": "v{{version}} 更新内容",
+      "subtitle": "感谢更新 Dota 2 SkinForge，以下是最新改动。",
+      "loading": "正在加载更新日志…",
+      "loadError": "暂时无法加载更新日志，您可以前往发布页面查看详情。",
+      "fallback": "本次更新包含问题修复和体验改进，更多更新即将到来。",
+      "viewReleasePage": "查看发布页面",
+      "letsGo": "开始使用"
+    }
+  },
+  "about": {
+    "versionSub": "{{version}} — 本地饰品套件",
+    "latestBadge": "最新",
+    "installVersion": "安装 {{version}}",
+    "updateToVersion": "更新至 {{version}}",
+    "cards": {
+      "howItWorksTitle": "工作原理",
+      "howItWorksBody": "SkinForge 向 gameinfo_branchspecific.gi 注入自定义搜索路径，并将修改后的 items_game.txt 打包为 VPK 文件。Source 2 引擎会优先于基础游戏文件加载这些覆盖项。",
+      "noInjectionTitle": "无代码注入",
+      "noInjectionBody": "与商业工具不同，SkinForge 不向 dota2.exe 进行任何 DLL 或内存注入。所有操作均通过 Valve 原生资源加载器完成，不使用任何会被 VAC 封禁的技术。",
+      "steamUpdatesTitle": "Steam 更新处理",
+      "steamUpdatesBody": "当 Steam 更新 Dota 2 时，gameinfo_branchspecific.gi 会被重置。SkinForge 会自动检测并显示提示横幅，一键即可在数秒内重新应用所有槽位。",
+      "officialContentTitle": "仅使用 Valve 官方资源",
+      "officialContentBody": "所有使用的饰品都已存在于您硬盘中的 Valve 官方 VPK 文件内。SkinForge 仅重定向各槽位加载的物品 ID，无需第三方模型文件。"
+    },
+    "disclaimer": {
+      "title": "使用风险自负",
+      "body": "SkinForge 会修改您计算机上的本地游戏文件。尽管它仅使用 Valve 原生资源加载流程且不向 dota2.exe 注入代码或内存，作者不对 Valve 服务条款、VAC 状态或未来游戏更新做任何保证。饰品更改仅限客户端本地可见，其他玩家无法看到。在 Steam 中验证游戏文件完整性之前，请务必先使用“恢复原版”功能。作者不对任何封禁、游戏损坏或数据丢失负责。",
+      "notAffiliated": "与 Valve Corporation 无关，亦未获其背书。"
+    }
+  },
+  "bugReport": {
+    "title": "反馈问题",
+    "subtitle": "将在我们的 GitHub 仓库创建一个公开 Issue。",
+    "tabNew": "新建反馈",
+    "tabHistory": "我的反馈",
+    "alreadyReportedTitle": "已有相同反馈",
+    "sentTitle": "反馈已发送，感谢您！",
+    "alreadyReportedBody": "该问题已被提交过，因此未重复创建新 Issue。",
+    "sentBody": "您的反馈已创建为 GitHub Issue，我们将尽快查看。",
+    "viewIssue": "查看 Issue",
+    "notConfigured": "此构建未配置问题反馈服务，无法发送报告。",
+    "fieldTitle": "标题 *",
+    "fieldTitlePlaceholder": "简短描述，例如：选择至宝后安装失败",
+    "fieldDescription": "发生了什么问题？ *",
+    "fieldDescriptionPlaceholder": "描述实际发生了什么以及您期望的结果。",
+    "fieldSteps": "复现步骤",
+    "fieldStepsPlaceholder": "1. 打开英雄\n2. 装备...\n3. 点击应用模组",
+    "screenshotLabel": "截图（可选）",
+    "screenshotAlt": "已附加截图",
+    "attachedSize": "已附加 {{size}} KB",
+    "captureWindow": "截取应用窗口",
+    "chooseImage": "选择图片…",
+    "includeLogs": "附带最近的应用日志与错误详情",
+    "includeLogsHint": "始终会包含应用版本、系统和基本硬件信息。用户名、邮箱、Steam ID 和令牌会自动移除。",
+    "hidePreview": "隐藏将要发送的数据",
+    "showPreview": "预览将要发送的数据",
+    "publicNotice": "反馈内容为公开可见，请勿在文字或截图中包含密码或个人隐私信息。",
+    "sending": "发送中…",
+    "sendReport": "发送反馈",
+    "allReports": "全部反馈",
+    "viewOnGitHub": "在 GitHub 查看",
+    "stateClosed": "已关闭",
+    "stateOpen": "处理中",
+    "stateSaved": "已保存",
+    "updatesAndReplies": "进展与回复 ({{count}})",
+    "noReplies": "暂无回复。如有补充信息，可在下方添加。",
+    "you": "我",
+    "offlineBanner": "正在显示本地保存的反馈（离线）",
+    "historyHint": "点击某条反馈以查看回复或补充信息",
+    "loadingReports": "正在加载您的反馈…",
+    "emptyHistory": "您尚未在此安装中提交过任何问题反馈。",
+    "replyPlaceholder": "添加补充说明、进展或回复...",
+    "attachImage": "附加图片",
+    "sendUpdate": "发送回复",
+    "errors": {
+      "loadDiagnostics": "无法加载诊断信息，请关闭后重新打开此窗口。",
+      "captureWindow": "无法截取窗口画面。",
+      "attachImage": "无法附加该图片。",
+      "sendReport": "发送反馈失败。",
+      "postUpdate": "发送回复失败。"
+    }
+  },
+  "dialogs": {
+    "dotaRunningTitle": "Dota 2 正在运行",
+    "dotaRunningMessage": "Dota 2 当前正在运行，请先关闭 Dota 2 再应用模组。",
+    "nothingSelectedTitle": "未选择任何内容",
+    "nothingSelectedMessage": "请先装备饰品或选择技能图标后再应用模组。如需卸载已安装的模组，请点击“恢复原版”。",
+    "installFailedTitle": "安装失败",
+    "installFailedMessage": "应用模组失败：\n{{error}}",
+    "installErrorTitle": "安装错误",
+    "installErrorMessage": "应用模组失败：{{error}}",
+    "restoreTitle": "恢复游戏文件",
+    "restoreMessage": "确定恢复原始游戏文件吗？这将停用所有模组饰品。",
+    "restoreFailedTitle": "恢复失败",
+    "restoreFailedMessage": "恢复失败：\n{{error}}",
+    "restoreErrorTitle": "恢复错误",
+    "restoreErrorMessage": "恢复失败：{{error}}",
+    "clearLoadoutTitle": "清空搭配",
+    "clearLoadoutMessage": "确定清空所有已装备的饰品和技能图标替换吗？"
+  },
+  "logs": {
+    "dotaClosed": "Dota 2 已关闭 — 可以应用或恢复模组。",
+    "loadedHeroes": "已从本地数据库加载 {{count}} 位英雄。",
+    "dotaIdentified": "已识别 Dota 2 安装目录：{{path}}",
+    "dotaNotFound": "未能自动找到 Dota 2 目录，请在“设置”中手动指定。",
+    "initError": "初始化错误：{{error}}",
+    "settingsSaved": "设置保存成功。",
+    "settingsSaveFailed": "保存设置失败：{{error}}",
+    "settingsReset": "设置已恢复为默认值。",
+    "gameDirUpdated": "游戏目录已更新：{{path}}",
+    "dirSelectFailed": "选择目录失败：{{error}}",
+    "iconCacheCleared": "本地图标缓存已清除。",
+    "iconCacheClearFailed": "清除图标缓存失败：{{error}}",
+    "assetCacheCleared": "已下载的饰品资源缓存已清除。",
+    "assetCacheClearFailed": "清除饰品资源缓存失败：{{error}}",
+    "nothingSelected": "未选择任何饰品或技能图标替换。",
+    "preparingPack": "正在准备自定义物品与 VPK 资源包...",
+    "buildingPack": "正在构建模组包：{{slots}} 个饰品槽位，{{icons}} 个技能图标替换...",
+    "zeroItemsMatched": "提示：有 0 个物品与物品架构匹配，请选择有效的饰品。",
+    "installedPack": "模组包安装完成，共修补 {{count}} 个物品块。",
+    "zeroItemsApplied": "提示：已应用 0 项",
+    "modsInstalled": "模组已安装",
+    "skippedSelections": "有 {{count}} 项未能应用：{{items}}",
+    "applyCancelled": "已取消应用模组。",
+    "cancelled": "已取消",
+    "installFailed": "安装失败：{{error}}",
+    "installFailedShort": "安装失败",
+    "installError": "安装错误：{{error}}",
+    "cancellingBuild": "正在取消构建...",
+    "restoringConfig": "正在恢复原始游戏配置...",
+    "restoringFiles": "正在恢复原版 Dota 2 游戏文件...",
+    "restoreComplete": "原版恢复完成！游戏已无模组。",
+    "restored": "已恢复",
+    "restoreFailed": "恢复失败：{{error}}",
+    "restoreError": "恢复错误：{{error}}",
+    "refreshingStatus": "正在刷新状态...",
+    "statusRefreshFailed": "刷新状态失败：{{error}}",
+    "checkingUpdates": "正在检查更新...",
+    "updateCheckFailed": "检查更新失败：{{error}}",
+    "updateAvailable": "发现 SkinForge 新版本：{{version}}！",
+    "upToDate": "SkinForge 已是最新版本 ({{version}})。",
+    "updateCheckError": "检查更新出错：{{error}}",
+    "downloadingUpdate": "正在下载更新：{{filename}}...",
+    "updateDownloaded": "更新已下载并完成完整性校验 (SHA-256: {{hash}}...)",
+    "updateDownloadFailed": "下载更新失败：{{error}}",
+    "downloadFailed": "下载失败：{{error}}",
+    "launchingInstaller": "正在启动已校验的更新安装程序...",
+    "launchUpdateFailed": "启动更新失败：{{error}}",
+    "equippedItem": "已为 {{hero}} [{{slot}}] 装备 {{item}}。",
+    "resetSlot": "已将 {{hero}} [{{slot}}] 重置为官方默认。",
+    "resetHeroSlots": "已将 {{hero}} 的当前槽位重置为默认。",
+    "clearedLoadout": "已清空 {{slots}} 个饰品槽位和 {{icons}} 个技能图标替换。",
+    "createdPreset": "已创建预设“{{name}}”。",
+    "appliedPreset": "已应用饰品预设“{{name}}”。",
+    "deletedPreset": "预设已删除。",
+    "createdHeroPreset": "已为 {{hero}} 创建英雄预设“{{name}}”。",
+    "appliedHeroPreset": "已为 {{hero}} 应用英雄预设“{{name}}”。",
+    "deletedHeroPreset": "英雄预设已删除。",
+    "clearedPresets": "所有预设已清空。",
+    "launchingDota": "正在通过 Steam 启动 Dota 2 ({{args}})...",
+    "noFlags": "无参数",
+    "launchWarning": "启动警告：{{error}}",
+    "launchFailed": "启动 Dota 2 失败：{{error}}",
+    "exportedBackup": "已导出配置备份 ({{filename}})。",
+    "importBackupFailed": "配置导入失败：{{error}}",
+    "importedBackup": "配置备份已导入，正在重新加载...",
+    "bugReportDuplicate": "该问题反馈已存在。",
+    "bugReportSent": "问题反馈已提交，感谢您！",
+    "bugReportFailed": "提交问题反馈失败：{{error}}"
+  }
+}

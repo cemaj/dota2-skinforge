@@ -1,0 +1,615 @@
+{
+  "common": {
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "ok": "حسناً",
+    "close": "إغلاق",
+    "delete": "حذف",
+    "save": "حفظ",
+    "saved": "تم الحفظ!",
+    "reset": "إعادة تعيين",
+    "refresh": "تحديث",
+    "later": "لاحقاً",
+    "copy": "نسخ",
+    "copied": "تم النسخ!",
+    "remove": "إزالة",
+    "all": "الكل",
+    "default": "افتراضي",
+    "active": "نشط",
+    "checking": "جارٍ التحقق...",
+    "working": "جارٍ العمل...",
+    "notDetected": "غير مكتشف",
+    "unknownError": "خطأ غير معروف"
+  },
+  "errorBoundary": {
+    "title": "حدث خطأ ما",
+    "description": "واجه SkinForge خطأً غير متوقع في الواجهة. إعادة التحميل عادةً تحل المشكلة.",
+    "reload": "إعادة تحميل التطبيق"
+  },
+  "nav": {
+    "cosmetics": "العناصر التجميلية",
+    "heroes": "الأبطال",
+    "world": "العالم",
+    "interface": "الواجهة",
+    "libraryAndTools": "المكتبة والأدوات",
+    "presets": "الإعدادات المسبقة",
+    "launch": "خيارات التشغيل",
+    "settings": "الإعدادات",
+    "about": "حول",
+    "reportBug": "الإبلاغ عن خطأ",
+    "language": "اللغة",
+    "status": {
+      "checking": "جارٍ التحقق...",
+      "modsActiveVpk": "التعديلات نشطة (vpk جاهز)",
+      "modsActive": "التعديلات نشطة",
+      "vanilla": "أصلي (بدون تعديلات)",
+      "dotaNotFound": "لم يتم العثور على Dota"
+    }
+  },
+  "topbar": {
+    "running": "قيد التشغيل",
+    "globalSearchTitle": "بحث سريع عن الأبطال والمجموعات والعناصر (Ctrl+K)",
+    "play": "تشغيل",
+    "playTitle": "تشغيل Dota 2 عبر Steam",
+    "applyMods": "تطبيق التعديلات",
+    "applyModsUnappliedTitle": "لديك تغييرات تجميلية غير مطبّقة",
+    "applyModsTitle": "بناء وتطبيق العناصر التجميلية المحددة",
+    "unappliedChanges": "تغييرات غير مطبّقة",
+    "clearAll": "مسح الكل",
+    "clearAllTitle": "مسح العناصر المجهزة وتعديلات أيقونات القدرات",
+    "clearAllEmptyTitle": "لم يتم تحديد عناصر أو أيقونات قدرات",
+    "restore": "استعادة",
+    "restoreTitle": "استعادة ملفات Dota 2 الأصلية (إزالة التعديلات)",
+    "refreshTitle": "تحديث الحالة",
+    "categories": {
+      "hero": {
+        "name": "عناصر الأبطال",
+        "title": "الأبطال والعناصر التجميلية",
+        "sub": "اختر أي بطل لتخصيص كل خانة تجميلية"
+      },
+      "world": {
+        "name": "العالم والبيئة",
+        "title": "العالم والبيئة",
+        "sub": "خصّص الخريطة والطقس والمراسلين والواردز والوحوش والأبراج والموسيقى"
+      },
+      "interface": {
+        "name": "الواجهة والصوت",
+        "title": "الواجهة والصوت",
+        "sub": "خصّص المعلقين وواجهة اللعب والمؤشرات وشاشات التحميل والشعارات"
+      }
+    },
+    "tabs": {
+      "presets": {
+        "title": "الإعدادات المسبقة",
+        "sub": "إدارة وتطبيق تشكيلات كاملة بسرعة"
+      },
+      "launch": {
+        "title": "خيارات تشغيل Steam",
+        "sub": "ضبط معاملات التشغيل لأفضل أداء وإقلاع أسرع"
+      },
+      "settings": {
+        "title": "التفضيلات والتخزين",
+        "sub": "إعداد مجلدات اللعبة وخيارات الأتمتة"
+      },
+      "about": {
+        "title": "حول {{appName}}",
+        "sub": "البنية التقنية وضمانات الأمان"
+      }
+    },
+    "patchAlert": {
+      "prefix": "قام Steam بتحديث Dota 2 — تمت إعادة تعيين التعديلات.",
+      "cta": "إعادة التطبيق الآن؟",
+      "button": "تطبيق سريع"
+    }
+  },
+  "console": {
+    "title": "سجل النشاط",
+    "ready": "جاهز",
+    "copyTitle": "نسخ سجل النشاط",
+    "clearTitle": "مسح سجل النشاط"
+  },
+  "armory": {
+    "searchPlaceholder": "ابحث عن الأبطال، الوحوش، الموسيقى، الطقس...",
+    "equipped": "مجهّز",
+    "favorites": "المفضلة",
+    "noMatchingEntries": "لا توجد نتائج مطابقة.",
+    "attributes": {
+      "all": "الكل",
+      "str": "قوة",
+      "agi": "رشاقة",
+      "int": "ذكاء",
+      "uni": "شامل",
+      "strength": "القوة",
+      "agility": "الرشاقة",
+      "intelligence": "الذكاء",
+      "universal": "شامل"
+    },
+    "sidebar": {
+      "global": "عام",
+      "slotBadge_one": "{{count}} خانة",
+      "slotBadge_other": "{{count}} خانات",
+      "iconBadge_one": "{{count}} أيقونة",
+      "iconBadge_other": "{{count}} أيقونات",
+      "abilityIconBadge_one": "{{count}} أيقونة قدرة",
+      "abilityIconBadge_other": "{{count}} أيقونات قدرات",
+      "pinFavorite": "إضافة للمفضلة",
+      "removeFavorite": "إزالة من المفضلة",
+      "favoriteAria": "إضافة {{name}} إلى المفضلة",
+      "unfavoriteAria": "إزالة {{name}} من المفضلة"
+    },
+    "empty": {
+      "title": "اختر عنصراً أو بطلاً",
+      "description": "اختر أي بطل أو مراسل أو موسيقى أو طقس لتخصيص العناصر التجميلية"
+    },
+    "header": {
+      "cosmeticCategory": "فئة تجميلية",
+      "resetToDefault": "إعادة للافتراضي",
+      "defaultModel": "النموذج الافتراضي",
+      "persona": "الشخصية (Persona)",
+      "completeSet": "المجموعة الكاملة"
+    },
+    "summary": {
+      "activeSetLabel": "المجموعة النشطة:",
+      "equippedSetValue": "{{name}} (مجموعة {{rarity}})",
+      "customLoadout": "تشكيلة مخصصة ({{modified}}/{{total}} معدّل)",
+      "defaultLoadout": "التجهيز الافتراضي",
+      "saveAsHeroPreset": "حفظ كإعداد مسبق للبطل",
+      "personaPreset": "إعداد مسبق للشخصية",
+      "heroPreset": "إعداد مسبق للبطل",
+      "deleteHeroPresetTitle": "حذف الإعداد المسبق للبطل",
+      "deleteHeroPresetMessage": "هل تريد حذف الإعداد المسبق للبطل «{{name}}»؟",
+      "deleteHeroPresetAria": "حذف الإعداد المسبق للبطل {{name}}"
+    },
+    "slotCard": {
+      "officialBaseModel": "النموذج الرسمي الأساسي",
+      "piecesCount_one": "{{count}} قطعة",
+      "piecesCount_other": "{{count}} قطع",
+      "recommendedNote": "لأفضل تجربة، استخدمه مع عنصر في خانة {{slot}}.",
+      "chooseSlotAria": "اختيار {{slot}}: {{item}}",
+      "resetLoadoutAria": "إعادة التشكيلة للافتراضي",
+      "resetSlotAria": "إعادة {{slot}} للافتراضي",
+      "inspectAria": "معاينة {{name}}",
+      "inspectTooltip": "عرض معاينة أكبر"
+    },
+    "picker": {
+      "modalTitle": "معدات {{hero}}",
+      "searchAriaSets": "بحث في المجموعات",
+      "searchAriaCosmetics": "بحث في العناصر",
+      "searchSetsPlaceholder": "ابحث عن مجموعات أو قطع",
+      "searchCosmeticsPlaceholder": "ابحث عن عناصر تجميلية",
+      "cosmeticsAria": "العناصر التجميلية",
+      "rarityAria": "الندرة",
+      "valveOfficialBase": "الأصلي من Valve",
+      "noMatches": "لا توجد عناصر تطابق عوامل التصفية.",
+      "includedItems": "العناصر المضمنة",
+      "equipEntireSet": "تجهيز المجموعة كاملة",
+      "equipEntireSetTitle": "تجهيز جميع القطع ({{count}}) من «{{name}}»"
+    },
+    "style": {
+      "tooltip": "النمط: {{name}}",
+      "listboxAria": "أنماط العنصر"
+    },
+    "prismatic": {
+      "customLabel": "مخصص {{hex}}",
+      "tooltip": "لون الجوهرة: {{label}} ({{hex}})",
+      "modalTitle": "لون الجوهرة المنشورية",
+      "modalSubtitle": "{{item}} — اختر جوهرة رسمية أو أي لون مخصص",
+      "customColor": "لون مخصص",
+      "pickCustomColorAria": "اختيار لون مخصص",
+      "officialGems": "الجواهر الرسمية ({{count}})",
+      "filterPlaceholder": "تصفية الجواهر...",
+      "noMatches": "لا توجد جواهر تطابق «{{query}}»."
+    },
+    "abilityIcons": {
+      "title": "أيقونات القدرات",
+      "resetIcons": "إعادة الأيقونات",
+      "customIcon": "أيقونة مخصصة",
+      "fromEquipped": "من العناصر المجهزة",
+      "defaultIcon": "أيقونة افتراضية",
+      "abilitySlot": "القدرة {{slot}}",
+      "changeIconAria": "{{name}}. {{detail}}. تغيير الأيقونة",
+      "loading": "جارٍ تحميل أيقونات القدرات…",
+      "unavailable": "أيقونات القدرات غير متاحة. تحقق من تثبيت Dota 2.",
+      "pickerSubtitle": "اختر أيقونة للقدرة",
+      "searchPlaceholder": "بحث عن أيقونات",
+      "libraryAria": "مكتبة الأيقونات",
+      "heroIcons": "أيقونات البطل",
+      "allIcons": "جميع الأيقونات",
+      "useLoadoutIcon": "استخدام أيقونة التشكيلة",
+      "iconCount_one": "{{count}} أيقونة",
+      "iconCount_other": "{{count}} أيقونات",
+      "defaultPrefix": "افتراضي · {{name}}",
+      "noMatches": "لا توجد أيقونات تطابق بحثك.",
+      "showMore": "عرض المزيد"
+    },
+    "globalSearch": {
+      "placeholder": "انتقل إلى أي بطل أو مجموعة أو أركانا أو خريطة أو مراسل...",
+      "noMatches": "لا توجد أبطال أو مجموعات أو عناصر تطابق «{{query}}»."
+    },
+    "preview": {
+      "defaultTitle": "عنصر تجميلي",
+      "styleCaption": "النمط: {{name}}",
+      "previewStyles": "معاينة الأنماط ({{count}})",
+      "includedPieces": "القطع المضمنة ({{count}})",
+      "backToSetCover": "العودة لغلاف المجموعة",
+      "equipSet": "تجهيز المجموعة",
+      "equip": "تجهيز",
+      "previousItem": "العنصر السابق",
+      "nextItem": "العنصر التالي",
+      "zoomOut": "تصغير",
+      "zoomIn": "تكبير",
+      "resetZoom": "إعادة التكبير",
+      "zoomHint": "مرر العجلة أو اضغط + للتكبير",
+      "normalSizeAria": "الحجم العادي للمعاينة",
+      "expandSizeAria": "توسيع نافذة المعاينة",
+      "normalSizeTitle": "حجم عادي",
+      "largerFrameTitle": "إطار أكبر"
+    }
+  },
+  "presets": {
+    "title": "الإعدادات المسبقة المحفوظة",
+    "subtitle": "احفظ التشكيلات الكاملة لجميع الأبطال وبدّل بينها بسهولة",
+    "newPreset": "إعداد مسبق جديد",
+    "applyLoadout": "تطبيق التشكيلة",
+    "deleteTitle": "حذف الإعداد المسبق",
+    "deleteMessage": "هل تريد حذف الإعداد المسبق «{{name}}»؟",
+    "emptyTitle": "لا توجد إعدادات مسبقة بعد",
+    "emptyDescription": "جهّز عناصر أبطالك واضغط «إعداد مسبق جديد» أعلاه لحفظ نسخة كاملة.",
+    "summaryHeroes_one": "{{count}} بطل",
+    "summaryHeroes_other": "{{count}} أبطال",
+    "summarySlots_one": "{{count}} خانة مجهزة",
+    "summarySlots_other": "{{count}} خانات مجهزة",
+    "summaryIcons_one": "{{count}} أيقونة مخصصة",
+    "summaryIcons_other": "{{count}} أيقونات مخصصة",
+    "modal": {
+      "saveHeroTitle": "حفظ إعداد مسبق لـ {{hero}}",
+      "nameTitle": "تسمية الإعداد المسبق",
+      "heroPlaceholder": "مثال: تشكيلة {{hero}} المخصصة",
+      "fullPlaceholder": "مثال: تشكيلة PA Arcana",
+      "heroNameRequired": "يرجى إدخال اسم للإعداد المسبق للبطل.",
+      "presetNameRequired": "يرجى إدخال اسم للإعداد المسبق.",
+      "saveHeroButton": "حفظ إعداد البطل",
+      "saveButton": "حفظ الإعداد المسبق"
+    }
+  },
+  "launch": {
+    "title": "خيارات تشغيل Steam",
+    "subtitle": "حسّن أداء تشغيل Dota 2 وسلوكه. تُطبّق هذه الخيارات تلقائياً عند الضغط على تشغيل.",
+    "options": {
+      "novid": {
+        "title": "تخطي فيديوهات البداية",
+        "desc": "تخطي فيديو Valve الافتتاحي عند بدء اللعبة."
+      },
+      "map": {
+        "title": "التحميل المسبق للخريطة",
+        "desc": "تحميل خريطة Dota في الذاكرة عند البدء لمنع التجمّد في أول مباراة."
+      },
+      "high": {
+        "title": "أولوية عالية للمعالج",
+        "desc": "رفع أولوية العملية للحصول على إطارات أكثر سلاسة في المعارك."
+      },
+      "console": {
+        "title": "وحدة تحكم المطور",
+        "desc": "تفعيل وحدة التحكم داخل اللعبة عبر مفتاح ~."
+      },
+      "nojoy": {
+        "title": "تعطيل فحص يد التحكم",
+        "desc": "إيقاف البحث الخلفي عن أذرع التحكم لتوفير موارد المعالج."
+      },
+      "dx11": {
+        "title": "فرض DirectX 11",
+        "desc": "استخدام DX11 لتحسين التوافق والاستقرار على البطاقات الأقدم."
+      }
+    },
+    "customArgs": {
+      "label": "معاملات تشغيل إضافية",
+      "placeholder": "مثال: -fullscreen -refresh 144 +exec autoexec.cfg",
+      "hint": "معاملات اختيارية إضافية تُمرّر إلى Dota 2 عند التشغيل."
+    },
+    "generated": {
+      "label": "سلسلة تشغيل Steam المُنشأة:",
+      "playButton": "تشغيل Dota 2",
+      "playTitle": "تشغيل Dota 2 بهذه المعاملات",
+      "noParameters": "(بدون معاملات)",
+      "autoAppliedTitle": "تُطبّق تلقائياً بواسطة SkinForge",
+      "autoAppliedBody": "عند الضغط على تشغيل (هنا أو في الشريط العلوي)، يقوم SkinForge بتشغيل Dota 2 تلقائياً بهذه المعاملات عبر Steam.",
+      "steamHint": "لاستخدام هذه الخيارات عند التشغيل المباشر من Steam: انسخ السلسلة أعلاه، افتح Steam → انقر بزر الفأرة الأيمن على Dota 2 → Properties → General والصقها في Launch Options."
+    }
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "subtitle": "اضبط تفضيلات {{appName}} ومسار Dota 2",
+    "saveButton": "حفظ الإعدادات",
+    "language": {
+      "section": "اللغة",
+      "label": "لغة الواجهة",
+      "description": "تبديل لغة واجهة التطبيق. تبقى أسماء أبطال وعناصر وقدرات Dota 2 بالإنجليزية."
+    },
+    "installation": {
+      "section": "تثبيت Dota 2",
+      "gameDir": "مجلد اللعبة",
+      "browse": "استعراض...",
+      "modFolder": "اسم مجلد التعديلات",
+      "modFolderInvalid": "استخدم 1–64 حرفاً إنجليزياً أو رقماً أو شرطة أو شرطة سفلية (وليس مجلداً أساسياً للعبة). الأسماء غير الصالحة تعود إلى skinforge.",
+      "modFolderHint": "المجلد الذي يُنشأ داخل مجلد اللعبة. حروف إنجليزية وأرقام وشرطات فقط."
+    },
+    "behavior": {
+      "section": "السلوك",
+      "autoDetect": "اكتشاف تحديثات اللعبة تلقائياً",
+      "autoDetectDesc": "عرض تنبيه عندما يعيد Steam ضبط ملفات التعديلات",
+      "launchAfter": "تشغيل Dota 2 بعد التطبيق",
+      "launchAfterDesc": "تشغيل Dota 2 تلقائياً فور الانتهاء من تطبيق التعديلات",
+      "confirmRestore": "التأكيد قبل الاستعادة",
+      "confirmRestoreDesc": "طلب التأكيد قبل إزالة التعديلات",
+      "autoCheckUpdates": "التحقق التلقائي من تحديثات التطبيق",
+      "autoCheckUpdatesDesc": "البحث عن إصدارات جديدة من SkinForge عند التشغيل"
+    },
+    "network": {
+      "section": "الشبكة",
+      "proxyUrl": "رابط البروكسي",
+      "proxyInvalid": "أدخل رابط بروكسي صالحاً (http أو https أو socks4 أو socks5، مثل socks5://127.0.0.1:1080). اتركه فارغاً لاستخدام بروكسي النظام أو VPN.",
+      "proxyHint": "اختياري. اتركه فارغاً لاستخدام بروكسي النظام أو VPN. مفيد إذا كان مزود الإنترنت يحجب تنزيل الملفات."
+    },
+    "backup": {
+      "section": "النسخ الاحتياطي ونقل الإعدادات",
+      "title": "تصدير أو استيراد الإعدادات",
+      "description": "احفظ أو انقل تشكيلاتك وإعداداتك المسبقة والأنماط وأيقونات القدرات والمفضلة والإعدادات كملف JSON.",
+      "exportButton": "تصدير",
+      "importButton": "استيراد",
+      "exportedFeedback": "تم تصدير الإعدادات!",
+      "importTitle": "استيراد نسخة احتياطية",
+      "importMessage": "استعادة {{parts}}؟ سيتم استبدال تشكيلاتك وإعداداتك المسبقة الحالية.",
+      "importConfirm": "استيراد وإعادة تحميل",
+      "partHeroes_one": "{{count}} بطل مجهّز",
+      "partHeroes_other": "{{count}} أبطال مجهّزين",
+      "partPresets_one": "{{count}} إعداد مسبق كامل",
+      "partPresets_other": "{{count}} إعدادات مسبقة كاملة",
+      "partHeroPresets_one": "{{count}} إعداد مسبق لبطل",
+      "partHeroPresets_other": "{{count}} إعدادات مسبقة للأبطال",
+      "partFavorites_one": "{{count}} مفضلة",
+      "partFavorites_other": "{{count}} مفضلات",
+      "partSettings": "إعدادات التطبيق"
+    },
+    "cache": {
+      "section": "ذاكرة الأصول والأيقونات",
+      "iconCache": "ذاكرة الأيقونات المحلية",
+      "iconCacheStats_one": "{{count}} عنصر مخزّن ({{size}})",
+      "iconCacheStats_other": "{{count}} عناصر مخزّنة ({{size}})",
+      "clearCache": "مسح الذاكرة",
+      "clearCacheTitle": "مسح ذاكرة الأيقونات",
+      "clearCacheMessage": "مسح ذاكرة الأيقونات المستخرجة؟ يمكن لـ SkinForge استعادتها من الحزمة المدمجة.",
+      "assetCache": "حزم العناصر التجميلية المنزّلة",
+      "assetCacheStats_one": "{{count}} حزمة مخزّنة ({{size}})",
+      "assetCacheStats_other": "{{count}} حزم مخزّنة ({{size}})",
+      "clearAssets": "مسح الأصول",
+      "clearAssetsTitle": "مسح ذاكرة الأصول التجميلية",
+      "clearAssetsMessage": "إزالة حزم الأركانا والشخصيات والخرائط المنزّلة؟ سيتم تنزيلها تلقائياً عند الحاجة."
+    },
+    "updates": {
+      "section": "تحديثات التطبيق",
+      "versionLabel": "إصدار SkinForge",
+      "upToDate": "محدّث",
+      "readyBadge": "جاهز: {{version}}",
+      "newBadge": "جديد: {{version}}",
+      "statusChecking": "جارٍ التحقق من إصدارات GitHub الجديدة...",
+      "statusDownloading": "جارٍ تنزيل التحديث...",
+      "statusDownloaded": "تم تنزيل التحديث {{version}} وهو جاهز للتثبيت.",
+      "statusAvailable": "يتوفر إصدار أحدث ({{version}}) للتنزيل.",
+      "statusError": "تعذر الاتصال بإصدارات GitHub.",
+      "statusIdle": "يتحقق من مستودع GitHub الرسمي بحثاً عن إصدارات جديدة.",
+      "installUpdate": "تثبيت التحديث",
+      "viewUpdate": "عرض التحديث",
+      "checkForUpdates": "التحقق من التحديثات"
+    },
+    "dangerZone": {
+      "section": "منطقة الخطر",
+      "clearPresetsLabel": "حذف جميع الإعدادات المسبقة المحفوظة",
+      "clearPresetsButton": "حذف الإعدادات المسبقة",
+      "clearPresetsTitle": "حذف الإعدادات المسبقة المحفوظة",
+      "clearPresetsMessage": "حذف جميع الإعدادات المسبقة المحفوظة؟ لا يمكن التراجع عن هذا الإجراء.",
+      "resetSettingsLabel": "إعادة جميع الإعدادات للافتراضي",
+      "resetSettingsButton": "إعادة الإعدادات",
+      "resetSettingsTitle": "إعادة تعيين الإعدادات",
+      "resetSettingsMessage": "هل تريد إعادة جميع الإعدادات إلى القيم الافتراضية؟"
+    }
+  },
+  "updates": {
+    "modal": {
+      "title": "تحديث متوفر",
+      "currentVersion": "الإصدار الحالي: {{version}}",
+      "installed": "مثبّت",
+      "releaseNotes": "ملاحظات الإصدار",
+      "viewOnGitHub": "عرض على GitHub",
+      "noReleaseNotes": "لا توجد ملاحظات لهذا الإصدار.",
+      "chooseFormat": "اختر صيغة التنزيل",
+      "portableTitle": "نسخة محمولة",
+      "portableDesc": "ملف .exe واحد بدون تثبيت ({{size}})",
+      "installerTitle": "مثبّت Windows",
+      "installerDesc": "برنامج تثبيت .exe مع اختصارات ({{size}})",
+      "notAvailable": "غير متوفر لهذا الإصدار",
+      "downloadedTitle": "تم تنزيل التحديث بنجاح!",
+      "downloadedDesc": "اضغط أدناه لتشغيل الإصدار الجديد وإغلاق التطبيق الحالي.",
+      "integrityVerified": "تم التحقق من السلامة (SHA-256: {{hash}}...)",
+      "downloadFailed": "فشل تنزيل التحديث تلقائياً. يمكنك تنزيله مباشرة من GitHub Releases.",
+      "linuxNotice": "التحديث التلقائي داخل التطبيق غير مفعل على Linux بعد. نزّل أحدث ملف .AppImage من GitHub Releases واستبدل ملفك الحالي.",
+      "downloadOnGitHub": "التنزيل من GitHub Releases",
+      "downloadAndUpdate": "تنزيل وتحديث",
+      "installAndRestart": "تثبيت وإعادة التشغيل الآن"
+    },
+    "progress": {
+      "downloading": "جارٍ تنزيل التحديث...",
+      "starting": "جارٍ البدء...",
+      "connecting": "جارٍ الاتصال..."
+    },
+    "whatsNew": {
+      "title": "ما الجديد في v{{version}}؟",
+      "subtitle": "شكراً لتحديث Dota 2 SkinForge. إليك أحدث التغييرات.",
+      "loading": "جارٍ تحميل ملاحظات الإصدار…",
+      "loadError": "تعذر تحميل ملاحظات الإصدار حالياً. يمكنك مراجعة صفحة الإصدار للتفاصيل.",
+      "fallback": "يتضمن هذا التحديث إصلاحات وتحسينات، والمزيد في الطريق.",
+      "viewReleasePage": "عرض صفحة الإصدار",
+      "letsGo": "هيا نبدأ"
+    }
+  },
+  "about": {
+    "versionSub": "{{version}} — حزمة التخصيص المحلية",
+    "latestBadge": "الأحدث",
+    "installVersion": "تثبيت {{version}}",
+    "updateToVersion": "التحديث إلى {{version}}",
+    "cards": {
+      "howItWorksTitle": "كيف يعمل",
+      "howItWorksBody": "يضيف SkinForge مسار بحث مخصصاً في gameinfo_branchspecific.gi ويحزم ملف items_game.txt معدّلاً داخل VPK ليحمّله محرك Source 2 قبل الملفات الأساسية.",
+      "noInjectionTitle": "بدون حقن برمجي",
+      "noInjectionBody": "على عكس الأدوات التجارية، لا يحقن SkinForge أي ملفات DLL أو ذاكرة في dota2.exe، بل يعمل بالكامل عبر محمّل الملفات الأصلي من Valve.",
+      "steamUpdatesTitle": "تحديثات Steam",
+      "steamUpdatesBody": "عندما يحدّث Steam لعبة Dota 2، يُعاد ضبط gameinfo_branchspecific.gi. يكتشف SkinForge ذلك ويعرض تنبيهاً لإعادة تطبيق كل شيء بنقرة واحدة.",
+      "officialContentTitle": "محتوى Valve الرسمي فقط",
+      "officialContentBody": "كل عنصر تجميلي موجود مسبقاً على قرصك ضمن أرشيفات VPK الرسمية من Valve. يقوم SkinForge فقط بتوجيه المعرّفات لكل خانة دون ملفات خارجية."
+    },
+    "disclaimer": {
+      "title": "الاستخدام على مسؤوليتك الخاصة",
+      "body": "يقوم SkinForge بتعديل ملفات اللعبة المحلية على جهازك. ورغم أنه يعتمد فقط على آلية تحميل الأصول الأصلية من Valve ولا يحقن أي كود في dota2.exe، لا يقدم المطور أي ضمانات بشأن شروط خدمة Valve أو حالة VAC أو التحديثات المستقبلية. التغييرات مرئية لك فقط. استخدم زر الاستعادة دائماً قبل التحقق من سلامة ملفات اللعبة في Steam.",
+      "notAffiliated": "غير تابع لشركة Valve Corporation ولا معتمد منها."
+    }
+  },
+  "bugReport": {
+    "title": "الإبلاغ عن خطأ",
+    "subtitle": "ينشئ بلاغاً عاماً في مستودع GitHub الخاص بنا.",
+    "tabNew": "بلاغ جديد",
+    "tabHistory": "بلاغاتي",
+    "alreadyReportedTitle": "تم الإبلاغ عنه مسبقاً",
+    "sentTitle": "تم إرسال البلاغ. شكراً لك!",
+    "alreadyReportedBody": "تم الإبلاغ عن هذا الخطأ سابقاً، لذا لم يتم إنشاء بلاغ جديد.",
+    "sentBody": "تم إنشاء بلاغك على GitHub وستتم مراجعته.",
+    "viewIssue": "عرض البلاغ",
+    "notConfigured": "الإبلاغ عن الأخطاء غير مهيأ في هذا الإصدار، لذا لا يمكن إرسال البلاغات.",
+    "fieldTitle": "العنوان *",
+    "fieldTitlePlaceholder": "ملخص قصير، مثل: فشل التثبيت بعد اختيار Arcana",
+    "fieldDescription": "ما الذي حدث؟ *",
+    "fieldDescriptionPlaceholder": "اشرح ما حدث وما الذي كنت تتوقعه بدلاً من ذلك.",
+    "fieldSteps": "خطوات إعادة المشكلة",
+    "fieldStepsPlaceholder": "1. فتح الأبطال\n2. تجهيز ...\n3. الضغط على تطبيق التعديلات",
+    "screenshotLabel": "لقطة شاشة (اختياري)",
+    "screenshotAlt": "لقطة شاشة مرفقة",
+    "attachedSize": "تم إرفاق {{size}} كيلوبايت",
+    "captureWindow": "التقاط نافذة التطبيق",
+    "chooseImage": "اختيار صورة…",
+    "includeLogs": "تضمين السجلات الأخيرة وتفاصيل الأخطاء",
+    "includeLogsHint": "يتم دائماً تضمين إصدار التطبيق والنظام ومواصفات الجهاز الأساسية. تُزال أسماء المستخدمين والبريد ومعرّفات Steam والرموز تلقائياً.",
+    "hidePreview": "إخفاء البيانات التي سيتم إرسالها",
+    "showPreview": "معاينة البيانات التي سيتم إرسالها",
+    "publicNotice": "البلاغات عامة. لا تضمّن كلمات مرور أو معلومات شخصية في النص أو الصورة.",
+    "sending": "جارٍ الإرسال…",
+    "sendReport": "إرسال البلاغ",
+    "allReports": "جميع البلاغات",
+    "viewOnGitHub": "عرض على GitHub",
+    "stateClosed": "مغلق",
+    "stateOpen": "مفتوح",
+    "stateSaved": "محفوظ",
+    "updatesAndReplies": "التحديثات والردود ({{count}})",
+    "noReplies": "لا توجد ردود بعد. يمكنك إضافة تفاصيل جديدة أدناه.",
+    "you": "أنت",
+    "offlineBanner": "عرض البلاغات المحفوظة محلياً (غير متصل)",
+    "historyHint": "اضغط على بلاغ لعرض الردود أو إضافة تحديث",
+    "loadingReports": "جارٍ تحميل بلاغاتك…",
+    "emptyHistory": "لم ترسل أي بلاغات أخطاء من هذا التثبيت بعد.",
+    "replyPlaceholder": "أضف تحديثاً أو تفاصيل إضافية أو رداً...",
+    "attachImage": "إرفاق صورة",
+    "sendUpdate": "إرسال التحديث",
+    "errors": {
+      "loadDiagnostics": "تعذر تحميل معلومات التشخيص. أغلق النافذة وأعد فتحها.",
+      "captureWindow": "تعذر التقاط صورة للنافذة.",
+      "attachImage": "تعذر إرفاق هذه الصورة.",
+      "sendReport": "فشل إرسال البلاغ.",
+      "postUpdate": "تعذر إرسال تحديثك."
+    }
+  },
+  "dialogs": {
+    "dotaRunningTitle": "Dota 2 قيد التشغيل",
+    "dotaRunningMessage": "لعبة Dota 2 تعمل حالياً. يرجى إغلاقها قبل تطبيق التعديلات.",
+    "nothingSelectedTitle": "لم يتم تحديد شيء",
+    "nothingSelectedMessage": "جهّز عنصراً تجميلياً أو اختر أيقونة قدرة قبل تطبيق التعديلات. استخدم «استعادة» لإزالة التعديلات المثبتة.",
+    "installFailedTitle": "فشل التثبيت",
+    "installFailedMessage": "فشل تطبيق التعديلات:\n{{error}}",
+    "installErrorTitle": "خطأ في التثبيت",
+    "installErrorMessage": "فشل تطبيق التعديلات: {{error}}",
+    "restoreTitle": "استعادة ملفات اللعبة",
+    "restoreMessage": "هل تريد استعادة ملفات اللعبة الأصلية؟ سيؤدي ذلك إلى تعطيل جميع العناصر المعدّلة.",
+    "restoreFailedTitle": "فشلت الاستعادة",
+    "restoreFailedMessage": "فشلت الاستعادة:\n{{error}}",
+    "restoreErrorTitle": "خطأ في الاستعادة",
+    "restoreErrorMessage": "فشلت الاستعادة: {{error}}",
+    "clearLoadoutTitle": "مسح التشكيلة",
+    "clearLoadoutMessage": "هل تريد مسح جميع العناصر المجهزة وتعديلات أيقونات القدرات؟"
+  },
+  "logs": {
+    "dotaClosed": "تم إغلاق Dota 2 — جاهز لتطبيق التعديلات أو استعادة الملفات.",
+    "loadedHeroes": "تم تحميل {{count}} بطلاً من قاعدة البيانات المحلية.",
+    "dotaIdentified": "تم تحديد تثبيت Dota 2: {{path}}",
+    "dotaNotFound": "لم يتم العثور على مجلد Dota 2 تلقائياً. يرجى تحديده من الإعدادات.",
+    "initError": "خطأ في التهيئة: {{error}}",
+    "settingsSaved": "تم حفظ الإعدادات بنجاح.",
+    "settingsSaveFailed": "فشل حفظ الإعدادات: {{error}}",
+    "settingsReset": "تمت إعادة الإعدادات إلى الوضع الافتراضي.",
+    "gameDirUpdated": "تم تحديث مجلد اللعبة: {{path}}",
+    "dirSelectFailed": "فشل اختيار المجلد: {{error}}",
+    "iconCacheCleared": "تم مسح ذاكرة الأيقونات المحلية بنجاح.",
+    "iconCacheClearFailed": "فشل مسح ذاكرة الأيقونات: {{error}}",
+    "assetCacheCleared": "تم مسح ذاكرة الأصول التجميلية بنجاح.",
+    "assetCacheClearFailed": "فشل مسح ذاكرة الأصول التجميلية: {{error}}",
+    "nothingSelected": "لم يتم تحديد أي عناصر تجميلية أو أيقونات قدرات.",
+    "preparingPack": "جارٍ تجهيز العناصر المخصصة وحزمة VPK...",
+    "buildingPack": "جارٍ بناء حزمة التعديلات ({{slots}} خانات تجميلية و{{icons}} أيقونات قدرات)...",
+    "zeroItemsMatched": "تنبيه: تمت مطابقة 0 عنصر مع مخطط اللعبة. يرجى اختيار عناصر صالحة.",
+    "installedPack": "تم تثبيت حزمة التعديلات مع تعديل {{count}} كتلة عنصر.",
+    "zeroItemsApplied": "تنبيه: تم تطبيق 0 عنصر",
+    "modsInstalled": "تم تثبيت التعديلات",
+    "skippedSelections": "تعذر تطبيق {{count}} اختيار(ات): {{items}}",
+    "applyCancelled": "تم إلغاء تطبيق التعديلات.",
+    "cancelled": "تم الإلغاء",
+    "installFailed": "فشل التثبيت: {{error}}",
+    "installFailedShort": "فشل التثبيت",
+    "installError": "خطأ في التثبيت: {{error}}",
+    "cancellingBuild": "جارٍ إلغاء البناء...",
+    "restoringConfig": "جارٍ استعادة إعدادات اللعبة الأصلية...",
+    "restoringFiles": "جارٍ استعادة ملفات Dota 2 الأصلية...",
+    "restoreComplete": "اكتملت الاستعادة! عادت اللعبة إلى حالتها الأصلية.",
+    "restored": "تمت الاستعادة",
+    "restoreFailed": "فشلت الاستعادة: {{error}}",
+    "restoreError": "خطأ في الاستعادة: {{error}}",
+    "refreshingStatus": "جارٍ تحديث الحالة...",
+    "statusRefreshFailed": "فشل تحديث الحالة: {{error}}",
+    "checkingUpdates": "جارٍ التحقق من التحديثات...",
+    "updateCheckFailed": "فشل التحقق من التحديثات: {{error}}",
+    "updateAvailable": "يتوفر إصدار جديد من SkinForge: {{version}}!",
+    "upToDate": "SkinForge محدّث ({{version}}).",
+    "updateCheckError": "خطأ في التحقق من التحديثات: {{error}}",
+    "downloadingUpdate": "جارٍ تنزيل التحديث: {{filename}}...",
+    "updateDownloaded": "تم تنزيل التحديث والتحقق من سلامته (SHA-256: {{hash}}...)",
+    "updateDownloadFailed": "فشل تنزيل التحديث: {{error}}",
+    "downloadFailed": "فشل التنزيل: {{error}}",
+    "launchingInstaller": "جارٍ تشغيل مثبّت التحديث الموثّق...",
+    "launchUpdateFailed": "فشل تشغيل التحديث: {{error}}",
+    "equippedItem": "تم تجهيز {{item}} على {{hero}} [{{slot}}].",
+    "resetSlot": "تمت إعادة {{hero}} [{{slot}}] إلى النموذج الرسمي.",
+    "resetHeroSlots": "تمت إعادة الخانات النشطة لـ {{hero}} إلى الافتراضي.",
+    "clearedLoadout": "تم مسح {{slots}} خانة تجميلية و{{icons}} أيقونة قدرة.",
+    "createdPreset": "تم إنشاء الإعداد المسبق «{{name}}».",
+    "appliedPreset": "تم تطبيق الإعداد المسبق «{{name}}».",
+    "deletedPreset": "تم حذف الإعداد المسبق.",
+    "createdHeroPreset": "تم إنشاء إعداد مسبق للبطل «{{name}}» لـ {{hero}}.",
+    "appliedHeroPreset": "تم تطبيق إعداد البطل «{{name}}» لـ {{hero}}.",
+    "deletedHeroPreset": "تم حذف الإعداد المسبق للبطل.",
+    "clearedPresets": "تم مسح جميع الإعدادات المسبقة.",
+    "launchingDota": "جارٍ تشغيل Dota 2 عبر Steam ({{args}})...",
+    "noFlags": "بدون معاملات",
+    "launchWarning": "تحذير التشغيل: {{error}}",
+    "launchFailed": "فشل تشغيل Dota 2: {{error}}",
+    "exportedBackup": "تم تصدير النسخة الاحتياطية ({{filename}}).",
+    "importBackupFailed": "فشل استيراد الإعدادات: {{error}}",
+    "importedBackup": "تم استيراد النسخة الاحتياطية. جارٍ إعادة التحميل...",
+    "bugReportDuplicate": "بلاغ الخطأ موجود مسبقاً.",
+    "bugReportSent": "تم إرسال بلاغ الخطأ. شكراً لك!",
+    "bugReportFailed": "فشل إرسال بلاغ الخطأ: {{error}}"
+  }
+}

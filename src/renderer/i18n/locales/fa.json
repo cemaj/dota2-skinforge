@@ -1,0 +1,615 @@
+{
+  "common": {
+    "cancel": "انصراف",
+    "confirm": "تأیید",
+    "ok": "باشه",
+    "close": "بستن",
+    "delete": "حذف",
+    "save": "ذخیره",
+    "saved": "ذخیره شد!",
+    "reset": "بازنشانی",
+    "refresh": "بروزرسانی",
+    "later": "بعداً",
+    "copy": "کپی",
+    "copied": "کپی شد!",
+    "remove": "حذف",
+    "all": "همه",
+    "default": "پیش‌فرض",
+    "active": "فعال",
+    "checking": "در حال بررسی...",
+    "working": "در حال انجام...",
+    "notDetected": "شناسایی نشد",
+    "unknownError": "خطای ناشناخته"
+  },
+  "errorBoundary": {
+    "title": "مشکلی پیش آمد",
+    "description": "در رابط کاربری SkinForge خطای غیرمنتظره‌ای رخ داد. بارگذاری مجدد معمولاً مشکل را برطرف می‌کند.",
+    "reload": "بارگذاری مجدد برنامه"
+  },
+  "nav": {
+    "cosmetics": "آیتم‌ها",
+    "heroes": "هیروها",
+    "world": "دنیا",
+    "interface": "رابط بازی",
+    "libraryAndTools": "کتابخانه و ابزارها",
+    "presets": "پریست‌ها",
+    "launch": "اجرای بازی",
+    "settings": "تنظیمات",
+    "about": "درباره",
+    "reportBug": "گزارش باگ",
+    "language": "زبان",
+    "status": {
+      "checking": "در حال بررسی...",
+      "modsActiveVpk": "مادها فعال (vpk آماده)",
+      "modsActive": "مادها فعال",
+      "vanilla": "اصلی (بدون ماد)",
+      "dotaNotFound": "Dota 2 پیدا نشد"
+    }
+  },
+  "topbar": {
+    "running": "در حال اجرا",
+    "globalSearchTitle": "جستجوی سریع هیروها، ست‌ها و آیتم‌ها (Ctrl+K)",
+    "play": "اجرا",
+    "playTitle": "اجرای Dota 2 از طریق Steam",
+    "applyMods": "اعمال مادها",
+    "applyModsUnappliedTitle": "تغییرات اعمال‌نشده دارید",
+    "applyModsTitle": "ساخت و اعمال آیتم‌های انتخاب‌شده",
+    "unappliedChanges": "تغییرات اعمال‌نشده",
+    "clearAll": "پاک کردن همه",
+    "clearAllTitle": "پاک کردن همه آیتم‌ها و آیکون‌های انتخاب‌شده",
+    "clearAllEmptyTitle": "هیچ آیتم یا آیکون اسپیلی انتخاب نشده است",
+    "restore": "بازگردانی",
+    "restoreTitle": "بازگردانی فایل‌های اصلی Dota 2 (حذف کامل مادها)",
+    "refreshTitle": "بروزرسانی وضعیت",
+    "categories": {
+      "hero": {
+        "name": "آیتم‌های هیرو",
+        "title": "هیروها و آیتم‌ها",
+        "sub": "هیرویی را انتخاب کنید تا اسلات‌های آن را شخصی‌سازی کنید"
+      },
+      "world": {
+        "name": "دنیا و محیط بازی",
+        "title": "دنیا و محیط بازی",
+        "sub": "زمین بازی، آب‌وهوا، کوریر، وارد، کریپ، تاور و موسیقی را تغییر دهید"
+      },
+      "interface": {
+        "name": "رابط و صدا",
+        "title": "رابط و صدا",
+        "sub": "گوینده‌ها، پوسته HUD، نشانگر ماوس، صفحه بارگذاری و امبلم‌ها را تنظیم کنید"
+      }
+    },
+    "tabs": {
+      "presets": {
+        "title": "پریست‌های آیتم",
+        "sub": "ذخیره و اعمال سریع چیدمان کامل همه هیروها"
+      },
+      "launch": {
+        "title": "تنظیمات اجرای Steam",
+        "sub": "بهینه‌سازی پارامترهای اجرا برای FPS بهتر و ورود سریع‌تر"
+      },
+      "settings": {
+        "title": "تنظیمات و حافظه",
+        "sub": "پیکربندی مسیر بازی و تنظیمات خودکار"
+      },
+      "about": {
+        "title": "درباره {{appName}}",
+        "sub": "معماری برنامه و نکات ایمنی"
+      }
+    },
+    "patchAlert": {
+      "prefix": "استیم بازی Dota 2 را آپدیت کرد و مادها ریست شدند.",
+      "cta": "الان دوباره اعمال شود؟",
+      "button": "اعمال سریع"
+    }
+  },
+  "console": {
+    "title": "گزارش فعالیت",
+    "ready": "آماده",
+    "copyTitle": "کپی کردن گزارش‌ها",
+    "clearTitle": "پاک کردن گزارش‌ها"
+  },
+  "armory": {
+    "searchPlaceholder": "جستجوی هیرو، کریپ، موسیقی، آب‌وهوا...",
+    "equipped": "انتخاب‌شده",
+    "favorites": "علاقه‌مندی‌ها",
+    "noMatchingEntries": "موردی یافت نشد.",
+    "attributes": {
+      "all": "همه",
+      "str": "قدرت",
+      "agi": "چابکی",
+      "int": "هوش",
+      "uni": "همه‌کاره",
+      "strength": "قدرت",
+      "agility": "چابکی",
+      "intelligence": "هوش",
+      "universal": "همه‌کاره"
+    },
+    "sidebar": {
+      "global": "عمومی",
+      "slotBadge_one": "{{count}} اسلات",
+      "slotBadge_other": "{{count}} اسلات",
+      "iconBadge_one": "{{count}} آیکون",
+      "iconBadge_other": "{{count}} آیکون",
+      "abilityIconBadge_one": "{{count}} آیکون اسپیل",
+      "abilityIconBadge_other": "{{count}} آیکون اسپیل",
+      "pinFavorite": "افزودن به علاقه‌مندی‌ها",
+      "removeFavorite": "حذف از علاقه‌مندی‌ها",
+      "favoriteAria": "افزودن {{name}} به علاقه‌مندی‌ها",
+      "unfavoriteAria": "حذف {{name}} از علاقه‌مندی‌ها"
+    },
+    "empty": {
+      "title": "یک هیرو یا دسته انتخاب کنید",
+      "description": "هر هیرو، کریپ، کوریر، موسیقی یا آب‌وهوایی را برای انتخاب آیتم برگزینید"
+    },
+    "header": {
+      "cosmeticCategory": "دسته آیتم",
+      "resetToDefault": "بازنشانی به پیش‌فرض",
+      "defaultModel": "مدل پیش‌فرض",
+      "persona": "پرسونا",
+      "completeSet": "ست کامل"
+    },
+    "summary": {
+      "activeSetLabel": "ست فعال:",
+      "equippedSetValue": "{{name}} (ست {{rarity}})",
+      "customLoadout": "چیدمان سفارشی ({{modified}}/{{total}} تغییر یافته)",
+      "defaultLoadout": "چیدمان پیش‌فرض",
+      "saveAsHeroPreset": "ذخیره پریست هیرو",
+      "personaPreset": "پریست پرسونا",
+      "heroPreset": "پریست هیرو",
+      "deleteHeroPresetTitle": "حذف پریست هیرو",
+      "deleteHeroPresetMessage": "پریست هیرو «{{name}}» حذف شود؟",
+      "deleteHeroPresetAria": "حذف پریست هیرو {{name}}"
+    },
+    "slotCard": {
+      "officialBaseModel": "مدل اصلی بازی",
+      "piecesCount_one": "{{count}} قطعه",
+      "piecesCount_other": "{{count}} قطعه",
+      "recommendedNote": "برای بهترین نمایش، همراه با یک آیتم در اسلات {{slot}} استفاده کنید.",
+      "chooseSlotAria": "انتخاب {{slot}}: {{item}}",
+      "resetLoadoutAria": "بازنشانی چیدمان به پیش‌فرض",
+      "resetSlotAria": "بازنشانی {{slot}} به پیش‌فرض",
+      "inspectAria": "پیش‌نمایش {{name}}",
+      "inspectTooltip": "مشاهده پیش‌نمایش بزرگ‌تر"
+    },
+    "picker": {
+      "modalTitle": "آیتم‌های {{hero}}",
+      "searchAriaSets": "جستجوی ست‌ها",
+      "searchAriaCosmetics": "جستجوی آیتم‌ها",
+      "searchSetsPlaceholder": "جستجوی ست یا قطعات",
+      "searchCosmeticsPlaceholder": "جستجوی آیتم",
+      "cosmeticsAria": "آیتم‌ها",
+      "rarityAria": "کمیابی",
+      "valveOfficialBase": "مدل رسمی Valve",
+      "noMatches": "هیچ آیتمی با فیلتر شما مطابقت ندارد.",
+      "includedItems": "آیتم‌های موجود در ست",
+      "equipEntireSet": "انتخاب کل ست",
+      "equipEntireSetTitle": "انتخاب هر {{count}} قطعه از «{{name}}»"
+    },
+    "style": {
+      "tooltip": "استایل: {{name}}",
+      "listboxAria": "استایل‌های آیتم"
+    },
+    "prismatic": {
+      "customLabel": "سفارشی {{hex}}",
+      "tooltip": "رنگ پریزماتیک: {{label}} ({{hex}})",
+      "modalTitle": "رنگ جم پریزماتیک",
+      "modalSubtitle": "{{item}} — یک جم رسمی یا رنگ دلخواه انتخاب کنید",
+      "customColor": "رنگ سفارشی",
+      "pickCustomColorAria": "انتخاب رنگ سفارشی",
+      "officialGems": "جم‌های پریزماتیک رسمی ({{count}})",
+      "filterPlaceholder": "فیلتر جم‌ها...",
+      "noMatches": "جم پریزماتیکی با «{{query}}» پیدا نشد."
+    },
+    "abilityIcons": {
+      "title": "آیکون‌های اسپیل",
+      "resetIcons": "بازنشانی آیکون‌ها",
+      "customIcon": "آیکون سفارشی",
+      "fromEquipped": "از آیتم‌های انتخاب‌شده",
+      "defaultIcon": "آیکون پیش‌فرض",
+      "abilitySlot": "اسپیل {{slot}}",
+      "changeIconAria": "{{name}}. {{detail}}. تغییر آیکون",
+      "loading": "در حال بارگذاری آیکون‌های اسپیل…",
+      "unavailable": "آیکون‌های اسپیل در دسترس نیست. مسیر نصب Dota 2 را بررسی کنید.",
+      "pickerSubtitle": "یک آیکون اسپیل انتخاب کنید",
+      "searchPlaceholder": "جستجوی آیکون",
+      "libraryAria": "کتابخانه آیکون",
+      "heroIcons": "آیکون‌های هیرو",
+      "allIcons": "همه آیکون‌ها",
+      "useLoadoutIcon": "استفاده از آیکون چیدمان",
+      "iconCount_one": "{{count}} آیکون",
+      "iconCount_other": "{{count}} آیکون",
+      "defaultPrefix": "پیش‌فرض · {{name}}",
+      "noMatches": "آیکونی با جستجوی شما پیدا نشد.",
+      "showMore": "نمایش بیشتر"
+    },
+    "globalSearch": {
+      "placeholder": "رفتن به هر هیرو، ست، آرکانا، زمین، کوریر...",
+      "noMatches": "هیچ هیرو، ست یا آیتمی برای «{{query}}» پیدا نشد."
+    },
+    "preview": {
+      "defaultTitle": "آیتم",
+      "styleCaption": "استایل: {{name}}",
+      "previewStyles": "پیش‌نمایش استایل‌ها ({{count}})",
+      "includedPieces": "قطعات موجود ({{count}})",
+      "backToSetCover": "بازگشت به تصویر ست",
+      "equipSet": "انتخاب ست",
+      "equip": "انتخاب",
+      "previousItem": "آیتم قبلی",
+      "nextItem": "آیتم بعدی",
+      "zoomOut": "کوچک‌نمایی",
+      "zoomIn": "بزرگ‌نمایی",
+      "resetZoom": "بازنشانی زوم",
+      "zoomHint": "برای زوم اسکرول کنید یا روی + بزنید",
+      "normalSizeAria": "اندازه معمولی پیش‌نمایش",
+      "expandSizeAria": "بزرگ کردن قاب پیش‌نمایش",
+      "normalSizeTitle": "اندازه معمولی",
+      "largerFrameTitle": "قاب بزرگ‌تر"
+    }
+  },
+  "presets": {
+    "title": "پریست‌های ذخیره‌شده",
+    "subtitle": "چیدمان کامل آیتم‌های همه هیروها را ذخیره کنید و سریع بین آن‌ها جابه‌جا شوید",
+    "newPreset": "پریست جدید",
+    "applyLoadout": "اعمال چیدمان",
+    "deleteTitle": "حذف پریست",
+    "deleteMessage": "پریست «{{name}}» حذف شود؟",
+    "emptyTitle": "هنوز پریستی ندارید",
+    "emptyDescription": "آیتم‌های خود را بچینید و روی «پریست جدید» بزنید تا یک نسخه کامل از همه هیروها ذخیره شود.",
+    "summaryHeroes_one": "{{count}} هیرو",
+    "summaryHeroes_other": "{{count}} هیرو",
+    "summarySlots_one": "{{count}} اسلات انتخاب‌شده",
+    "summarySlots_other": "{{count}} اسلات انتخاب‌شده",
+    "summaryIcons_one": "{{count}} آیکون سفارشی",
+    "summaryIcons_other": "{{count}} آیکون سفارشی",
+    "modal": {
+      "saveHeroTitle": "ذخیره پریست {{hero}}",
+      "nameTitle": "نام پریست",
+      "heroPlaceholder": "مثلاً ست دلخواه {{hero}}",
+      "fullPlaceholder": "مثلاً ست آرکانای PA من",
+      "heroNameRequired": "لطفاً نامی برای پریست هیرو وارد کنید.",
+      "presetNameRequired": "لطفاً نامی برای پریست وارد کنید.",
+      "saveHeroButton": "ذخیره پریست هیرو",
+      "saveButton": "ذخیره پریست"
+    }
+  },
+  "launch": {
+    "title": "تنظیمات اجرای Steam",
+    "subtitle": "سرعت ورود و عملکرد Dota 2 را بهینه کنید. این گزینه‌ها هنگام کلیک روی اجرا به‌صورت خودکار اعمال می‌شوند.",
+    "options": {
+      "novid": {
+        "title": "رد کردن ویدیوهای شروع",
+        "desc": "حذف ویدیوی ابتدایی Valve هنگام باز شدن بازی."
+      },
+      "map": {
+        "title": "پیش‌بارگذاری نقشه",
+        "desc": "بارگذاری نقشه Dota در رم هنگام شروع برای جلوگیری از لگ در اولین مچ."
+      },
+      "high": {
+        "title": "اولویت بالای CPU",
+        "desc": "افزایش اولویت پردازنده برای فریم‌ریت روان‌تر در درگیری‌ها."
+      },
+      "console": {
+        "title": "کنسول توسعه‌دهنده",
+        "desc": "فعال کردن کنسول داخل بازی با کلید ~."
+      },
+      "nojoy": {
+        "title": "غیرفعال کردن بررسی دسته بازی",
+        "desc": "توقف بررسی پس‌زمینه کنترلر برای آزادسازی CPU."
+      },
+      "dx11": {
+        "title": "اجبار به DirectX 11",
+        "desc": "استفاده از DX11 برای سازگاری و پایداری بهتر در کارت‌های گرافیک قدیمی‌تر."
+      }
+    },
+    "customArgs": {
+      "label": "پارامترهای اضافی اجرا",
+      "placeholder": "مثلاً -fullscreen -refresh 144 +exec autoexec.cfg",
+      "hint": "پارامترهای اختیاری خط فرمان برای ارسال به Dota 2 هنگام اجرا."
+    },
+    "generated": {
+      "label": "رشته اجرای تولیدشده برای Steam:",
+      "playButton": "اجرای Dota 2",
+      "playTitle": "اجرای Dota 2 با این پارامترها",
+      "noParameters": "(بدون پارامتر)",
+      "autoAppliedTitle": "اعمال خودکار توسط SkinForge",
+      "autoAppliedBody": "وقتی روی «اجرا» (اینجا یا در نوار بالا) بزنید، SkinForge بازی Dota 2 را به‌طور خودکار با این پارامترها از طریق Steam اجرا می‌کند.",
+      "steamHint": "برای استفاده از این گزینه‌ها هنگام اجرای مستقیم از Steam: متن بالا را کپی کنید، در Steam روی Dota 2 راست‌کلیک کرده و در Properties → General آن را در Launch Options قرار دهید."
+    }
+  },
+  "settings": {
+    "title": "تنظیمات",
+    "subtitle": "تنظیمات {{appName}} و مسیر Dota 2 را پیکربندی کنید",
+    "saveButton": "ذخیره تنظیمات",
+    "language": {
+      "section": "زبان",
+      "label": "زبان رابط کاربری",
+      "description": "زبان رابط برنامه را تغییر می‌دهد. نام هیروها، آیتم‌ها و اسپیل‌های Dota 2 به انگلیسی باقی می‌ماند."
+    },
+    "installation": {
+      "section": "نصب Dota 2",
+      "gameDir": "پوشه بازی",
+      "browse": "انتخاب پوشه...",
+      "modFolder": "نام پوشه ماد",
+      "modFolderInvalid": "از ۱ تا ۶۴ حرف انگلیسی، عدد، خط تیره یا زیرخط استفاده کنید (نام پوشه‌های اصلی Dota مجاز نیست). نام نامعتبر به skinforge برمی‌گردد.",
+      "modFolderHint": "پوشه‌ای که داخل مسیر بازی ساخته می‌شود. فقط حروف انگلیسی، اعداد، خط تیره و زیرخط."
+    },
+    "behavior": {
+      "section": "رفتار برنامه",
+      "autoDetect": "تشخیص خودکار آپدیت بازی",
+      "autoDetectDesc": "نمایش هشدار وقتی استیم فایل‌های ماد را بازنشانی می‌کند",
+      "launchAfter": "اجرای Dota 2 پس از اعمال",
+      "launchAfterDesc": "اجرای خودکار Dota 2 بلافاصله پس از نصب مادها",
+      "confirmRestore": "تأیید پیش از بازگردانی",
+      "confirmRestoreDesc": "پرسیدن تأییدیه پیش از حذف مادها",
+      "autoCheckUpdates": "بررسی خودکار آپدیت برنامه",
+      "autoCheckUpdatesDesc": "بررسی نسخه‌های جدید SkinForge هنگام شروع"
+    },
+    "network": {
+      "section": "شبکه",
+      "proxyUrl": "آدرس پروکسی",
+      "proxyInvalid": "یک آدرس پروکسی معتبر وارد کنید (http، https، socks4 یا socks5، مثلاً socks5://127.0.0.1:1080). برای استفاده از پروکسی سیستم یا VPN خالی بگذارید.",
+      "proxyHint": "اختیاری. برای استفاده از پروکسی سیستم یا VPN خالی بگذارید. در صورت اختلال اینترنت هنگام دانلود فایل‌ها مفید است."
+    },
+    "backup": {
+      "section": "پشتیبان‌گیری و انتقال تنظیمات",
+      "title": "خروجی یا ورودی تنظیمات",
+      "description": "چیدمان‌ها، پریست‌ها، استایل‌ها، آیکون‌های اسپیل، علاقه‌مندی‌ها و تنظیمات را در یک فایل JSON ذخیره یا منتقل کنید.",
+      "exportButton": "خروجی گرفتن",
+      "importButton": "ورود فایل",
+      "exportedFeedback": "پشتیبان تنظیمات ذخیره شد!",
+      "importTitle": "ورود پشتیبان تنظیمات",
+      "importMessage": "بازگردانی {{parts}}؟ چیدمان‌ها و پریست‌های فعلی شما جایگزین خواهند شد.",
+      "importConfirm": "ورود و بارگذاری مجدد",
+      "partHeroes_one": "{{count}} هیروی انتخاب‌شده",
+      "partHeroes_other": "{{count}} هیروی انتخاب‌شده",
+      "partPresets_one": "{{count}} پریست کامل",
+      "partPresets_other": "{{count}} پریست کامل",
+      "partHeroPresets_one": "{{count}} پریست هیرو",
+      "partHeroPresets_other": "{{count}} پریست هیرو",
+      "partFavorites_one": "{{count}} علاقه‌مندی",
+      "partFavorites_other": "{{count}} علاقه‌مندی",
+      "partSettings": "تنظیمات برنامه"
+    },
+    "cache": {
+      "section": "حافظه پنهان فایل‌ها و آیکون‌ها",
+      "iconCache": "کش محلی آیکون‌ها",
+      "iconCacheStats_one": "{{count}} مورد در کش ({{size}})",
+      "iconCacheStats_other": "{{count}} مورد در کش ({{size}})",
+      "clearCache": "پاک کردن کش",
+      "clearCacheTitle": "پاک کردن کش آیکون‌ها",
+      "clearCacheMessage": "کش آیکون‌های استخراج‌شده پاک شود؟ SkinForge می‌تواند آن را از بسته داخلی بازیابی کند.",
+      "assetCache": "بسته‌های آیتم دانلودشده",
+      "assetCacheStats_one": "{{count}} بسته در کش ({{size}})",
+      "assetCacheStats_other": "{{count}} بسته در کش ({{size}})",
+      "clearAssets": "پاک کردن فایل‌ها",
+      "clearAssetsTitle": "پاک کردن کش فایل‌های آیتم",
+      "clearAssetsMessage": "بسته‌های دانلودشده آرکانا، پرسونا و زمین بازی حذف شوند؟ در صورت نیاز دوباره به‌صورت خودکار دانلود می‌شوند."
+    },
+    "updates": {
+      "section": "بروزرسانی برنامه",
+      "versionLabel": "نسخه SkinForge",
+      "upToDate": "به‌روز",
+      "readyBadge": "آماده: {{version}}",
+      "newBadge": "جدید: {{version}}",
+      "statusChecking": "در حال بررسی نسخه‌های جدید در GitHub...",
+      "statusDownloading": "در حال دانلود آپدیت...",
+      "statusDownloaded": "آپدیت {{version}} دانلود شد و آماده نصب است.",
+      "statusAvailable": "نسخه جدیدتر ({{version}}) آماده دانلود است.",
+      "statusError": "اتصال به GitHub Releases برقرار نشد.",
+      "statusIdle": "مخزن رسمی GitHub را برای نسخه‌های جدید بررسی می‌کند.",
+      "installUpdate": "نصب آپدیت",
+      "viewUpdate": "مشاهده آپدیت",
+      "checkForUpdates": "بررسی آپدیت"
+    },
+    "dangerZone": {
+      "section": "بخش حساس",
+      "clearPresetsLabel": "حذف تمام پریست‌های ذخیره‌شده",
+      "clearPresetsButton": "حذف پریست‌ها",
+      "clearPresetsTitle": "حذف پریست‌های ذخیره‌شده",
+      "clearPresetsMessage": "همه پریست‌های ذخیره‌شده حذف شوند؟ این عمل قابل بازگشت نیست.",
+      "resetSettingsLabel": "بازنشانی تمام تنظیمات به پیش‌فرض",
+      "resetSettingsButton": "بازنشانی تنظیمات",
+      "resetSettingsTitle": "بازنشانی تنظیمات",
+      "resetSettingsMessage": "تمام تنظیمات به حالت پیش‌فرض برگردانده شوند؟"
+    }
+  },
+  "updates": {
+    "modal": {
+      "title": "بروزرسانی جدید موجود است",
+      "currentVersion": "نسخه فعلی: {{version}}",
+      "installed": "نصب‌شده",
+      "releaseNotes": "تغییرات نسخه",
+      "viewOnGitHub": "مشاهده در GitHub",
+      "noReleaseNotes": "توضیحاتی برای این نسخه ثبت نشده است.",
+      "chooseFormat": "انتخاب نوع فایل دانلود",
+      "portableTitle": "نسخه پرتابل",
+      "portableDesc": "یک فایل .exe بدون نیاز به نصب ({{size}})",
+      "installerTitle": "نصب‌کننده ویندوز",
+      "installerDesc": "فایل نصب .exe همراه با میان‌بر ({{size}})",
+      "notAvailable": "برای این نسخه موجود نیست",
+      "downloadedTitle": "بروزرسانی با موفقیت دانلود شد!",
+      "downloadedDesc": "برای اجرای نسخه جدید و بستن برنامه فعلی روی دکمه زیر بزنید.",
+      "integrityVerified": "سلامت فایل تأیید شد (SHA-256: {{hash}}...)",
+      "downloadFailed": "دانلود خودکار آپدیت ناموفق بود. می‌توانید آن را مستقیماً از GitHub Releases دانلود کنید.",
+      "linuxNotice": "آپدیت خودکار درون‌برنامه‌ای در لینوکس هنوز فعال نیست. آخرین فایل .AppImage را از GitHub Releases دانلود و جایگزین کنید.",
+      "downloadOnGitHub": "دانلود از GitHub Releases",
+      "downloadAndUpdate": "دانلود و بروزرسانی",
+      "installAndRestart": "نصب و راه‌اندازی مجدد"
+    },
+    "progress": {
+      "downloading": "در حال دانلود آپدیت...",
+      "starting": "در حال شروع...",
+      "connecting": "در حال اتصال..."
+    },
+    "whatsNew": {
+      "title": "تغییرات نسخه v{{version}}",
+      "subtitle": "ممنون از بروزرسانی Dota 2 SkinForge. جدیدترین تغییرات در ادامه آمده است.",
+      "loading": "در حال بارگذاری تغییرات…",
+      "loadError": "بارگذاری تغییرات ممکن نشد. می‌توانید صفحه انتشار این نسخه را بررسی کنید.",
+      "fallback": "این نسخه شامل رفع خطاها و بهبودهایی است. آپدیت‌های بیشتر در راه است.",
+      "viewReleasePage": "مشاهده صفحه انتشار",
+      "letsGo": "بزن بریم"
+    }
+  },
+  "about": {
+    "versionSub": "{{version}} — مجموعه محلی آیتم‌های بازی",
+    "latestBadge": "آخرین نسخه",
+    "installVersion": "نصب {{version}}",
+    "updateToVersion": "آپدیت به {{version}}",
+    "cards": {
+      "howItWorksTitle": "نحوه عملکرد",
+      "howItWorksBody": "SkinForge یک مسیر جستجوی سفارشی به gameinfo_branchspecific.gi اضافه کرده و فایل items_game.txt تغییریافته را در یک فایل VPK بسته‌بندی می‌کند تا Source 2 آن را پیش از فایل‌های پایه بارگذاری کند.",
+      "noInjectionTitle": "بدون تزریق کد",
+      "noInjectionBody": "برخلاف ابزارهای تجاری، SkinForge هیچ DLL یا کدی به حافظه dota2.exe تزریق نمی‌کند و تماماً از بارگذار رسمی فایل‌های Valve استفاده می‌کند.",
+      "steamUpdatesTitle": "آپدیت‌های Steam",
+      "steamUpdatesBody": "هر زمان استیم Dota 2 را آپدیت کند، gameinfo_branchspecific.gi ریست می‌شود. SkinForge این مورد را تشخیص داده و با یک کلیک همه آیتم‌ها را دوباره اعمال می‌کند.",
+      "officialContentTitle": "فقط محتوای رسمی Valve",
+      "officialContentBody": "تمام آیتم‌های استفاده‌شده از قبل در فایل‌های رسمی VPK بازی روی سیستم شما موجود هستند و SkinForge فقط شناسه آیتم هر اسلات را تغییر مسیر می‌دهد."
+    },
+    "disclaimer": {
+      "title": "مسئولیت استفاده بر عهده خودتان است",
+      "body": "SkinForge فایل‌های محلی بازی را روی سیستم شما ویرایش می‌کند. با وجود اینکه فقط از سیستم رسمی بارگذاری فایل‌های Valve استفاده می‌کند و هیچ کدی به dota2.exe تزریق نمی‌کند، نویسنده تضمینی درباره قوانین Valve، وضعیت VAC یا آپدیت‌های آینده نمی‌دهد. تغییرات فقط برای خود شما نمایش داده می‌شود. پیش از بررسی سلامت فایل‌ها در استیم حتماً از دکمه بازگردانی استفاده کنید.",
+      "notAffiliated": "وابسته به Valve Corporation نیست و مورد تأیید آن نمی‌باشد."
+    }
+  },
+  "bugReport": {
+    "title": "گزارش باگ",
+    "subtitle": "یک گزارش عمومی در مخزن GitHub ما ایجاد می‌کند.",
+    "tabNew": "گزارش جدید",
+    "tabHistory": "گزارش‌های من",
+    "alreadyReportedTitle": "قبلاً گزارش شده",
+    "sentTitle": "گزارش ارسال شد. ممنون!",
+    "alreadyReportedBody": "این باگ قبلاً گزارش شده است و گزارش جدیدی ساخته نشد.",
+    "sentBody": "گزارش شما در GitHub ثبت شد و بررسی خواهد شد.",
+    "viewIssue": "مشاهده گزارش",
+    "notConfigured": "ارسال گزارش باگ در این نسخه پیکربندی نشده است.",
+    "fieldTitle": "عنوان *",
+    "fieldTitlePlaceholder": "خلاصه کوتاه، مثلاً: خطای نصب پس از انتخاب آرکانا",
+    "fieldDescription": "چه مشکلی پیش آمد؟ *",
+    "fieldDescriptionPlaceholder": "توضیح دهید چه اتفاقی افتاد و انتظار چه نتیجه‌ای داشتید.",
+    "fieldSteps": "مراحل بازتولید مشکل",
+    "fieldStepsPlaceholder": "1. باز کردن هیروها\n2. انتخاب آیتم...\n3. کلیک روی اعمال مادها",
+    "screenshotLabel": "اسکرین‌شات (اختیاری)",
+    "screenshotAlt": "اسکرین‌شات پیوست‌شده",
+    "attachedSize": "{{size}} کیلوبایت پیوست شد",
+    "captureWindow": "عکس از پنجره برنامه",
+    "chooseImage": "انتخاب تصویر…",
+    "includeLogs": "پیوست کردن گزارش‌های اخیر و جزئیات خطا",
+    "includeLogsHint": "نسخه برنامه، سیستم‌عامل و مشخصات پایه سخت‌افزار همیشه ارسال می‌شوند. نام کاربری، ایمیل، Steam ID و توکن‌ها حذف می‌شوند.",
+    "hidePreview": "مخفی کردن داده‌های ارسالی",
+    "showPreview": "پیش‌نمایش داده‌های ارسالی",
+    "publicNotice": "گزارش‌ها عمومی هستند. رمز عبور یا اطلاعات شخصی در متن یا اسکرین‌شات قرار ندهید.",
+    "sending": "در حال ارسال…",
+    "sendReport": "ارسال گزارش",
+    "allReports": "همه گزارش‌ها",
+    "viewOnGitHub": "مشاهده در GitHub",
+    "stateClosed": "بسته",
+    "stateOpen": "باز",
+    "stateSaved": "ذخیره‌شده",
+    "updatesAndReplies": "بروزرسانی‌ها و پاسخ‌ها ({{count}})",
+    "noReplies": "هنوز پاسخی ثبت نشده است. در صورت داشتن جزئیات بیشتر پایین اضافه کنید.",
+    "you": "شما",
+    "offlineBanner": "نمایش گزارش‌های ذخیره‌شده محلی (آفلاین)",
+    "historyHint": "برای مشاهده پاسخ‌ها یا ارسال پیام روی یک گزارش کلیک کنید",
+    "loadingReports": "در حال بارگذاری گزارش‌های شما…",
+    "emptyHistory": "هنوز هیچ گزارش باگی از این نصب ارسال نکرده‌اید.",
+    "replyPlaceholder": "بروزرسانی، جزئیات بیشتر یا پاسخ بنویسید...",
+    "attachImage": "پیوست تصویر",
+    "sendUpdate": "ارسال پیام",
+    "errors": {
+      "loadDiagnostics": "اطلاعات عیب‌یابی بارگذاری نشد. پنجره را ببندید و دوباره باز کنید.",
+      "captureWindow": "گرفتن عکس از پنجره ممکن نشد.",
+      "attachImage": "پیوست کردن تصویر ممکن نشد.",
+      "sendReport": "ارسال گزارش ناموفق بود.",
+      "postUpdate": "ارسال پیام شما ناموفق بود."
+    }
+  },
+  "dialogs": {
+    "dotaRunningTitle": "Dota 2 در حال اجراست",
+    "dotaRunningMessage": "بازی Dota 2 اکنون باز است. لطفاً پیش از اعمال مادها آن را ببندید.",
+    "nothingSelectedTitle": "چیزی انتخاب نشده",
+    "nothingSelectedMessage": "پیش از اعمال مادها حداقل یک آیتم یا آیکون اسپیل انتخاب کنید. برای حذف مادها از بازگردانی استفاده کنید.",
+    "installFailedTitle": "نصب ناموفق بود",
+    "installFailedMessage": "اعمال مادها با خطا مواجه شد:\n{{error}}",
+    "installErrorTitle": "خطای نصب",
+    "installErrorMessage": "اعمال مادها با خطا مواجه شد: {{error}}",
+    "restoreTitle": "بازگردانی فایل‌های بازی",
+    "restoreMessage": "فایل‌های اصلی بازی بازگردانی شوند؟ همه آیتم‌های مادشده غیرفعال می‌شوند.",
+    "restoreFailedTitle": "بازگردانی ناموفق بود",
+    "restoreFailedMessage": "بازگردانی با خطا مواجه شد:\n{{error}}",
+    "restoreErrorTitle": "خطای بازگردانی",
+    "restoreErrorMessage": "بازگردانی با خطا مواجه شد: {{error}}",
+    "clearLoadoutTitle": "پاک کردن چیدمان",
+    "clearLoadoutMessage": "همه آیتم‌ها و آیکون‌های اسپیل انتخاب‌شده پاک شوند؟"
+  },
+  "logs": {
+    "dotaClosed": "Dota 2 بسته شد — آماده برای اعمال یا بازگردانی مادها.",
+    "loadedHeroes": "{{count}} هیرو از پایگاه داده محلی بارگذاری شد.",
+    "dotaIdentified": "مسیر نصب Dota 2 شناسایی شد: {{path}}",
+    "dotaNotFound": "پوشه Dota 2 به‌طور خودکار پیدا نشد. لطفاً در تنظیمات مشخص کنید.",
+    "initError": "خطای راه‌اندازی: {{error}}",
+    "settingsSaved": "تنظیمات با موفقیت ذخیره شد.",
+    "settingsSaveFailed": "ذخیره تنظیمات ناموفق بود: {{error}}",
+    "settingsReset": "تنظیمات به حالت پیش‌فرض بازنشانی شد.",
+    "gameDirUpdated": "مسیر بازی بروزرسانی شد: {{path}}",
+    "dirSelectFailed": "انتخاب پوشه ناموفق بود: {{error}}",
+    "iconCacheCleared": "کش محلی آیکون‌ها با موفقیت پاک شد.",
+    "iconCacheClearFailed": "پاک کردن کش آیکون‌ها ناموفق بود: {{error}}",
+    "assetCacheCleared": "کش فایل‌های آیتم با موفقیت پاک شد.",
+    "assetCacheClearFailed": "پاک کردن کش فایل‌های آیتم ناموفق بود: {{error}}",
+    "nothingSelected": "هیچ آیتم یا آیکون اسپیلی انتخاب نشده است.",
+    "preparingPack": "در حال آماده‌سازی آیتم‌ها و بسته VPK...",
+    "buildingPack": "در حال ساخت بسته ماد با {{slots}} اسلات و {{icons}} آیکون اسپیل...",
+    "zeroItemsMatched": "توجه: ۰ آیتم با ساختار بازی تطبیق یافت. لطفاً آیتم‌های معتبر انتخاب کنید.",
+    "installedPack": "بسته ماد با {{count}} بلوک ویرایش‌شده نصب شد.",
+    "zeroItemsApplied": "توجه: ۰ آیتم اعمال شد",
+    "modsInstalled": "مادها نصب شدند",
+    "skippedSelections": "{{count}} مورد قابل اعمال نبود: {{items}}",
+    "applyCancelled": "اعمال مادها لغو شد.",
+    "cancelled": "لغو شد",
+    "installFailed": "نصب ناموفق بود: {{error}}",
+    "installFailedShort": "نصب ناموفق",
+    "installError": "خطای نصب: {{error}}",
+    "cancellingBuild": "در حال لغو ساخت بسته...",
+    "restoringConfig": "در حال بازگردانی تنظیمات اصلی بازی...",
+    "restoringFiles": "در حال بازگردانی فایل‌های اصلی Dota 2...",
+    "restoreComplete": "بازگردانی کامل شد! بازی به حالت اصلی برگشت.",
+    "restored": "بازگردانی شد",
+    "restoreFailed": "بازگردانی ناموفق بود: {{error}}",
+    "restoreError": "خطای بازگردانی: {{error}}",
+    "refreshingStatus": "در حال بروزرسانی وضعیت...",
+    "statusRefreshFailed": "بروزرسانی وضعیت ناموفق بود: {{error}}",
+    "checkingUpdates": "در حال بررسی آپدیت‌ها...",
+    "updateCheckFailed": "بررسی آپدیت ناموفق بود: {{error}}",
+    "updateAvailable": "نسخه جدید SkinForge موجود است: {{version}}!",
+    "upToDate": "SkinForge به‌روز است ({{version}}).",
+    "updateCheckError": "خطای بررسی آپدیت: {{error}}",
+    "downloadingUpdate": "در حال دانلود آپدیت: {{filename}}...",
+    "updateDownloaded": "آپدیت دانلود و سلامت آن تأیید شد (SHA-256: {{hash}}...)",
+    "updateDownloadFailed": "دانلود آپدیت ناموفق بود: {{error}}",
+    "downloadFailed": "دانلود ناموفق بود: {{error}}",
+    "launchingInstaller": "در حال اجرای نصب‌کننده تأییدشده...",
+    "launchUpdateFailed": "اجرای آپدیت ناموفق بود: {{error}}",
+    "equippedItem": "آیتم {{item}} روی {{hero}} [{{slot}}] انتخاب شد.",
+    "resetSlot": "اسلات {{hero}} [{{slot}}] به حالت اصلی برگشت.",
+    "resetHeroSlots": "اسلات‌های فعال {{hero}} به پیش‌فرض بازنشانی شد.",
+    "clearedLoadout": "{{slots}} اسلات و {{icons}} آیکون اسپیل پاک شد.",
+    "createdPreset": "پریست «{{name}}» ساخته شد.",
+    "appliedPreset": "پریست «{{name}}» اعمال شد.",
+    "deletedPreset": "پریست حذف شد.",
+    "createdHeroPreset": "پریست هیرو «{{name}}» برای {{hero}} ساخته شد.",
+    "appliedHeroPreset": "پریست هیرو «{{name}}» برای {{hero}} اعمال شد.",
+    "deletedHeroPreset": "پریست هیرو حذف شد.",
+    "clearedPresets": "تمام پریست‌ها پاک شدند.",
+    "launchingDota": "در حال اجرای Dota 2 از طریق Steam ({{args}})...",
+    "noFlags": "بدون پارامتر",
+    "launchWarning": "هشدار اجرا: {{error}}",
+    "launchFailed": "اجرای Dota 2 ناموفق بود: {{error}}",
+    "exportedBackup": "پشتیبان تنظیمات ذخیره شد ({{filename}}).",
+    "importBackupFailed": "ورود تنظیمات ناموفق بود: {{error}}",
+    "importedBackup": "پشتیبان تنظیمات وارد شد. در حال بارگذاری مجدد...",
+    "bugReportDuplicate": "این گزارش باگ قبلاً ثبت شده است.",
+    "bugReportSent": "گزارش باگ ارسال شد. ممنون!",
+    "bugReportFailed": "ارسال گزارش باگ ناموفق بود: {{error}}"
+  }
+}

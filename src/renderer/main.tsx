@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { initArmoryCatalog } from '../shared/armory/armoryCatalog'
 import { initHeroSets } from '../shared/armory/heroSets'
 import App from './App'
+import './i18n'
 import './index.css'
 
 async function bootstrap() {

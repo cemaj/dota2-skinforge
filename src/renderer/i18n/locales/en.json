@@ -1,0 +1,615 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "ok": "OK",
+    "close": "Close",
+    "delete": "Delete",
+    "save": "Save",
+    "saved": "Saved!",
+    "reset": "Reset",
+    "refresh": "Refresh",
+    "later": "Later",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "remove": "Remove",
+    "all": "All",
+    "default": "Default",
+    "active": "Active",
+    "checking": "Checking...",
+    "working": "Working...",
+    "notDetected": "Not detected",
+    "unknownError": "Unknown error"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "description": "SkinForge encountered an unexpected UI error. Reloading usually recovers cleanly.",
+    "reload": "Reload App"
+  },
+  "nav": {
+    "cosmetics": "Cosmetics",
+    "heroes": "Heroes",
+    "world": "World",
+    "interface": "Interface",
+    "libraryAndTools": "Library & Tools",
+    "presets": "Presets",
+    "launch": "Launch",
+    "settings": "Settings",
+    "about": "About",
+    "reportBug": "Report a Bug",
+    "language": "Language",
+    "status": {
+      "checking": "Checking...",
+      "modsActiveVpk": "Mods Active (vpk ready)",
+      "modsActive": "Mods Active",
+      "vanilla": "Vanilla (No Mods)",
+      "dotaNotFound": "Dota Not Found"
+    }
+  },
+  "topbar": {
+    "running": "Running",
+    "globalSearchTitle": "Quick search heroes, sets, and cosmetics (Ctrl+K)",
+    "play": "Play",
+    "playTitle": "Launch Dota 2 via Steam",
+    "applyMods": "Apply Mods",
+    "applyModsUnappliedTitle": "You have unapplied cosmetic changes",
+    "applyModsTitle": "Build and apply selected cosmetics",
+    "unappliedChanges": "Unapplied changes",
+    "clearAll": "Clear All",
+    "clearAllTitle": "Clear equipped cosmetics and ability icon overrides",
+    "clearAllEmptyTitle": "No cosmetics or ability icon overrides selected",
+    "restore": "Restore",
+    "restoreTitle": "Restore clean original Dota 2 game files (uninstalls mods from Dota 2)",
+    "refreshTitle": "Refresh Status",
+    "categories": {
+      "hero": {
+        "name": "Hero Cosmetics",
+        "title": "Heroes & Cosmetics",
+        "sub": "Select any hero to customize individual cosmetic slots"
+      },
+      "world": {
+        "name": "World & Environment",
+        "title": "World & Environment",
+        "sub": "Customize terrain, weather, couriers, wards, creeps, towers & music"
+      },
+      "interface": {
+        "name": "Interface & Audio",
+        "title": "Interface & Audio",
+        "sub": "Customize announcers, HUD skins, cursors, loading screens & emblems"
+      }
+    },
+    "tabs": {
+      "presets": {
+        "title": "Cosmetic Presets",
+        "sub": "Manage and quickly apply full loadout presets"
+      },
+      "launch": {
+        "title": "Steam Launch Options",
+        "sub": "Tweak launch flags for optimal FPS and engine startup"
+      },
+      "settings": {
+        "title": "Preferences & Storage",
+        "sub": "Configure game directories and automation rules"
+      },
+      "about": {
+        "title": "About {{appName}}",
+        "sub": "Architecture and safety guarantees"
+      }
+    },
+    "patchAlert": {
+      "prefix": "Steam updated Dota 2 — your mods were reset.",
+      "cta": "Re-apply now?",
+      "button": "Quick Re-apply"
+    }
+  },
+  "console": {
+    "title": "ACTIVITY LOG",
+    "ready": "Ready",
+    "copyTitle": "Copy activity logs",
+    "clearTitle": "Clear activity logs"
+  },
+  "armory": {
+    "searchPlaceholder": "Search heroes, creeps, music, weather...",
+    "equipped": "Equipped",
+    "favorites": "Favorites",
+    "noMatchingEntries": "No matching entries.",
+    "attributes": {
+      "all": "ALL",
+      "str": "STR",
+      "agi": "AGI",
+      "int": "INT",
+      "uni": "UNI",
+      "strength": "Strength",
+      "agility": "Agility",
+      "intelligence": "Intelligence",
+      "universal": "Universal"
+    },
+    "sidebar": {
+      "global": "Global",
+      "slotBadge_one": "{{count}} slot",
+      "slotBadge_other": "{{count}} slots",
+      "iconBadge_one": "{{count}} icon",
+      "iconBadge_other": "{{count}} icons",
+      "abilityIconBadge_one": "{{count}} ability icon",
+      "abilityIconBadge_other": "{{count}} ability icons",
+      "pinFavorite": "Pin to favorites",
+      "removeFavorite": "Remove from favorites",
+      "favoriteAria": "Favorite {{name}}",
+      "unfavoriteAria": "Unfavorite {{name}}"
+    },
+    "empty": {
+      "title": "Select an Item or Hero",
+      "description": "Pick any hero, creep, courier, music pack or weather effect to configure cosmetics"
+    },
+    "header": {
+      "cosmeticCategory": "Cosmetic Category",
+      "resetToDefault": "Reset to Default",
+      "defaultModel": "Default Model",
+      "persona": "Persona",
+      "completeSet": "Complete Set"
+    },
+    "summary": {
+      "activeSetLabel": "Active cosmetic set:",
+      "equippedSetValue": "{{name}} ({{rarity}} Set)",
+      "customLoadout": "Custom Loadout ({{modified}}/{{total}} modified)",
+      "defaultLoadout": "Default Equipment Loadout",
+      "saveAsHeroPreset": "Save as Hero Preset",
+      "personaPreset": "Persona preset",
+      "heroPreset": "Hero preset",
+      "deleteHeroPresetTitle": "Delete Hero Preset",
+      "deleteHeroPresetMessage": "Delete hero preset \"{{name}}\"?",
+      "deleteHeroPresetAria": "Delete hero preset {{name}}"
+    },
+    "slotCard": {
+      "officialBaseModel": "Official Base Model",
+      "piecesCount_one": "{{count}} piece",
+      "piecesCount_other": "{{count}} pieces",
+      "recommendedNote": "For best experience, use with a {{slot}} item.",
+      "chooseSlotAria": "Choose {{slot}}: {{item}}",
+      "resetLoadoutAria": "Reset loadout to default",
+      "resetSlotAria": "Reset {{slot}} to default",
+      "inspectAria": "Inspect {{name}}",
+      "inspectTooltip": "Inspect larger preview"
+    },
+    "picker": {
+      "modalTitle": "{{hero}} Equipment",
+      "searchAriaSets": "Search sets",
+      "searchAriaCosmetics": "Search cosmetics",
+      "searchSetsPlaceholder": "Search sets or pieces",
+      "searchCosmeticsPlaceholder": "Search cosmetics",
+      "cosmeticsAria": "Cosmetics",
+      "rarityAria": "Rarity",
+      "valveOfficialBase": "Valve Official Base",
+      "noMatches": "No cosmetics match your filters.",
+      "includedItems": "Included items",
+      "equipEntireSet": "Equip Entire Set",
+      "equipEntireSetTitle": "Equip all {{count}} pieces of \"{{name}}\""
+    },
+    "style": {
+      "tooltip": "Style: {{name}}",
+      "listboxAria": "Item styles"
+    },
+    "prismatic": {
+      "customLabel": "Custom {{hex}}",
+      "tooltip": "Prismatic Color: {{label}} ({{hex}})",
+      "modalTitle": "Prismatic Gem Color",
+      "modalSubtitle": "{{item}} — choose an official Prismatic Gem or any custom color",
+      "customColor": "Custom Color",
+      "pickCustomColorAria": "Pick custom color",
+      "officialGems": "Official Prismatic Gems ({{count}})",
+      "filterPlaceholder": "Filter gems...",
+      "noMatches": "No Prismatic Gems match \"{{query}}\"."
+    },
+    "abilityIcons": {
+      "title": "Ability icons",
+      "resetIcons": "Reset icons",
+      "customIcon": "Custom icon",
+      "fromEquipped": "From equipped cosmetics",
+      "defaultIcon": "Default icon",
+      "abilitySlot": "Ability {{slot}}",
+      "changeIconAria": "{{name}}. {{detail}}. Change icon",
+      "loading": "Loading ability icons…",
+      "unavailable": "Ability icons unavailable. Check your Dota 2 installation.",
+      "pickerSubtitle": "Choose an ability icon",
+      "searchPlaceholder": "Search icons",
+      "libraryAria": "Icon library",
+      "heroIcons": "Hero icons",
+      "allIcons": "All icons",
+      "useLoadoutIcon": "Use loadout icon",
+      "iconCount_one": "{{count}} icon",
+      "iconCount_other": "{{count}} icons",
+      "defaultPrefix": "Default · {{name}}",
+      "noMatches": "No icons match your search.",
+      "showMore": "Show more"
+    },
+    "globalSearch": {
+      "placeholder": "Jump to any hero, set, Arcana, terrain, courier...",
+      "noMatches": "No heroes, sets, or cosmetics match \"{{query}}\"."
+    },
+    "preview": {
+      "defaultTitle": "Cosmetic",
+      "styleCaption": "Style: {{name}}",
+      "previewStyles": "Preview Styles ({{count}})",
+      "includedPieces": "Included Pieces ({{count}})",
+      "backToSetCover": "Back to set cover",
+      "equipSet": "Equip Set",
+      "equip": "Equip",
+      "previousItem": "Previous item",
+      "nextItem": "Next item",
+      "zoomOut": "Zoom out",
+      "zoomIn": "Zoom in",
+      "resetZoom": "Reset zoom",
+      "zoomHint": "Scroll or click + to zoom",
+      "normalSizeAria": "Use normal preview size",
+      "expandSizeAria": "Expand preview size",
+      "normalSizeTitle": "Normal size",
+      "largerFrameTitle": "Larger frame"
+    }
+  },
+  "presets": {
+    "title": "Saved Presets",
+    "subtitle": "Save and switch between full cosmetic configurations across all heroes",
+    "newPreset": "New Preset",
+    "applyLoadout": "Apply Loadout",
+    "deleteTitle": "Delete Preset",
+    "deleteMessage": "Delete preset \"{{name}}\"?",
+    "emptyTitle": "No presets yet",
+    "emptyDescription": "Configure your loadouts and click \"New Preset\" above to save a full snapshot across all heroes.",
+    "summaryHeroes_one": "{{count}} hero",
+    "summaryHeroes_other": "{{count}} heroes",
+    "summarySlots_one": "{{count}} equipped slot",
+    "summarySlots_other": "{{count}} equipped slots",
+    "summaryIcons_one": "{{count}} icon override",
+    "summaryIcons_other": "{{count}} icon overrides",
+    "modal": {
+      "saveHeroTitle": "Save {{hero}} Preset",
+      "nameTitle": "Name Your Preset",
+      "heroPlaceholder": "e.g. {{hero}} Custom Set",
+      "fullPlaceholder": "e.g. My PA Arcana Build",
+      "heroNameRequired": "Please enter a name for your hero preset.",
+      "presetNameRequired": "Please enter a name for your preset.",
+      "saveHeroButton": "Save Hero Preset",
+      "saveButton": "Save Preset"
+    }
+  },
+  "launch": {
+    "title": "Steam Launch Options",
+    "subtitle": "Optimize Dota 2 startup performance and behavior. Options configured here are automatically applied whenever you click Play.",
+    "options": {
+      "novid": {
+        "title": "Skip Intro Videos",
+        "desc": "Skip the Valve intro video on startup."
+      },
+      "map": {
+        "title": "Preload Map",
+        "desc": "Load the Dota map into RAM at launch — eliminates first-match freeze."
+      },
+      "high": {
+        "title": "High CPU Priority",
+        "desc": "Boost process priority for smoother framerates in teamfights."
+      },
+      "console": {
+        "title": "Developer Console",
+        "desc": "Enable the in-game developer console via ~ key."
+      },
+      "nojoy": {
+        "title": "Disable Gamepad Polling",
+        "desc": "Stop background controller polling to free CPU cycles."
+      },
+      "dx11": {
+        "title": "Force DirectX 11",
+        "desc": "Force DX11 for compatibility or stability on older GPUs."
+      }
+    },
+    "customArgs": {
+      "label": "Additional Launch Arguments",
+      "placeholder": "e.g. -fullscreen -refresh 144 +exec autoexec.cfg",
+      "hint": "Optional extra command-line flags to pass to Dota 2 upon launch."
+    },
+    "generated": {
+      "label": "Generated Steam Launch String:",
+      "playButton": "Play Dota 2",
+      "playTitle": "Launch Dota 2 with these parameters",
+      "noParameters": "(no parameters)",
+      "autoAppliedTitle": "Auto-applied by SkinForge",
+      "autoAppliedBody": "When you click Play (here or in the top bar), SkinForge automatically launches Dota 2 with these parameters via Steam.",
+      "steamHint": "To also use these flags when starting Dota 2 directly from Steam or your desktop shortcut: copy the string above, open Steam → Right-click Dota 2 → Properties → General, and paste into Launch Options."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Configure {{appName}} preferences and Dota 2 path",
+    "saveButton": "Save Settings",
+    "language": {
+      "section": "Language",
+      "label": "Interface Language",
+      "description": "Switches app interface text. Dota 2 hero, item, and ability names stay in English."
+    },
+    "installation": {
+      "section": "Dota 2 Installation",
+      "gameDir": "Game Directory",
+      "browse": "Browse...",
+      "modFolder": "Mod Folder Name",
+      "modFolderInvalid": "Use 1–64 letters, numbers, hyphens, or underscores (not a core Dota folder). Invalid names fall back to skinforge.",
+      "modFolderHint": "Folder created inside the game directory. Letters, numbers, hyphens, and underscores only."
+    },
+    "behavior": {
+      "section": "Behavior",
+      "autoDetect": "Auto-detect game updates",
+      "autoDetectDesc": "Show banner when Steam resets your mod files",
+      "launchAfter": "Launch Dota 2 after applying",
+      "launchAfterDesc": "Automatically launch Dota 2 once mods are applied",
+      "confirmRestore": "Confirm before restore",
+      "confirmRestoreDesc": "Ask for confirmation before removing mods",
+      "autoCheckUpdates": "Auto-check for app updates",
+      "autoCheckUpdatesDesc": "Check for new releases of SkinForge at launch"
+    },
+    "network": {
+      "section": "Network",
+      "proxyUrl": "Proxy URL",
+      "proxyInvalid": "Enter a valid proxy URL (http, https, socks4, or socks5, e.g. socks5://127.0.0.1:1080). Leave blank to use your system proxy or VPN.",
+      "proxyHint": "Optional. Leave blank to use your system proxy or VPN. Useful if your ISP blocks or resets asset downloads."
+    },
+    "backup": {
+      "section": "Config Backup & Transfer",
+      "title": "Export or Import Configuration",
+      "description": "Save or transfer your equipped loadouts, presets, styles, ability icons, favorites, and settings as a JSON file.",
+      "exportButton": "Export Config",
+      "importButton": "Import Config",
+      "exportedFeedback": "Configuration exported!",
+      "importTitle": "Import Configuration Backup",
+      "importMessage": "Restore {{parts}}? Your current loadouts and presets will be replaced.",
+      "importConfirm": "Import & Reload",
+      "partHeroes_one": "{{count}} equipped hero",
+      "partHeroes_other": "{{count}} equipped heroes",
+      "partPresets_one": "{{count}} full preset",
+      "partPresets_other": "{{count}} full presets",
+      "partHeroPresets_one": "{{count}} hero preset",
+      "partHeroPresets_other": "{{count}} hero presets",
+      "partFavorites_one": "{{count}} favorite",
+      "partFavorites_other": "{{count}} favorites",
+      "partSettings": "app settings"
+    },
+    "cache": {
+      "section": "Assets & Icon Cache",
+      "iconCache": "Local Icon Cache",
+      "iconCacheStats_one": "{{count}} item cached ({{size}})",
+      "iconCacheStats_other": "{{count}} items cached ({{size}})",
+      "clearCache": "Clear Cache",
+      "clearCacheTitle": "Clear Icon Cache",
+      "clearCacheMessage": "Clear the extracted icon cache? SkinForge can restore it from the bundled icon pack.",
+      "assetCache": "Downloaded Cosmetic Assets",
+      "assetCacheStats_one": "{{count}} package cached ({{size}})",
+      "assetCacheStats_other": "{{count}} packages cached ({{size}})",
+      "clearAssets": "Clear Assets",
+      "clearAssetsTitle": "Clear Cosmetic Asset Cache",
+      "clearAssetsMessage": "Remove downloaded Arcana, Persona, and terrain packages? They will be re-downloaded automatically when needed."
+    },
+    "updates": {
+      "section": "Application Updates",
+      "versionLabel": "SkinForge Version",
+      "upToDate": "Up to date",
+      "readyBadge": "Ready: {{version}}",
+      "newBadge": "New: {{version}}",
+      "statusChecking": "Checking GitHub for new releases...",
+      "statusDownloading": "Downloading update...",
+      "statusDownloaded": "Update {{version}} is downloaded and ready to install.",
+      "statusAvailable": "A newer version ({{version}}) is ready to download.",
+      "statusError": "Could not connect to GitHub releases.",
+      "statusIdle": "Checks the official GitHub repository for new releases.",
+      "installUpdate": "Install Update",
+      "viewUpdate": "View Update",
+      "checkForUpdates": "Check for Updates"
+    },
+    "dangerZone": {
+      "section": "Danger Zone",
+      "clearPresetsLabel": "Clear all saved presets",
+      "clearPresetsButton": "Clear Presets",
+      "clearPresetsTitle": "Clear Saved Presets",
+      "clearPresetsMessage": "Clear all saved presets? This cannot be undone.",
+      "resetSettingsLabel": "Reset all settings to default",
+      "resetSettingsButton": "Reset Settings",
+      "resetSettingsTitle": "Reset Settings",
+      "resetSettingsMessage": "Reset all settings to default values?"
+    }
+  },
+  "updates": {
+    "modal": {
+      "title": "Update Available",
+      "currentVersion": "Current version: {{version}}",
+      "installed": "Installed",
+      "releaseNotes": "Release Notes",
+      "viewOnGitHub": "View on GitHub",
+      "noReleaseNotes": "No release notes provided.",
+      "chooseFormat": "Choose Download Format",
+      "portableTitle": "Portable Executable",
+      "portableDesc": "Single .exe, no installation ({{size}})",
+      "installerTitle": "Windows Installer",
+      "installerDesc": "Setup .exe with shortcuts ({{size}})",
+      "notAvailable": "Not available for this release",
+      "downloadedTitle": "Update downloaded successfully!",
+      "downloadedDesc": "Click below to launch the new version and close the current app.",
+      "integrityVerified": "Integrity verified (SHA-256: {{hash}}...)",
+      "downloadFailed": "Failed to download update automatically. You can download it directly from GitHub Releases.",
+      "linuxNotice": "In-app self-updates are not enabled on Linux yet. Download the latest .AppImage from GitHub Releases and replace your current file.",
+      "downloadOnGitHub": "Download on GitHub Releases",
+      "downloadAndUpdate": "Download & Update",
+      "installAndRestart": "Install & Restart Now"
+    },
+    "progress": {
+      "downloading": "Downloading update...",
+      "starting": "Starting...",
+      "connecting": "Connecting..."
+    },
+    "whatsNew": {
+      "title": "What's new in v{{version}}?",
+      "subtitle": "Thanks for updating Dota 2 SkinForge. Here are the latest changes.",
+      "loading": "Loading release notes…",
+      "loadError": "Release notes could not be loaded right now. You can check this version's release page for details.",
+      "fallback": "This update includes fixes and improvements. More updates are on the way.",
+      "viewReleasePage": "View release page",
+      "letsGo": "Let's go"
+    }
+  },
+  "about": {
+    "versionSub": "{{version}} — Local Cosmetic Suite",
+    "latestBadge": "Latest",
+    "installVersion": "Install {{version}}",
+    "updateToVersion": "Update to {{version}}",
+    "cards": {
+      "howItWorksTitle": "How It Works",
+      "howItWorksBody": "SkinForge injects a custom search path into gameinfo_branchspecific.gi and packages a modified items_game.txt into a VPK file. Source 2 loads our override before the base game files.",
+      "noInjectionTitle": "No Code Injection",
+      "noInjectionBody": "Unlike commercial tools, SkinForge does zero DLL or memory injection into dota2.exe. Everything is done via Valve's native asset loader. No VAC-banned technique is used.",
+      "steamUpdatesTitle": "Steam Updates",
+      "steamUpdatesBody": "When Steam patches Dota 2, it resets gameinfo_branchspecific.gi. SkinForge detects this and shows a banner — one click re-applies all your slots in seconds.",
+      "officialContentTitle": "Official Valve Content Only",
+      "officialContentBody": "Every cosmetic used is already on your disk inside Valve's official VPK archives. SkinForge just redirects which item ID loads into each slot — no third-party files needed."
+    },
+    "disclaimer": {
+      "title": "Use at Your Own Risk",
+      "body": "SkinForge modifies local game files on your machine. While it uses only Valve's native asset loading pipeline and does not inject code or memory into dota2.exe, the author makes no guarantees regarding Valve's Terms of Service, VAC status, or future game updates. Cosmetic changes are client-side only — other players cannot see them. Always use the Restore function before verifying game files in Steam. The author is not responsible for any bans, game corruption, or data loss.",
+      "notAffiliated": "Not affiliated with or endorsed by Valve Corporation."
+    }
+  },
+  "bugReport": {
+    "title": "Report a Bug",
+    "subtitle": "Creates a public issue on our GitHub repository.",
+    "tabNew": "New Report",
+    "tabHistory": "My Reports",
+    "alreadyReportedTitle": "Already reported",
+    "sentTitle": "Report sent. Thank you!",
+    "alreadyReportedBody": "This bug has already been reported, so no new issue was created.",
+    "sentBody": "Your report was created as a GitHub issue and will be reviewed.",
+    "viewIssue": "View issue",
+    "notConfigured": "Bug reporting is not configured in this build, so reports cannot be sent.",
+    "fieldTitle": "Title *",
+    "fieldTitlePlaceholder": "Short summary, e.g. Install fails after selecting an Arcana",
+    "fieldDescription": "What went wrong? *",
+    "fieldDescriptionPlaceholder": "Describe what happened and what you expected instead.",
+    "fieldSteps": "Steps to reproduce",
+    "fieldStepsPlaceholder": "1. Open Heroes\n2. Equip ...\n3. Click Install",
+    "screenshotLabel": "Screenshot (optional)",
+    "screenshotAlt": "Attached screenshot",
+    "attachedSize": "{{size}} KB attached",
+    "captureWindow": "Capture app window",
+    "chooseImage": "Choose image…",
+    "includeLogs": "Include recent app logs and error details",
+    "includeLogsHint": "App version, OS and hardware basics are always included. User names, emails, Steam IDs and tokens are removed.",
+    "hidePreview": "Hide data that will be sent",
+    "showPreview": "Preview data that will be sent",
+    "publicNotice": "Reports are public. Do not include passwords or personal information in the text or screenshot.",
+    "sending": "Sending…",
+    "sendReport": "Send report",
+    "allReports": "All reports",
+    "viewOnGitHub": "View on GitHub",
+    "stateClosed": "Closed",
+    "stateOpen": "Open",
+    "stateSaved": "Saved",
+    "updatesAndReplies": "Updates & replies ({{count}})",
+    "noReplies": "No replies yet. You can add an update below if you have new details.",
+    "you": "You",
+    "offlineBanner": "Showing locally saved reports (offline)",
+    "historyHint": "Click a report to view replies or add an update",
+    "loadingReports": "Loading your reports…",
+    "emptyHistory": "You haven't submitted any bug reports from this installation yet.",
+    "replyPlaceholder": "Add an update, extra details, or reply...",
+    "attachImage": "Attach image",
+    "sendUpdate": "Send update",
+    "errors": {
+      "loadDiagnostics": "Could not load diagnostic information. Please close and reopen this dialog.",
+      "captureWindow": "Could not capture the window.",
+      "attachImage": "Could not attach that image.",
+      "sendReport": "Failed to send the report.",
+      "postUpdate": "Could not post your update."
+    }
+  },
+  "dialogs": {
+    "dotaRunningTitle": "Dota 2 Is Running",
+    "dotaRunningMessage": "Dota 2 is currently running. Please close Dota 2 before applying mods.",
+    "nothingSelectedTitle": "Nothing Selected",
+    "nothingSelectedMessage": "Equip a cosmetic or choose an ability icon before applying mods. Use Restore to remove an installed mod pack.",
+    "installFailedTitle": "Install Failed",
+    "installFailedMessage": "Failed to apply mods:\n{{error}}",
+    "installErrorTitle": "Install Error",
+    "installErrorMessage": "Failed to apply mods: {{error}}",
+    "restoreTitle": "Restore Game Files",
+    "restoreMessage": "Restore clean game files? This will deactivate all modded cosmetics.",
+    "restoreFailedTitle": "Restore Failed",
+    "restoreFailedMessage": "Failed to restore:\n{{error}}",
+    "restoreErrorTitle": "Restore Error",
+    "restoreErrorMessage": "Failed to restore: {{error}}",
+    "clearLoadoutTitle": "Clear Loadout",
+    "clearLoadoutMessage": "Clear all equipped cosmetics and ability icon overrides from your loadout?"
+  },
+  "logs": {
+    "dotaClosed": "Dota 2 closed — ready to apply or restore mods.",
+    "loadedHeroes": "Loaded {{count}} heroes from local database.",
+    "dotaIdentified": "Dota 2 installation identified: {{path}}",
+    "dotaNotFound": "Dota 2 directory not automatically found. Please set it in Settings.",
+    "initError": "Initialization error: {{error}}",
+    "settingsSaved": "Settings saved successfully.",
+    "settingsSaveFailed": "Failed to save settings: {{error}}",
+    "settingsReset": "Settings reset to defaults.",
+    "gameDirUpdated": "Game directory updated: {{path}}",
+    "dirSelectFailed": "Directory selection failed: {{error}}",
+    "iconCacheCleared": "Local icon cache cleared successfully.",
+    "iconCacheClearFailed": "Failed to clear icon cache: {{error}}",
+    "assetCacheCleared": "Downloaded cosmetic asset cache cleared successfully.",
+    "assetCacheClearFailed": "Failed to clear cosmetic asset cache: {{error}}",
+    "nothingSelected": "No cosmetics or ability icon overrides are selected.",
+    "preparingPack": "Preparing custom items and VPK package...",
+    "buildingPack": "Building the mod pack with {{slots}} cosmetic slot(s) and {{icons}} ability icon override(s)...",
+    "zeroItemsMatched": "Notice: 0 items were matched with the items schema. Please select valid cosmetics.",
+    "installedPack": "Installed the mod pack with {{count}} patched item blocks.",
+    "zeroItemsApplied": "Notice: 0 items applied",
+    "modsInstalled": "Mods installed",
+    "skippedSelections": "{{count}} selection(s) could not be applied: {{items}}",
+    "applyCancelled": "Apply Mods cancelled.",
+    "cancelled": "Cancelled",
+    "installFailed": "Installation failed: {{error}}",
+    "installFailedShort": "Install failed",
+    "installError": "Installation error: {{error}}",
+    "cancellingBuild": "Cancelling build...",
+    "restoringConfig": "Restoring original game configuration...",
+    "restoringFiles": "Restoring vanilla Dota 2 game files...",
+    "restoreComplete": "Vanilla restoration complete! Game is now unmodded.",
+    "restored": "Restored",
+    "restoreFailed": "Restore failed: {{error}}",
+    "restoreError": "Restore error: {{error}}",
+    "refreshingStatus": "Refreshing status...",
+    "statusRefreshFailed": "Status refresh failed: {{error}}",
+    "checkingUpdates": "Checking for updates...",
+    "updateCheckFailed": "Update check failed: {{error}}",
+    "updateAvailable": "A new version of SkinForge is available: {{version}}!",
+    "upToDate": "SkinForge is up to date ({{version}}).",
+    "updateCheckError": "Update check error: {{error}}",
+    "downloadingUpdate": "Downloading update: {{filename}}...",
+    "updateDownloaded": "Update downloaded and integrity verified (SHA-256: {{hash}}...)",
+    "updateDownloadFailed": "Failed to download update: {{error}}",
+    "downloadFailed": "Download failed: {{error}}",
+    "launchingInstaller": "Launching verified update installer...",
+    "launchUpdateFailed": "Failed to launch update: {{error}}",
+    "equippedItem": "Equipped {{item}} on {{hero}} [{{slot}}].",
+    "resetSlot": "Reset {{hero}} [{{slot}}] to Official Base.",
+    "resetHeroSlots": "Reset active slots for {{hero}} to default.",
+    "clearedLoadout": "Cleared {{slots}} equipped cosmetic slot(s) and {{icons}} ability icon override(s).",
+    "createdPreset": "Created preset \"{{name}}\".",
+    "appliedPreset": "Applied cosmetic preset \"{{name}}\".",
+    "deletedPreset": "Preset deleted.",
+    "createdHeroPreset": "Created hero preset \"{{name}}\" for {{hero}}.",
+    "appliedHeroPreset": "Applied hero preset \"{{name}}\" for {{hero}}.",
+    "deletedHeroPreset": "Hero preset deleted.",
+    "clearedPresets": "All presets cleared.",
+    "launchingDota": "Launching Dota 2 via Steam ({{args}})...",
+    "noFlags": "no flags",
+    "launchWarning": "Launch warning: {{error}}",
+    "launchFailed": "Failed to launch Dota 2: {{error}}",
+    "exportedBackup": "Exported configuration backup ({{filename}}).",
+    "importBackupFailed": "Config import failed: {{error}}",
+    "importedBackup": "Imported configuration backup. Reloading app...",
+    "bugReportDuplicate": "Bug report already exists.",
+    "bugReportSent": "Bug report submitted. Thank you!",
+    "bugReportFailed": "Bug report failed: {{error}}"
+  }
+}

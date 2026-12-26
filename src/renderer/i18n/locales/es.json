@@ -1,0 +1,615 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "ok": "Aceptar",
+    "close": "Cerrar",
+    "delete": "Eliminar",
+    "save": "Guardar",
+    "saved": "¡Guardado!",
+    "reset": "Restablecer",
+    "refresh": "Actualizar",
+    "later": "Más tarde",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "remove": "Quitar",
+    "all": "Todos",
+    "default": "Predeterminado",
+    "active": "Activo",
+    "checking": "Comprobando...",
+    "working": "Trabajando...",
+    "notDetected": "No detectado",
+    "unknownError": "Error desconocido"
+  },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "description": "SkinForge encontró un error inesperado en la interfaz. Recargar suele solucionarlo.",
+    "reload": "Recargar aplicación"
+  },
+  "nav": {
+    "cosmetics": "Cosméticos",
+    "heroes": "Héroes",
+    "world": "Mundo",
+    "interface": "Interfaz",
+    "libraryAndTools": "Biblioteca y herramientas",
+    "presets": "Preajustes",
+    "launch": "Lanzamiento",
+    "settings": "Ajustes",
+    "about": "Acerca de",
+    "reportBug": "Reportar un error",
+    "language": "Idioma",
+    "status": {
+      "checking": "Comprobando...",
+      "modsActiveVpk": "Mods activos (vpk listo)",
+      "modsActive": "Mods activos",
+      "vanilla": "Original (sin mods)",
+      "dotaNotFound": "Dota no encontrado"
+    }
+  },
+  "topbar": {
+    "running": "En ejecución",
+    "globalSearchTitle": "Búsqueda rápida de héroes, sets y cosméticos (Ctrl+K)",
+    "play": "Jugar",
+    "playTitle": "Iniciar Dota 2 mediante Steam",
+    "applyMods": "Aplicar mods",
+    "applyModsUnappliedTitle": "Tienes cambios cosméticos sin aplicar",
+    "applyModsTitle": "Compilar y aplicar los cosméticos seleccionados",
+    "unappliedChanges": "Cambios sin aplicar",
+    "clearAll": "Limpiar todo",
+    "clearAllTitle": "Quitar cosméticos equipados e iconos de habilidades personalizados",
+    "clearAllEmptyTitle": "No hay cosméticos ni iconos de habilidades seleccionados",
+    "restore": "Restaurar",
+    "restoreTitle": "Restaurar archivos originales de Dota 2 (desinstala los mods)",
+    "refreshTitle": "Actualizar estado",
+    "categories": {
+      "hero": {
+        "name": "Cosméticos de héroe",
+        "title": "Héroes y cosméticos",
+        "sub": "Selecciona un héroe para personalizar cada ranura cosmética"
+      },
+      "world": {
+        "name": "Mundo y entorno",
+        "title": "Mundo y entorno",
+        "sub": "Personaliza terreno, clima, mensajeros, guardianes, creeps, torres y música"
+      },
+      "interface": {
+        "name": "Interfaz y audio",
+        "title": "Interfaz y audio",
+        "sub": "Personaliza locutores, aspectos de HUD, cursores, pantallas de carga y emblemas"
+      }
+    },
+    "tabs": {
+      "presets": {
+        "title": "Preajustes cosméticos",
+        "sub": "Administra y aplica rápidamente configuraciones completas"
+      },
+      "launch": {
+        "title": "Opciones de lanzamiento de Steam",
+        "sub": "Ajusta los parámetros de inicio para mejorar FPS y arranque"
+      },
+      "settings": {
+        "title": "Preferencias y almacenamiento",
+        "sub": "Configura directorios del juego y reglas de automatización"
+      },
+      "about": {
+        "title": "Acerca de {{appName}}",
+        "sub": "Arquitectura y garantías de seguridad"
+      }
+    },
+    "patchAlert": {
+      "prefix": "Steam actualizó Dota 2 y se restablecieron tus mods.",
+      "cta": "¿Volver a aplicar ahora?",
+      "button": "Reaplicar rápido"
+    }
+  },
+  "console": {
+    "title": "REGISTRO DE ACTIVIDAD",
+    "ready": "Listo",
+    "copyTitle": "Copiar registro de actividad",
+    "clearTitle": "Limpiar registro de actividad"
+  },
+  "armory": {
+    "searchPlaceholder": "Buscar héroes, creeps, música, clima...",
+    "equipped": "Equipados",
+    "favorites": "Favoritos",
+    "noMatchingEntries": "No hay resultados coincidentes.",
+    "attributes": {
+      "all": "TODO",
+      "str": "FUE",
+      "agi": "AGI",
+      "int": "INT",
+      "uni": "UNI",
+      "strength": "Fuerza",
+      "agility": "Agilidad",
+      "intelligence": "Inteligencia",
+      "universal": "Universal"
+    },
+    "sidebar": {
+      "global": "Global",
+      "slotBadge_one": "{{count}} ranura",
+      "slotBadge_other": "{{count}} ranuras",
+      "iconBadge_one": "{{count}} icono",
+      "iconBadge_other": "{{count}} iconos",
+      "abilityIconBadge_one": "{{count}} icono de habilidad",
+      "abilityIconBadge_other": "{{count}} iconos de habilidad",
+      "pinFavorite": "Añadir a favoritos",
+      "removeFavorite": "Quitar de favoritos",
+      "favoriteAria": "Marcar {{name}} como favorito",
+      "unfavoriteAria": "Quitar {{name}} de favoritos"
+    },
+    "empty": {
+      "title": "Selecciona un objeto o héroe",
+      "description": "Elige cualquier héroe, creep, mensajero, paquete de música o clima para configurar cosméticos"
+    },
+    "header": {
+      "cosmeticCategory": "Categoría cosmética",
+      "resetToDefault": "Restablecer",
+      "defaultModel": "Modelo base",
+      "persona": "Persona",
+      "completeSet": "Set completo"
+    },
+    "summary": {
+      "activeSetLabel": "Set cosmético activo:",
+      "equippedSetValue": "{{name}} (Set {{rarity}})",
+      "customLoadout": "Equipamiento personalizado ({{modified}}/{{total}} modificados)",
+      "defaultLoadout": "Equipamiento predeterminado",
+      "saveAsHeroPreset": "Guardar preajuste del héroe",
+      "personaPreset": "Preajuste de Persona",
+      "heroPreset": "Preajuste de héroe",
+      "deleteHeroPresetTitle": "Eliminar preajuste de héroe",
+      "deleteHeroPresetMessage": "¿Eliminar el preajuste de héroe «{{name}}»?",
+      "deleteHeroPresetAria": "Eliminar preajuste de héroe {{name}}"
+    },
+    "slotCard": {
+      "officialBaseModel": "Modelo base oficial",
+      "piecesCount_one": "{{count}} pieza",
+      "piecesCount_other": "{{count}} piezas",
+      "recommendedNote": "Para una mejor experiencia, úsalo junto con un objeto de {{slot}}.",
+      "chooseSlotAria": "Elegir {{slot}}: {{item}}",
+      "resetLoadoutAria": "Restablecer equipamiento a predeterminado",
+      "resetSlotAria": "Restablecer {{slot}} a predeterminado",
+      "inspectAria": "Inspeccionar {{name}}",
+      "inspectTooltip": "Ver vista previa ampliada"
+    },
+    "picker": {
+      "modalTitle": "Equipamiento de {{hero}}",
+      "searchAriaSets": "Buscar sets",
+      "searchAriaCosmetics": "Buscar cosméticos",
+      "searchSetsPlaceholder": "Buscar sets o piezas",
+      "searchCosmeticsPlaceholder": "Buscar cosméticos",
+      "cosmeticsAria": "Cosméticos",
+      "rarityAria": "Rareza",
+      "valveOfficialBase": "Base oficial de Valve",
+      "noMatches": "Ningún cosmético coincide con tus filtros.",
+      "includedItems": "Objetos incluidos",
+      "equipEntireSet": "Equipar set completo",
+      "equipEntireSetTitle": "Equipar las {{count}} piezas de «{{name}}»"
+    },
+    "style": {
+      "tooltip": "Estilo: {{name}}",
+      "listboxAria": "Estilos del objeto"
+    },
+    "prismatic": {
+      "customLabel": "Personalizado {{hex}}",
+      "tooltip": "Color prismático: {{label}} ({{hex}})",
+      "modalTitle": "Color de gema prismática",
+      "modalSubtitle": "{{item}} — elige una gema prismática oficial o cualquier color personalizado",
+      "customColor": "Color personalizado",
+      "pickCustomColorAria": "Elegir color personalizado",
+      "officialGems": "Gemas prismáticas oficiales ({{count}})",
+      "filterPlaceholder": "Filtrar gemas...",
+      "noMatches": "Ninguna gema prismática coincide con «{{query}}»."
+    },
+    "abilityIcons": {
+      "title": "Iconos de habilidades",
+      "resetIcons": "Restablecer iconos",
+      "customIcon": "Icono personalizado",
+      "fromEquipped": "De cosméticos equipados",
+      "defaultIcon": "Icono predeterminado",
+      "abilitySlot": "Habilidad {{slot}}",
+      "changeIconAria": "{{name}}. {{detail}}. Cambiar icono",
+      "loading": "Cargando iconos de habilidades…",
+      "unavailable": "Iconos de habilidades no disponibles. Verifica tu instalación de Dota 2.",
+      "pickerSubtitle": "Elige un icono de habilidad",
+      "searchPlaceholder": "Buscar iconos",
+      "libraryAria": "Biblioteca de iconos",
+      "heroIcons": "Iconos del héroe",
+      "allIcons": "Todos los iconos",
+      "useLoadoutIcon": "Usar icono equipado",
+      "iconCount_one": "{{count}} icono",
+      "iconCount_other": "{{count}} iconos",
+      "defaultPrefix": "Predeterminado · {{name}}",
+      "noMatches": "No hay iconos que coincidan con tu búsqueda.",
+      "showMore": "Mostrar más"
+    },
+    "globalSearch": {
+      "placeholder": "Ir a cualquier héroe, set, Arcana, terreno, mensajero...",
+      "noMatches": "No hay héroes, sets ni cosméticos que coincidan con «{{query}}»."
+    },
+    "preview": {
+      "defaultTitle": "Cosmético",
+      "styleCaption": "Estilo: {{name}}",
+      "previewStyles": "Vista previa de estilos ({{count}})",
+      "includedPieces": "Piezas incluidas ({{count}})",
+      "backToSetCover": "Volver a la portada del set",
+      "equipSet": "Equipar set",
+      "equip": "Equipar",
+      "previousItem": "Objeto anterior",
+      "nextItem": "Objeto siguiente",
+      "zoomOut": "Alejar",
+      "zoomIn": "Acercar",
+      "resetZoom": "Restablecer zoom",
+      "zoomHint": "Desplaza la rueda o pulsa + para hacer zoom",
+      "normalSizeAria": "Usar tamaño normal",
+      "expandSizeAria": "Ampliar vista previa",
+      "normalSizeTitle": "Tamaño normal",
+      "largerFrameTitle": "Marco grande"
+    }
+  },
+  "presets": {
+    "title": "Preajustes guardados",
+    "subtitle": "Guarda y alterna entre configuraciones cosméticas completas de todos los héroes",
+    "newPreset": "Nuevo preajuste",
+    "applyLoadout": "Aplicar",
+    "deleteTitle": "Eliminar preajuste",
+    "deleteMessage": "¿Eliminar el preajuste «{{name}}»?",
+    "emptyTitle": "Aún no hay preajustes",
+    "emptyDescription": "Configura tus equipamientos y haz clic en «Nuevo preajuste» para guardar una copia completa.",
+    "summaryHeroes_one": "{{count}} héroe",
+    "summaryHeroes_other": "{{count}} héroes",
+    "summarySlots_one": "{{count}} ranura equipada",
+    "summarySlots_other": "{{count}} ranuras equipadas",
+    "summaryIcons_one": "{{count}} icono personalizado",
+    "summaryIcons_other": "{{count}} iconos personalizados",
+    "modal": {
+      "saveHeroTitle": "Guardar preajuste de {{hero}}",
+      "nameTitle": "Nombre del preajuste",
+      "heroPlaceholder": "p. ej. Set personalizado de {{hero}}",
+      "fullPlaceholder": "p. ej. Mi build PA Arcana",
+      "heroNameRequired": "Introduce un nombre para el preajuste del héroe.",
+      "presetNameRequired": "Introduce un nombre para el preajuste.",
+      "saveHeroButton": "Guardar preajuste de héroe",
+      "saveButton": "Guardar preajuste"
+    }
+  },
+  "launch": {
+    "title": "Opciones de lanzamiento de Steam",
+    "subtitle": "Optimiza el rendimiento y comportamiento al iniciar Dota 2. Estas opciones se aplican automáticamente al pulsar Jugar.",
+    "options": {
+      "novid": {
+        "title": "Omitir videos de introducción",
+        "desc": "Omitir el video introductorio de Valve al iniciar."
+      },
+      "map": {
+        "title": "Precargar mapa",
+        "desc": "Cargar el mapa de Dota en RAM al iniciar — evita congelamientos en la primera partida."
+      },
+      "high": {
+        "title": "Alta prioridad de CPU",
+        "desc": "Aumenta la prioridad del proceso para FPS más estables en peleas."
+      },
+      "console": {
+        "title": "Consola de desarrollador",
+        "desc": "Habilita la consola dentro del juego con la tecla ~."
+      },
+      "nojoy": {
+        "title": "Desactivar sondeo de mando",
+        "desc": "Detiene la detección de mandos en segundo plano para liberar CPU."
+      },
+      "dx11": {
+        "title": "Forzar DirectX 11",
+        "desc": "Fuerza DX11 para compatibilidad o estabilidad en GPUs antiguas."
+      }
+    },
+    "customArgs": {
+      "label": "Argumentos de lanzamiento adicionales",
+      "placeholder": "p. ej. -fullscreen -refresh 144 +exec autoexec.cfg",
+      "hint": "Parámetros adicionales opcionales para pasar a Dota 2 al iniciar."
+    },
+    "generated": {
+      "label": "Cadena de lanzamiento de Steam generada:",
+      "playButton": "Jugar a Dota 2",
+      "playTitle": "Iniciar Dota 2 con estos parámetros",
+      "noParameters": "(sin parámetros)",
+      "autoAppliedTitle": "Aplicado automáticamente por SkinForge",
+      "autoAppliedBody": "Al pulsar Jugar (aquí o en la barra superior), SkinForge inicia Dota 2 automáticamente con estos parámetros a través de Steam.",
+      "steamHint": "Para usar estas opciones al iniciar directamente desde Steam: copia la cadena superior, abre Steam → Clic derecho en Dota 2 → Propiedades → General y pégala en Opciones de lanzamiento."
+    }
+  },
+  "settings": {
+    "title": "Ajustes",
+    "subtitle": "Configura las preferencias de {{appName}} y la ruta de Dota 2",
+    "saveButton": "Guardar ajustes",
+    "language": {
+      "section": "Idioma",
+      "label": "Idioma de la interfaz",
+      "description": "Cambia el idioma de la aplicación. Los nombres de héroes, objetos y habilidades de Dota 2 permanecen en inglés."
+    },
+    "installation": {
+      "section": "Instalación de Dota 2",
+      "gameDir": "Directorio del juego",
+      "browse": "Examinar...",
+      "modFolder": "Nombre de la carpeta de mods",
+      "modFolderInvalid": "Usa entre 1 y 64 letras, números, guiones o guiones bajos (no una carpeta base de Dota). Los nombres no válidos volverán a skinforge.",
+      "modFolderHint": "Carpeta creada dentro del directorio del juego. Solo letras, números, guiones y guiones bajos."
+    },
+    "behavior": {
+      "section": "Comportamiento",
+      "autoDetect": "Detectar actualizaciones del juego",
+      "autoDetectDesc": "Mostrar aviso cuando Steam restablezca los archivos de mods",
+      "launchAfter": "Iniciar Dota 2 después de aplicar",
+      "launchAfterDesc": "Abrir Dota 2 automáticamente al terminar de aplicar mods",
+      "confirmRestore": "Confirmar antes de restaurar",
+      "confirmRestoreDesc": "Pedir confirmación antes de eliminar los mods",
+      "autoCheckUpdates": "Buscar actualizaciones al inicio",
+      "autoCheckUpdatesDesc": "Comprobar nuevas versiones de SkinForge al abrir la app"
+    },
+    "network": {
+      "section": "Red",
+      "proxyUrl": "URL de proxy",
+      "proxyInvalid": "Introduce una URL de proxy válida (http, https, socks4 o socks5, p. ej. socks5://127.0.0.1:1080). Déjalo vacío para usar el proxy del sistema o VPN.",
+      "proxyHint": "Opcional. Déjalo vacío para usar el proxy del sistema o VPN. Útil si tu proveedor bloquea las descargas de recursos."
+    },
+    "backup": {
+      "section": "Copia de seguridad y transferencia",
+      "title": "Exportar o importar configuración",
+      "description": "Guarda o transfiere tus equipamientos, preajustes, estilos, iconos de habilidades, favoritos y ajustes en un archivo JSON.",
+      "exportButton": "Exportar",
+      "importButton": "Importar",
+      "exportedFeedback": "¡Configuración exportada!",
+      "importTitle": "Importar copia de seguridad",
+      "importMessage": "¿Restaurar {{parts}}? Tus equipamientos y preajustes actuales serán reemplazados.",
+      "importConfirm": "Importar y recargar",
+      "partHeroes_one": "{{count}} héroe equipado",
+      "partHeroes_other": "{{count}} héroes equipados",
+      "partPresets_one": "{{count}} preajuste completo",
+      "partPresets_other": "{{count}} preajustes completos",
+      "partHeroPresets_one": "{{count}} preajuste de héroe",
+      "partHeroPresets_other": "{{count}} preajustes de héroe",
+      "partFavorites_one": "{{count}} favorito",
+      "partFavorites_other": "{{count}} favoritos",
+      "partSettings": "ajustes de la aplicación"
+    },
+    "cache": {
+      "section": "Caché de recursos e iconos",
+      "iconCache": "Caché local de iconos",
+      "iconCacheStats_one": "{{count}} elemento en caché ({{size}})",
+      "iconCacheStats_other": "{{count}} elementos en caché ({{size}})",
+      "clearCache": "Limpiar caché",
+      "clearCacheTitle": "Limpiar caché de iconos",
+      "clearCacheMessage": "¿Borrar la caché de iconos extraídos? SkinForge puede restaurarla desde el paquete integrado.",
+      "assetCache": "Recursos cosméticos descargados",
+      "assetCacheStats_one": "{{count}} paquete en caché ({{size}})",
+      "assetCacheStats_other": "{{count}} paquetes en caché ({{size}})",
+      "clearAssets": "Limpiar recursos",
+      "clearAssetsTitle": "Limpiar caché de recursos",
+      "clearAssetsMessage": "¿Eliminar los paquetes descargados de Arcana, Persona y terrenos? Se volverán a descargar automáticamente cuando sea necesario."
+    },
+    "updates": {
+      "section": "Actualizaciones de la aplicación",
+      "versionLabel": "Versión de SkinForge",
+      "upToDate": "Actualizado",
+      "readyBadge": "Listo: {{version}}",
+      "newBadge": "Nueva: {{version}}",
+      "statusChecking": "Buscando nuevas versiones en GitHub...",
+      "statusDownloading": "Descargando actualización...",
+      "statusDownloaded": "La actualización {{version}} se descargó y está lista para instalar.",
+      "statusAvailable": "Hay una nueva versión ({{version}}) lista para descargar.",
+      "statusError": "No se pudo conectar con GitHub Releases.",
+      "statusIdle": "Comprueba nuevas versiones en el repositorio oficial de GitHub.",
+      "installUpdate": "Instalar actualización",
+      "viewUpdate": "Ver actualización",
+      "checkForUpdates": "Buscar actualizaciones"
+    },
+    "dangerZone": {
+      "section": "Zona de peligro",
+      "clearPresetsLabel": "Eliminar todos los preajustes guardados",
+      "clearPresetsButton": "Eliminar preajustes",
+      "clearPresetsTitle": "Eliminar preajustes guardados",
+      "clearPresetsMessage": "¿Eliminar todos los preajustes guardados? Esta acción no se puede deshacer.",
+      "resetSettingsLabel": "Restablecer todos los ajustes a predeterminados",
+      "resetSettingsButton": "Restablecer ajustes",
+      "resetSettingsTitle": "Restablecer ajustes",
+      "resetSettingsMessage": "¿Restablecer todos los ajustes a sus valores predeterminados?"
+    }
+  },
+  "updates": {
+    "modal": {
+      "title": "Actualización disponible",
+      "currentVersion": "Versión actual: {{version}}",
+      "installed": "Instalada",
+      "releaseNotes": "Notas de la versión",
+      "viewOnGitHub": "Ver en GitHub",
+      "noReleaseNotes": "No se proporcionaron notas de la versión.",
+      "chooseFormat": "Elegir formato de descarga",
+      "portableTitle": "Ejecutable portátil",
+      "portableDesc": "Un solo .exe, sin instalación ({{size}})",
+      "installerTitle": "Instalador de Windows",
+      "installerDesc": "Instalador .exe con accesos directos ({{size}})",
+      "notAvailable": "No disponible para esta versión",
+      "downloadedTitle": "¡Actualización descargada correctamente!",
+      "downloadedDesc": "Haz clic abajo para iniciar la nueva versión y cerrar la aplicación actual.",
+      "integrityVerified": "Integridad verificada (SHA-256: {{hash}}...)",
+      "downloadFailed": "No se pudo descargar la actualización automáticamente. Puedes descargarla directamente desde GitHub Releases.",
+      "linuxNotice": "Las actualizaciones automáticas aún no están habilitadas en Linux. Descarga el último .AppImage desde GitHub Releases y reemplaza tu archivo actual.",
+      "downloadOnGitHub": "Descargar en GitHub Releases",
+      "downloadAndUpdate": "Descargar y actualizar",
+      "installAndRestart": "Instalar y reiniciar ahora"
+    },
+    "progress": {
+      "downloading": "Descargando actualización...",
+      "starting": "Iniciando...",
+      "connecting": "Conectando..."
+    },
+    "whatsNew": {
+      "title": "¿Qué hay de nuevo en v{{version}}?",
+      "subtitle": "Gracias por actualizar Dota 2 SkinForge. Aquí tienes los últimos cambios.",
+      "loading": "Cargando notas de la versión…",
+      "loadError": "No se pudieron cargar las notas de la versión ahora. Puedes consultar la página del lanzamiento para más detalles.",
+      "fallback": "Esta actualización incluye correcciones y mejoras. Pronto llegarán más novedades.",
+      "viewReleasePage": "Ver página del lanzamiento",
+      "letsGo": "¡Vamos!"
+    }
+  },
+  "about": {
+    "versionSub": "{{version}} — Suite cosmética local",
+    "latestBadge": "Última",
+    "installVersion": "Instalar {{version}}",
+    "updateToVersion": "Actualizar a {{version}}",
+    "cards": {
+      "howItWorksTitle": "Cómo funciona",
+      "howItWorksBody": "SkinForge añade una ruta de búsqueda personalizada en gameinfo_branchspecific.gi y empaqueta un items_game.txt modificado en un archivo VPK. Source 2 carga esta capa antes de los archivos base.",
+      "noInjectionTitle": "Sin inyección de código",
+      "noInjectionBody": "A diferencia de herramientas comerciales, SkinForge no realiza ninguna inyección de DLL ni escritura en memoria en dota2.exe. Todo funciona mediante el cargador nativo de Valve, sin técnicas prohibidas por VAC.",
+      "steamUpdatesTitle": "Actualizaciones de Steam",
+      "steamUpdatesBody": "Cuando Steam actualiza Dota 2, restablece gameinfo_branchspecific.gi. SkinForge lo detecta y muestra un aviso para volver a aplicar todos tus cosméticos en un clic.",
+      "officialContentTitle": "Solo contenido oficial de Valve",
+      "officialContentBody": "Cada cosmético usado ya está en tu disco dentro de los archivos VPK oficiales de Valve. SkinForge solo redirige qué ID de objeto se carga en cada ranura, sin archivos de terceros."
+    },
+    "disclaimer": {
+      "title": "Úsalo bajo tu propia responsabilidad",
+      "body": "SkinForge modifica archivos locales del juego en tu equipo. Aunque solo utiliza el sistema nativo de carga de recursos de Valve y no inyecta código ni memoria en dota2.exe, el autor no ofrece garantías respecto a los Términos de Servicio de Valve, estado de VAC o futuras actualizaciones. Los cambios cosméticos son solo locales y otros jugadores no pueden verlos. Usa siempre Restaurar antes de verificar la integridad de los archivos en Steam. El autor no se responsabiliza de bloqueos, daños del juego o pérdida de datos.",
+      "notAffiliated": "No está afiliado ni respaldado por Valve Corporation."
+    }
+  },
+  "bugReport": {
+    "title": "Reportar un error",
+    "subtitle": "Crea un issue público en nuestro repositorio de GitHub.",
+    "tabNew": "Nuevo reporte",
+    "tabHistory": "Mis reportes",
+    "alreadyReportedTitle": "Ya reportado",
+    "sentTitle": "¡Reporte enviado. Gracias!",
+    "alreadyReportedBody": "Este error ya fue reportado anteriormente, por lo que no se creó un nuevo issue.",
+    "sentBody": "Tu reporte fue creado como un issue en GitHub y será revisado.",
+    "viewIssue": "Ver issue",
+    "notConfigured": "El envío de reportes de errores no está configurado en esta compilación.",
+    "fieldTitle": "Título *",
+    "fieldTitlePlaceholder": "Resumen breve, p. ej. Falla la instalación tras elegir una Arcana",
+    "fieldDescription": "¿Qué salió mal? *",
+    "fieldDescriptionPlaceholder": "Describe lo ocurrido y qué esperabas que pasara.",
+    "fieldSteps": "Pasos para reproducir",
+    "fieldStepsPlaceholder": "1. Abrir Héroes\n2. Equipar...\n3. Pulsar Aplicar mods",
+    "screenshotLabel": "Captura de pantalla (opcional)",
+    "screenshotAlt": "Captura adjunta",
+    "attachedSize": "{{size}} KB adjuntos",
+    "captureWindow": "Capturar ventana",
+    "chooseImage": "Elegir imagen…",
+    "includeLogs": "Incluir registros recientes y detalles de error",
+    "includeLogsHint": "Siempre se incluyen la versión, el sistema operativo y datos básicos de hardware. Se eliminan nombres de usuario, correos, Steam IDs y tokens.",
+    "hidePreview": "Ocultar datos que se enviarán",
+    "showPreview": "Previsualizar datos que se enviarán",
+    "publicNotice": "Los reportes son públicos. No incluyas contraseñas ni información personal en el texto o la captura.",
+    "sending": "Enviando…",
+    "sendReport": "Enviar reporte",
+    "allReports": "Todos los reportes",
+    "viewOnGitHub": "Ver en GitHub",
+    "stateClosed": "Cerrado",
+    "stateOpen": "Abierto",
+    "stateSaved": "Guardado",
+    "updatesAndReplies": "Actualizaciones y respuestas ({{count}})",
+    "noReplies": "Aún no hay respuestas. Puedes añadir detalles abajo si tienes novedades.",
+    "you": "Tú",
+    "offlineBanner": "Mostrando reportes guardados localmente (sin conexión)",
+    "historyHint": "Haz clic en un reporte para ver respuestas o añadir una actualización",
+    "loadingReports": "Cargando tus reportes…",
+    "emptyHistory": "Todavía no has enviado reportes de errores desde esta instalación.",
+    "replyPlaceholder": "Añade una actualización, detalles extra o respuesta...",
+    "attachImage": "Adjuntar imagen",
+    "sendUpdate": "Enviar actualización",
+    "errors": {
+      "loadDiagnostics": "No se pudo cargar la información de diagnóstico. Cierra y vuelve a abrir este diálogo.",
+      "captureWindow": "No se pudo capturar la ventana.",
+      "attachImage": "No se pudo adjuntar esa imagen.",
+      "sendReport": "No se pudo enviar el reporte.",
+      "postUpdate": "No se pudo publicar tu actualización."
+    }
+  },
+  "dialogs": {
+    "dotaRunningTitle": "Dota 2 está en ejecución",
+    "dotaRunningMessage": "Dota 2 se está ejecutando actualmente. Ciérralo antes de aplicar mods.",
+    "nothingSelectedTitle": "Nada seleccionado",
+    "nothingSelectedMessage": "Equipa un cosmético o elige un icono de habilidad antes de aplicar mods. Usa Restaurar para quitar los mods instalados.",
+    "installFailedTitle": "Error de instalación",
+    "installFailedMessage": "No se pudieron aplicar los mods:\n{{error}}",
+    "installErrorTitle": "Error de instalación",
+    "installErrorMessage": "No se pudieron aplicar los mods: {{error}}",
+    "restoreTitle": "Restaurar archivos del juego",
+    "restoreMessage": "¿Restaurar los archivos originales del juego? Esto desactivará todos los cosméticos instalados.",
+    "restoreFailedTitle": "Error al restaurar",
+    "restoreFailedMessage": "No se pudo restaurar:\n{{error}}",
+    "restoreErrorTitle": "Error al restaurar",
+    "restoreErrorMessage": "No se pudo restaurar: {{error}}",
+    "clearLoadoutTitle": "Limpiar equipamiento",
+    "clearLoadoutMessage": "¿Quitar todos los cosméticos equipados e iconos de habilidades personalizados?"
+  },
+  "logs": {
+    "dotaClosed": "Dota 2 cerrado — listo para aplicar o restaurar mods.",
+    "loadedHeroes": "Se cargaron {{count}} héroes desde la base de datos local.",
+    "dotaIdentified": "Instalación de Dota 2 identificada: {{path}}",
+    "dotaNotFound": "No se encontró la carpeta de Dota 2 automáticamente. Configúrala en Ajustes.",
+    "initError": "Error de inicialización: {{error}}",
+    "settingsSaved": "Ajustes guardados correctamente.",
+    "settingsSaveFailed": "No se pudieron guardar los ajustes: {{error}}",
+    "settingsReset": "Ajustes restablecidos a predeterminados.",
+    "gameDirUpdated": "Directorio del juego actualizado: {{path}}",
+    "dirSelectFailed": "Error al seleccionar directorio: {{error}}",
+    "iconCacheCleared": "Caché local de iconos limpiada correctamente.",
+    "iconCacheClearFailed": "Error al limpiar la caché de iconos: {{error}}",
+    "assetCacheCleared": "Caché de recursos cosméticos limpiada correctamente.",
+    "assetCacheClearFailed": "Error al limpiar la caché de recursos: {{error}}",
+    "nothingSelected": "No hay cosméticos ni iconos de habilidades seleccionados.",
+    "preparingPack": "Preparando objetos personalizados y paquete VPK...",
+    "buildingPack": "Compilando paquete de mods con {{slots}} ranura(s) y {{icons}} icono(s) de habilidad...",
+    "zeroItemsMatched": "Aviso: 0 objetos coincidieron con el esquema. Selecciona cosméticos válidos.",
+    "installedPack": "Paquete de mods instalado con {{count}} bloques modificados.",
+    "zeroItemsApplied": "Aviso: 0 objetos aplicados",
+    "modsInstalled": "Mods instalados",
+    "skippedSelections": "No se pudieron aplicar {{count}} selecciones: {{items}}",
+    "applyCancelled": "Aplicación de mods cancelada.",
+    "cancelled": "Cancelado",
+    "installFailed": "Error de instalación: {{error}}",
+    "installFailedShort": "Error de instalación",
+    "installError": "Error de instalación: {{error}}",
+    "cancellingBuild": "Cancelando compilación...",
+    "restoringConfig": "Restaurando configuración original del juego...",
+    "restoringFiles": "Restaurando archivos originales de Dota 2...",
+    "restoreComplete": "¡Restauración completa! El juego vuelve a estar sin mods.",
+    "restored": "Restaurado",
+    "restoreFailed": "Error al restaurar: {{error}}",
+    "restoreError": "Error al restaurar: {{error}}",
+    "refreshingStatus": "Actualizando estado...",
+    "statusRefreshFailed": "Error al actualizar el estado: {{error}}",
+    "checkingUpdates": "Buscando actualizaciones...",
+    "updateCheckFailed": "Error al buscar actualizaciones: {{error}}",
+    "updateAvailable": "¡Hay una nueva versión de SkinForge disponible: {{version}}!",
+    "upToDate": "SkinForge está actualizado ({{version}}).",
+    "updateCheckError": "Error al comprobar actualizaciones: {{error}}",
+    "downloadingUpdate": "Descargando actualización: {{filename}}...",
+    "updateDownloaded": "Actualización descargada e integridad verificada (SHA-256: {{hash}}...)",
+    "updateDownloadFailed": "Error al descargar la actualización: {{error}}",
+    "downloadFailed": "Error de descarga: {{error}}",
+    "launchingInstaller": "Iniciando instalador verificado...",
+    "launchUpdateFailed": "Error al iniciar la actualización: {{error}}",
+    "equippedItem": "Equipado {{item}} en {{hero}} [{{slot}}].",
+    "resetSlot": "Restablecido {{hero}} [{{slot}}] a la base oficial.",
+    "resetHeroSlots": "Ranuras activas de {{hero}} restablecidas a predeterminadas.",
+    "clearedLoadout": "Se limpiaron {{slots}} ranura(s) cosmética(s) y {{icons}} icono(s) de habilidad.",
+    "createdPreset": "Preajuste «{{name}}» creado.",
+    "appliedPreset": "Preajuste cosmético «{{name}}» aplicado.",
+    "deletedPreset": "Preajuste eliminado.",
+    "createdHeroPreset": "Preajuste de héroe «{{name}}» creado para {{hero}}.",
+    "appliedHeroPreset": "Preajuste de héroe «{{name}}» aplicado para {{hero}}.",
+    "deletedHeroPreset": "Preajuste de héroe eliminado.",
+    "clearedPresets": "Todos los preajustes eliminados.",
+    "launchingDota": "Iniciando Dota 2 mediante Steam ({{args}})...",
+    "noFlags": "sin parámetros",
+    "launchWarning": "Aviso de lanzamiento: {{error}}",
+    "launchFailed": "No se pudo iniciar Dota 2: {{error}}",
+    "exportedBackup": "Copia de seguridad exportada ({{filename}}).",
+    "importBackupFailed": "Error al importar configuración: {{error}}",
+    "importedBackup": "Copia de seguridad importada. Recargando aplicación...",
+    "bugReportDuplicate": "El reporte de error ya existe.",
+    "bugReportSent": "¡Reporte de error enviado. Gracias!",
+    "bugReportFailed": "Error al enviar el reporte: {{error}}"
+  }
+}

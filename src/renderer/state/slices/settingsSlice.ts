@@ -1,6 +1,8 @@
 import type { StateCreator } from 'zustand'
 import { resolveAppSettings, type AppSettings } from '../../../shared/settings/appSettings'
+import { detectSystemLanguage } from '../../../shared/settings/languages'
 import type { IconCacheStats } from '../../../shared/ipc/payloads.types'
+import { syncDocumentLanguage } from '../../i18n'
 import type { AppStoreState } from '../useAppStore'
 
 export interface SettingsSlice {
@@ -27,6 +29,9 @@ export const createSettingsSlice: StateCreator<AppStoreState, [], [], SettingsSl
     const shouldPersist = options?.persist !== false
     set((state) => {
       const updated = { ...state.settings, ...newSettings }
+      if (newSettings.language && newSettings.language !== state.settings.language) {
+        syncDocumentLanguage(updated.language)
+      }
       if (shouldPersist && window.skinforge && typeof window.skinforge.writeSettings === 'function') {
         window.skinforge.writeSettings(updated).catch(() => {})
       }
@@ -52,7 +57,16 @@ export const createSettingsSlice: StateCreator<AppStoreState, [], [], SettingsSl
 
   resetSettings: () => {
     const state = get()
-    const defaults = resolveAppSettings({ lastSeenWhatsNewVersion: state.settings.lastSeenWhatsNewVersion }, state.dotaPath)
+    const detectedLanguage =
+      typeof navigator !== 'undefined'
+        ? detectSystemLanguage(navigator.languages?.length ? navigator.languages : navigator.language ? [navigator.language] : [])
+        : 'en'
+    const defaults = resolveAppSettings(
+      { lastSeenWhatsNewVersion: state.settings.lastSeenWhatsNewVersion },
+      state.dotaPath,
+      detectedLanguage
+    )
+    syncDocumentLanguage(defaults.language)
     set({ settings: defaults })
     void get().saveSettings()
     get().addLog('Settings reset to defaults.', 'info')

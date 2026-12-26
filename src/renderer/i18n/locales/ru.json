@@ -1,0 +1,615 @@
+{
+  "common": {
+    "cancel": "Отмена",
+    "confirm": "Подтвердить",
+    "ok": "ОК",
+    "close": "Закрыть",
+    "delete": "Удалить",
+    "save": "Сохранить",
+    "saved": "Сохранено!",
+    "reset": "Сбросить",
+    "refresh": "Обновить",
+    "later": "Позже",
+    "copy": "Копировать",
+    "copied": "Скопировано!",
+    "remove": "Удалить",
+    "all": "Все",
+    "default": "По умолчанию",
+    "active": "Активно",
+    "checking": "Проверка...",
+    "working": "Выполняется...",
+    "notDetected": "Не обнаружено",
+    "unknownError": "Неизвестная ошибка"
+  },
+  "errorBoundary": {
+    "title": "Что-то пошло не так",
+    "description": "В интерфейсе SkinForge произошла непредвиденная ошибка. Перезагрузка обычно решает проблему.",
+    "reload": "Перезагрузить"
+  },
+  "nav": {
+    "cosmetics": "Косметика",
+    "heroes": "Герои",
+    "world": "Мир",
+    "interface": "Интерфейс",
+    "libraryAndTools": "Библиотека и инструменты",
+    "presets": "Пресеты",
+    "launch": "Запуск",
+    "settings": "Настройки",
+    "about": "О программе",
+    "reportBug": "Сообщить об ошибке",
+    "language": "Язык",
+    "status": {
+      "checking": "Проверка...",
+      "modsActiveVpk": "Моды активны (vpk готов)",
+      "modsActive": "Моды активны",
+      "vanilla": "Оригинал (без модов)",
+      "dotaNotFound": "Dota не найдена"
+    }
+  },
+  "topbar": {
+    "running": "Запущена",
+    "globalSearchTitle": "Быстрый поиск героев, наборов и косметики (Ctrl+K)",
+    "play": "Играть",
+    "playTitle": "Запустить Dota 2 через Steam",
+    "applyMods": "Применить моды",
+    "applyModsUnappliedTitle": "Есть неприменённые изменения косметики",
+    "applyModsTitle": "Собрать и применить выбранную косметику",
+    "unappliedChanges": "Неприменённые изменения",
+    "clearAll": "Очистить всё",
+    "clearAllTitle": "Очистить надетую косметику и замены иконок способностей",
+    "clearAllEmptyTitle": "Не выбрана косметика или иконки способностей",
+    "restore": "Восстановить",
+    "restoreTitle": "Восстановить оригинальные файлы Dota 2 (удаляет моды из Dota 2)",
+    "refreshTitle": "Обновить статус",
+    "categories": {
+      "hero": {
+        "name": "Косметика героев",
+        "title": "Герои и косметика",
+        "sub": "Выберите героя для настройки отдельных слотов косметики"
+      },
+      "world": {
+        "name": "Мир и окружение",
+        "title": "Мир и окружение",
+        "sub": "Настройте ландшафт, погоду, курьеров, варды, крипов, башни и музыку"
+      },
+      "interface": {
+        "name": "Интерфейс и звук",
+        "title": "Интерфейс и звук",
+        "sub": "Настройте комментаторов, HUD, курсоры, экраны загрузки и эмблемы"
+      }
+    },
+    "tabs": {
+      "presets": {
+        "title": "Пресеты косметики",
+        "sub": "Управляйте полными наборами сборок и быстро применяйте их"
+      },
+      "launch": {
+        "title": "Параметры запуска Steam",
+        "sub": "Настройте параметры запуска для лучшего FPS и быстрого старта"
+      },
+      "settings": {
+        "title": "Настройки и хранилище",
+        "sub": "Настройте папки игры и параметры автоматизации"
+      },
+      "about": {
+        "title": "О программе {{appName}}",
+        "sub": "Архитектура и принципы безопасности"
+      }
+    },
+    "patchAlert": {
+      "prefix": "Steam обновил Dota 2 — моды были сброшены.",
+      "cta": "Применить снова?",
+      "button": "Применить быстро"
+    }
+  },
+  "console": {
+    "title": "ЖУРНАЛ СОБЫТИЙ",
+    "ready": "Готово",
+    "copyTitle": "Скопировать журнал",
+    "clearTitle": "Очистить журнал"
+  },
+  "armory": {
+    "searchPlaceholder": "Поиск героев, крипов, музыки, погоды...",
+    "equipped": "Надето",
+    "favorites": "Избранное",
+    "noMatchingEntries": "Ничего не найдено.",
+    "attributes": {
+      "all": "ВСЕ",
+      "str": "СИЛ",
+      "agi": "ЛОВ",
+      "int": "ИНТ",
+      "uni": "УНИ",
+      "strength": "Сила",
+      "agility": "Ловкость",
+      "intelligence": "Интеллект",
+      "universal": "Универсальный"
+    },
+    "sidebar": {
+      "global": "Глобальные",
+      "slotBadge_one": "{{count}} слот",
+      "slotBadge_other": "{{count}} слот.",
+      "iconBadge_one": "{{count}} иконка",
+      "iconBadge_other": "{{count}} икон.",
+      "abilityIconBadge_one": "{{count}} иконка способности",
+      "abilityIconBadge_other": "{{count}} икон. способностей",
+      "pinFavorite": "Добавить в избранное",
+      "removeFavorite": "Убрать из избранного",
+      "favoriteAria": "В избранное: {{name}}",
+      "unfavoriteAria": "Убрать из избранного: {{name}}"
+    },
+    "empty": {
+      "title": "Выберите предмет или героя",
+      "description": "Выберите любого героя, крипа, курьера, музыкальный набор или погоду для настройки косметики"
+    },
+    "header": {
+      "cosmeticCategory": "Категория косметики",
+      "resetToDefault": "Сбросить",
+      "defaultModel": "Базовая модель",
+      "persona": "Личность",
+      "completeSet": "Полный набор"
+    },
+    "summary": {
+      "activeSetLabel": "Активный набор:",
+      "equippedSetValue": "{{name}} (набор {{rarity}})",
+      "customLoadout": "Своя сборка ({{modified}}/{{total}} изменено)",
+      "defaultLoadout": "Стандартное снаряжение",
+      "saveAsHeroPreset": "Сохранить пресет героя",
+      "personaPreset": "Пресет личности",
+      "heroPreset": "Пресет героя",
+      "deleteHeroPresetTitle": "Удалить пресет героя",
+      "deleteHeroPresetMessage": "Удалить пресет героя «{{name}}»?",
+      "deleteHeroPresetAria": "Удалить пресет героя {{name}}"
+    },
+    "slotCard": {
+      "officialBaseModel": "Стандартная модель",
+      "piecesCount_one": "{{count}} предмет",
+      "piecesCount_other": "{{count}} предм.",
+      "recommendedNote": "Для лучшего отображения используйте вместе с предметом слота {{slot}}.",
+      "chooseSlotAria": "Выбрать {{slot}}: {{item}}",
+      "resetLoadoutAria": "Сбросить сборку по умолчанию",
+      "resetSlotAria": "Сбросить {{slot}} по умолчанию",
+      "inspectAria": "Просмотр {{name}}",
+      "inspectTooltip": "Открыть предпросмотр"
+    },
+    "picker": {
+      "modalTitle": "Снаряжение: {{hero}}",
+      "searchAriaSets": "Поиск наборов",
+      "searchAriaCosmetics": "Поиск косметики",
+      "searchSetsPlaceholder": "Поиск наборов или предметов",
+      "searchCosmeticsPlaceholder": "Поиск косметики",
+      "cosmeticsAria": "Косметика",
+      "rarityAria": "Редкость",
+      "valveOfficialBase": "Оригинал Valve",
+      "noMatches": "Нет косметики по вашему фильтру.",
+      "includedItems": "Включённые предметы",
+      "equipEntireSet": "Надеть весь набор",
+      "equipEntireSetTitle": "Надеть все {{count}} предметов набора «{{name}}»"
+    },
+    "style": {
+      "tooltip": "Стиль: {{name}}",
+      "listboxAria": "Стили предмета"
+    },
+    "prismatic": {
+      "customLabel": "Свой {{hex}}",
+      "tooltip": "Цвет самоцвета: {{label}} ({{hex}})",
+      "modalTitle": "Цвет призматического самоцвета",
+      "modalSubtitle": "{{item}} — выберите официальный самоцвет или свой цвет",
+      "customColor": "Свой цвет",
+      "pickCustomColorAria": "Выбрать свой цвет",
+      "officialGems": "Официальные самоцветы ({{count}})",
+      "filterPlaceholder": "Фильтр самоцветов...",
+      "noMatches": "Самоцветы по запросу «{{query}}» не найдены."
+    },
+    "abilityIcons": {
+      "title": "Иконки способностей",
+      "resetIcons": "Сбросить иконки",
+      "customIcon": "Своя иконка",
+      "fromEquipped": "От надетой косметики",
+      "defaultIcon": "Стандартная иконка",
+      "abilitySlot": "Способность {{slot}}",
+      "changeIconAria": "{{name}}. {{detail}}. Изменить иконку",
+      "loading": "Загрузка иконок способностей…",
+      "unavailable": "Иконки способностей недоступны. Проверьте папку Dota 2.",
+      "pickerSubtitle": "Выберите иконку способности",
+      "searchPlaceholder": "Поиск иконок",
+      "libraryAria": "Библиотека иконок",
+      "heroIcons": "Иконки героя",
+      "allIcons": "Все иконки",
+      "useLoadoutIcon": "Иконка из сборки",
+      "iconCount_one": "{{count}} иконка",
+      "iconCount_other": "{{count}} иконок",
+      "defaultPrefix": "По умолчанию · {{name}}",
+      "noMatches": "Иконки по запросу не найдены.",
+      "showMore": "Показать ещё"
+    },
+    "globalSearch": {
+      "placeholder": "Перейти к герою, набору, Arcana, ландшафту, курьеру...",
+      "noMatches": "По запросу «{{query}}» герои, наборы и предметы не найдены."
+    },
+    "preview": {
+      "defaultTitle": "Предмет",
+      "styleCaption": "Стиль: {{name}}",
+      "previewStyles": "Просмотр стилей ({{count}})",
+      "includedPieces": "Предметы в наборе ({{count}})",
+      "backToSetCover": "К обложке набора",
+      "equipSet": "Надеть набор",
+      "equip": "Надеть",
+      "previousItem": "Предыдущий предмет",
+      "nextItem": "Следующий предмет",
+      "zoomOut": "Уменьшить",
+      "zoomIn": "Увеличить",
+      "resetZoom": "Сбросить масштаб",
+      "zoomHint": "Прокрутите или нажмите + для масштабирования",
+      "normalSizeAria": "Обычный размер окна",
+      "expandSizeAria": "Увеличить окно предпросмотра",
+      "normalSizeTitle": "Обычный размер",
+      "largerFrameTitle": "Крупный просмотр"
+    }
+  },
+  "presets": {
+    "title": "Сохранённые пресеты",
+    "subtitle": "Сохраняйте полные наборы косметики для всех героев и переключайтесь между ними",
+    "newPreset": "Новый пресет",
+    "applyLoadout": "Применить",
+    "deleteTitle": "Удалить пресет",
+    "deleteMessage": "Удалить пресет «{{name}}»?",
+    "emptyTitle": "Пресетов пока нет",
+    "emptyDescription": "Настройте косметику и нажмите «Новый пресет», чтобы сохранить снимок всех сборок.",
+    "summaryHeroes_one": "{{count}} герой",
+    "summaryHeroes_other": "{{count}} героев",
+    "summarySlots_one": "{{count}} слот",
+    "summarySlots_other": "{{count}} слотов",
+    "summaryIcons_one": "{{count}} иконка",
+    "summaryIcons_other": "{{count}} иконок",
+    "modal": {
+      "saveHeroTitle": "Сохранить пресет: {{hero}}",
+      "nameTitle": "Название пресета",
+      "heroPlaceholder": "напр. Свой сет {{hero}}",
+      "fullPlaceholder": "напр. Моя сборка PA Arcana",
+      "heroNameRequired": "Введите название пресета героя.",
+      "presetNameRequired": "Введите название пресета.",
+      "saveHeroButton": "Сохранить пресет героя",
+      "saveButton": "Сохранить пресет"
+    }
+  },
+  "launch": {
+    "title": "Параметры запуска Steam",
+    "subtitle": "Оптимизируйте запуск и производительность Dota 2. Эти параметры автоматически передаются при нажатии «Играть».",
+    "options": {
+      "novid": {
+        "title": "Пропуск вступительного видео",
+        "desc": "Пропускать заставку Valve при запуске игры."
+      },
+      "map": {
+        "title": "Предзагрузка карты",
+        "desc": "Загружать карту Dota в ОЗУ при старте — убирает фриз в первом матче."
+      },
+      "high": {
+        "title": "Высокий приоритет ЦП",
+        "desc": "Повысить приоритет процесса для более плавного FPS в драках."
+      },
+      "console": {
+        "title": "Консоль разработчика",
+        "desc": "Включить внутриигровую консоль на клавишу ~."
+      },
+      "nojoy": {
+        "title": "Отключить опрос геймпада",
+        "desc": "Отключить фоновый опрос контроллеров для экономии ресурсов ЦП."
+      },
+      "dx11": {
+        "title": "Принудительно DirectX 11",
+        "desc": "Использовать DX11 для стабильности на старых видеокартах."
+      }
+    },
+    "customArgs": {
+      "label": "Дополнительные аргументы запуска",
+      "placeholder": "напр. -fullscreen -refresh 144 +exec autoexec.cfg",
+      "hint": "Необязательные дополнительные флаги командной строки для Dota 2."
+    },
+    "generated": {
+      "label": "Сгенерированная строка запуска Steam:",
+      "playButton": "Играть в Dota 2",
+      "playTitle": "Запустить Dota 2 с этими параметрами",
+      "noParameters": "(без параметров)",
+      "autoAppliedTitle": "Применяется автоматически в SkinForge",
+      "autoAppliedBody": "При нажатии «Играть» (здесь или в верхней панели) SkinForge автоматически запускает Dota 2 с этими параметрами через Steam.",
+      "steamHint": "Чтобы эти флаги работали и при запуске напрямую из Steam: скопируйте строку выше, откройте Steam → ПКМ по Dota 2 → Свойства → Общие и вставьте в «Параметры запуска»."
+    }
+  },
+  "settings": {
+    "title": "Настройки",
+    "subtitle": "Настройте параметры {{appName}} и путь к Dota 2",
+    "saveButton": "Сохранить настройки",
+    "language": {
+      "section": "Язык",
+      "label": "Язык интерфейса",
+      "description": "Переключает язык интерфейса приложения. Названия героев, предметов и способностей Dota 2 остаются на английском."
+    },
+    "installation": {
+      "section": "Установка Dota 2",
+      "gameDir": "Папка игры",
+      "browse": "Обзор...",
+      "modFolder": "Имя папки мода",
+      "modFolderInvalid": "Используйте 1–64 латинских букв, цифр, дефисов или подчёркиваний (не системная папка Dota). Неверные имена заменяются на skinforge.",
+      "modFolderHint": "Папка внутри директории игры. Только латинские буквы, цифры, дефисы и подчёркивания."
+    },
+    "behavior": {
+      "section": "Поведение",
+      "autoDetect": "Автоопределение обновлений игры",
+      "autoDetectDesc": "Показывать баннер, если Steam сбросил файлы модов",
+      "launchAfter": "Запускать Dota 2 после применения",
+      "launchAfterDesc": "Автоматически запускать Dota 2 после установки модов",
+      "confirmRestore": "Подтверждать восстановление",
+      "confirmRestoreDesc": "Запрашивать подтверждение перед удалением модов",
+      "autoCheckUpdates": "Автопроверка обновлений программы",
+      "autoCheckUpdatesDesc": "Проверять новые версии SkinForge при запуске"
+    },
+    "network": {
+      "section": "Сеть",
+      "proxyUrl": "Адрес прокси",
+      "proxyInvalid": "Укажите корректный URL прокси (http, https, socks4 или socks5, напр. socks5://127.0.0.1:1080). Оставьте пустым для системного прокси или VPN.",
+      "proxyHint": "Необязательно. Оставьте пустым для системного прокси или VPN. Полезно, если провайдер блокирует загрузку ресурсов."
+    },
+    "backup": {
+      "section": "Резервная копия и перенос",
+      "title": "Экспорт или импорт конфигурации",
+      "description": "Сохраняйте и переносите сборки, пресеты, стили, иконки способностей, избранное и настройки в файле JSON.",
+      "exportButton": "Экспорт",
+      "importButton": "Импорт",
+      "exportedFeedback": "Конфигурация экспортирована!",
+      "importTitle": "Импорт резервной копии",
+      "importMessage": "Восстановить {{parts}}? Текущие сборки и пресеты будут заменены.",
+      "importConfirm": "Импортировать и перезагрузить",
+      "partHeroes_one": "{{count}} героя",
+      "partHeroes_other": "{{count}} героев",
+      "partPresets_one": "{{count}} полный пресет",
+      "partPresets_other": "{{count}} полных пресетов",
+      "partHeroPresets_one": "{{count}} пресет героя",
+      "partHeroPresets_other": "{{count}} пресетов героев",
+      "partFavorites_one": "{{count}} избранный",
+      "partFavorites_other": "{{count}} избранных",
+      "partSettings": "настройки приложения"
+    },
+    "cache": {
+      "section": "Кэш ресурсов и иконок",
+      "iconCache": "Локальный кэш иконок",
+      "iconCacheStats_one": "В кэше {{count}} элемент ({{size}})",
+      "iconCacheStats_other": "В кэше {{count}} элементов ({{size}})",
+      "clearCache": "Очистить кэш",
+      "clearCacheTitle": "Очистить кэш иконок",
+      "clearCacheMessage": "Очистить распакованный кэш иконок? SkinForge сможет восстановить его из встроенного пакета.",
+      "assetCache": "Загруженные пакеты косметики",
+      "assetCacheStats_one": "В кэше {{count}} пакет ({{size}})",
+      "assetCacheStats_other": "В кэше {{count}} пакетов ({{size}})",
+      "clearAssets": "Очистить ресурсы",
+      "clearAssetsTitle": "Очистить кэш косметики",
+      "clearAssetsMessage": "Удалить загруженные пакеты Arcana, Persona и ландшафтов? Они загрузятся автоматически при необходимости."
+    },
+    "updates": {
+      "section": "Обновления приложения",
+      "versionLabel": "Версия SkinForge",
+      "upToDate": "Актуальна",
+      "readyBadge": "Готово: {{version}}",
+      "newBadge": "Новая: {{version}}",
+      "statusChecking": "Проверка новых релизов на GitHub...",
+      "statusDownloading": "Загрузка обновления...",
+      "statusDownloaded": "Обновление {{version}} загружено и готово к установке.",
+      "statusAvailable": "Доступна новая версия ({{version}}) для загрузки.",
+      "statusError": "Не удалось подключиться к релизам GitHub.",
+      "statusIdle": "Проверяет официальный репозиторий GitHub на наличие новых версий.",
+      "installUpdate": "Установить обновление",
+      "viewUpdate": "Посмотреть обновление",
+      "checkForUpdates": "Проверить обновления"
+    },
+    "dangerZone": {
+      "section": "Опасная зона",
+      "clearPresetsLabel": "Удалить все сохранённые пресеты",
+      "clearPresetsButton": "Удалить пресеты",
+      "clearPresetsTitle": "Удалить сохранённые пресеты",
+      "clearPresetsMessage": "Удалить все сохранённые пресеты? Это действие нельзя отменить.",
+      "resetSettingsLabel": "Сбросить все настройки по умолчанию",
+      "resetSettingsButton": "Сбросить настройки",
+      "resetSettingsTitle": "Сброс настроек",
+      "resetSettingsMessage": "Сбросить все настройки к значениям по умолчанию?"
+    }
+  },
+  "updates": {
+    "modal": {
+      "title": "Доступно обновление",
+      "currentVersion": "Текущая версия: {{version}}",
+      "installed": "Установлена",
+      "releaseNotes": "Список изменений",
+      "viewOnGitHub": "Открыть на GitHub",
+      "noReleaseNotes": "Описание релиза отсутствует.",
+      "chooseFormat": "Выберите формат загрузки",
+      "portableTitle": "Портативная версия",
+      "portableDesc": "Один .exe без установки ({{size}})",
+      "installerTitle": "Установщик Windows",
+      "installerDesc": "Установщик .exe с ярлыками ({{size}})",
+      "notAvailable": "Недоступно для этого релиза",
+      "downloadedTitle": "Обновление успешно загружено!",
+      "downloadedDesc": "Нажмите ниже, чтобы запустить новую версию и закрыть текущую.",
+      "integrityVerified": "Целостность проверена (SHA-256: {{hash}}...)",
+      "downloadFailed": "Не удалось автоматически загрузить обновление. Вы можете скачать его напрямую с GitHub Releases.",
+      "linuxNotice": "Автообновление на Linux пока не включено. Скачайте актуальный .AppImage с GitHub Releases и замените текущий файл.",
+      "downloadOnGitHub": "Скачать на GitHub Releases",
+      "downloadAndUpdate": "Скачать и обновить",
+      "installAndRestart": "Установить и перезапустить"
+    },
+    "progress": {
+      "downloading": "Загрузка обновления...",
+      "starting": "Запуск...",
+      "connecting": "Подключение..."
+    },
+    "whatsNew": {
+      "title": "Что нового в v{{version}}?",
+      "subtitle": "Спасибо за обновление Dota 2 SkinForge. Вот последние изменения.",
+      "loading": "Загрузка списка изменений…",
+      "loadError": "Не удалось загрузить описание изменений. Подробности доступны на странице релиза.",
+      "fallback": "Это обновление содержит исправления и улучшения. Скоро будут новые обновления.",
+      "viewReleasePage": "Страница релиза",
+      "letsGo": "Поехали"
+    }
+  },
+  "about": {
+    "versionSub": "{{version}} — Локальный менеджер косметики",
+    "latestBadge": "Последняя",
+    "installVersion": "Установить {{version}}",
+    "updateToVersion": "Обновить до {{version}}",
+    "cards": {
+      "howItWorksTitle": "Как это работает",
+      "howItWorksBody": "SkinForge добавляет путь поиска в gameinfo_branchspecific.gi и упаковывает изменённый items_game.txt в VPK-архив. Source 2 загружает эти переопределения поверх базовых файлов игры.",
+      "noInjectionTitle": "Без инъекции кода",
+      "noInjectionBody": "В отличие от коммерческих программ, SkinForge не внедряет DLL и не меняет память dota2.exe. Всё работает через встроенный загрузчик ресурсов Valve без запрещённых VAC методов.",
+      "steamUpdatesTitle": "Обновления Steam",
+      "steamUpdatesBody": "При обновлении Dota 2 Steam сбрасывает gameinfo_branchspecific.gi. SkinForge автоматически заметит это и предложит за один клик снова применить все слоты.",
+      "officialContentTitle": "Только официальный контент Valve",
+      "officialContentBody": "Вся косметика уже находится на вашем диске в официальных VPK-архивах Valve. SkinForge лишь перенаправляет ID предметов в нужные слоты — сторонние файлы не нужны."
+    },
+    "disclaimer": {
+      "title": "Используйте на свой страх и риск",
+      "body": "SkinForge изменяет локальные файлы игры на вашем компьютере. Хотя программа использует только штатный механизм загрузки ресурсов Valve и не внедряет код в dota2.exe, автор не даёт гарантий относительно условий использования Valve, статуса VAC или будущих обновлений. Изменения видны только вам. Всегда используйте «Восстановить» перед проверкой целостности файлов в Steam. Автор не несёт ответственности за блокировки, сбои игры или потерю данных.",
+      "notAffiliated": "Не связано с Valve Corporation и не одобрено ею."
+    }
+  },
+  "bugReport": {
+    "title": "Сообщить об ошибке",
+    "subtitle": "Создаёт публичный отчёт в нашем репозитории GitHub.",
+    "tabNew": "Новый отчёт",
+    "tabHistory": "Мои отчёты",
+    "alreadyReportedTitle": "Уже сообщено",
+    "sentTitle": "Отчёт отправлен. Спасибо!",
+    "alreadyReportedBody": "Об этой ошибке уже сообщали, поэтому новая задача не создавалась.",
+    "sentBody": "Ваш отчёт создан на GitHub и будет рассмотрен.",
+    "viewIssue": "Открыть задачу",
+    "notConfigured": "Отправка отчётов об ошибках не настроена в этой сборке.",
+    "fieldTitle": "Заголовок *",
+    "fieldTitlePlaceholder": "Кратко, напр.: Ошибка установки после выбора Arcana",
+    "fieldDescription": "Что пошло не так? *",
+    "fieldDescriptionPlaceholder": "Опишите, что произошло и чего вы ожидали.",
+    "fieldSteps": "Шаги для воспроизведения",
+    "fieldStepsPlaceholder": "1. Открыть Герои\n2. Надеть ...\n3. Нажать Применить моды",
+    "screenshotLabel": "Скриншот (необязательно)",
+    "screenshotAlt": "Прикреплённый скриншот",
+    "attachedSize": "Прикреплено {{size}} КБ",
+    "captureWindow": "Снимок окна",
+    "chooseImage": "Выбрать изображение…",
+    "includeLogs": "Приложить журнал приложения и детали ошибок",
+    "includeLogsHint": "Версия приложения, ОС и базовые данные о системе включаются всегда. Имена пользователей, email, Steam ID и токены удаляются.",
+    "hidePreview": "Скрыть отправляемые данные",
+    "showPreview": "Показать отправляемые данные",
+    "publicNotice": "Отчёты публичны. Не указывайте пароли или личные данные в тексте или на скриншоте.",
+    "sending": "Отправка…",
+    "sendReport": "Отправить отчёт",
+    "allReports": "Все отчёты",
+    "viewOnGitHub": "Открыть на GitHub",
+    "stateClosed": "Закрыт",
+    "stateOpen": "Открыт",
+    "stateSaved": "Сохранён",
+    "updatesAndReplies": "Обновления и ответы ({{count}})",
+    "noReplies": "Ответов пока нет. Вы можете добавить подробности ниже.",
+    "you": "Вы",
+    "offlineBanner": "Показаны локально сохранённые отчёты (офлайн)",
+    "historyHint": "Нажмите на отчёт, чтобы посмотреть ответы или добавить комментарий",
+    "loadingReports": "Загрузка ваших отчётов…",
+    "emptyHistory": "Вы ещё не отправляли отчёты об ошибках из этой установки.",
+    "replyPlaceholder": "Добавьте обновление, подробности или ответ...",
+    "attachImage": "Прикрепить фото",
+    "sendUpdate": "Отправить",
+    "errors": {
+      "loadDiagnostics": "Не удалось загрузить диагностику. Закройте и откройте окно заново.",
+      "captureWindow": "Не удалось сделать снимок окна.",
+      "attachImage": "Не удалось прикрепить изображение.",
+      "sendReport": "Не удалось отправить отчёт.",
+      "postUpdate": "Не удалось отправить комментарий."
+    }
+  },
+  "dialogs": {
+    "dotaRunningTitle": "Dota 2 запущена",
+    "dotaRunningMessage": "Dota 2 сейчас запущена. Закройте Dota 2 перед применением модов.",
+    "nothingSelectedTitle": "Ничего не выбрано",
+    "nothingSelectedMessage": "Выберите косметику или иконку способности перед применением модов. Для удаления модов нажмите «Восстановить».",
+    "installFailedTitle": "Ошибка установки",
+    "installFailedMessage": "Не удалось применить моды:\n{{error}}",
+    "installErrorTitle": "Ошибка установки",
+    "installErrorMessage": "Не удалось применить моды: {{error}}",
+    "restoreTitle": "Восстановление файлов игры",
+    "restoreMessage": "Восстановить оригинальные файлы игры? Вся установленная косметика будет отключена.",
+    "restoreFailedTitle": "Ошибка восстановления",
+    "restoreFailedMessage": "Не удалось восстановить:\n{{error}}",
+    "restoreErrorTitle": "Ошибка восстановления",
+    "restoreErrorMessage": "Не удалось восстановить: {{error}}",
+    "clearLoadoutTitle": "Очистить сборку",
+    "clearLoadoutMessage": "Очистить всю выбранную косметику и замены иконок способностей?"
+  },
+  "logs": {
+    "dotaClosed": "Dota 2 закрыта — можно применять или восстанавливать моды.",
+    "loadedHeroes": "Загружено героев из локальной базы: {{count}}.",
+    "dotaIdentified": "Обнаружена установка Dota 2: {{path}}",
+    "dotaNotFound": "Папка Dota 2 не найдена автоматически. Укажите её в Настройках.",
+    "initError": "Ошибка инициализации: {{error}}",
+    "settingsSaved": "Настройки успешно сохранены.",
+    "settingsSaveFailed": "Не удалось сохранить настройки: {{error}}",
+    "settingsReset": "Настройки сброшены к значениям по умолчанию.",
+    "gameDirUpdated": "Папка игры обновлена: {{path}}",
+    "dirSelectFailed": "Ошибка выбора папки: {{error}}",
+    "iconCacheCleared": "Локальный кэш иконок успешно очищен.",
+    "iconCacheClearFailed": "Не удалось очистить кэш иконок: {{error}}",
+    "assetCacheCleared": "Кэш загруженной косметики успешно очищен.",
+    "assetCacheClearFailed": "Не удалось очистить кэш косметики: {{error}}",
+    "nothingSelected": "Не выбрана косметика или замены иконок способностей.",
+    "preparingPack": "Подготовка предметов и VPK-пакета...",
+    "buildingPack": "Сборка пакета модов: слотов — {{slots}}, иконок способностей — {{icons}}...",
+    "zeroItemsMatched": "Внимание: 0 предметов сопоставлено со схемой. Выберите корректную косметику.",
+    "installedPack": "Пакет модов установлен (изменено блоков: {{count}}).",
+    "zeroItemsApplied": "Внимание: применено 0 предметов",
+    "modsInstalled": "Моды установлены",
+    "skippedSelections": "Не удалось применить {{count}} позиций: {{items}}",
+    "applyCancelled": "Применение модов отменено.",
+    "cancelled": "Отменено",
+    "installFailed": "Ошибка установки: {{error}}",
+    "installFailedShort": "Ошибка установки",
+    "installError": "Сбой установки: {{error}}",
+    "cancellingBuild": "Отмена сборки...",
+    "restoringConfig": "Восстановление оригинальной конфигурации игры...",
+    "restoringFiles": "Восстановление оригинальных файлов Dota 2...",
+    "restoreComplete": "Восстановление завершено! Игра возвращена в исходное состояние.",
+    "restored": "Восстановлено",
+    "restoreFailed": "Ошибка восстановления: {{error}}",
+    "restoreError": "Сбой восстановления: {{error}}",
+    "refreshingStatus": "Обновление статуса...",
+    "statusRefreshFailed": "Не удалось обновить статус: {{error}}",
+    "checkingUpdates": "Проверка обновлений...",
+    "updateCheckFailed": "Ошибка проверки обновлений: {{error}}",
+    "updateAvailable": "Доступна новая версия SkinForge: {{version}}!",
+    "upToDate": "У вас актуальная версия SkinForge ({{version}}).",
+    "updateCheckError": "Сбой проверки обновлений: {{error}}",
+    "downloadingUpdate": "Загрузка обновления: {{filename}}...",
+    "updateDownloaded": "Обновление загружено и проверено (SHA-256: {{hash}}...)",
+    "updateDownloadFailed": "Не удалось загрузить обновление: {{error}}",
+    "downloadFailed": "Ошибка загрузки: {{error}}",
+    "launchingInstaller": "Запуск проверенного установщика обновления...",
+    "launchUpdateFailed": "Не удалось запустить обновление: {{error}}",
+    "equippedItem": "Надет предмет {{item}} на {{hero}} [{{slot}}].",
+    "resetSlot": "Сброшен слот {{hero}} [{{slot}}] к базовой модели.",
+    "resetHeroSlots": "Активные слоты {{hero}} сброшены по умолчанию.",
+    "clearedLoadout": "Очищено слотов: {{slots}}, иконок способностей: {{icons}}.",
+    "createdPreset": "Создан пресет «{{name}}».",
+    "appliedPreset": "Применён пресет «{{name}}».",
+    "deletedPreset": "Пресет удалён.",
+    "createdHeroPreset": "Создан пресет героя «{{name}}» для {{hero}}.",
+    "appliedHeroPreset": "Применён пресет героя «{{name}}» для {{hero}}.",
+    "deletedHeroPreset": "Пресет героя удалён.",
+    "clearedPresets": "Все пресеты очищены.",
+    "launchingDota": "Запуск Dota 2 через Steam ({{args}})...",
+    "noFlags": "без параметров",
+    "launchWarning": "Предупреждение запуска: {{error}}",
+    "launchFailed": "Не удалось запустить Dota 2: {{error}}",
+    "exportedBackup": "Резервная копия экспортирована ({{filename}}).",
+    "importBackupFailed": "Ошибка импорта конфигурации: {{error}}",
+    "importedBackup": "Конфигурация импортирована. Перезагрузка...",
+    "bugReportDuplicate": "Такой отчёт об ошибке уже существует.",
+    "bugReportSent": "Отчёт об ошибке отправлен. Спасибо!",
+    "bugReportFailed": "Не удалось отправить отчёт: {{error}}"
+  }
+}
