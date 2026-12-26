@@ -1,9 +1,10 @@
 import { Sparkles } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { formatCatalogName, resolveArmoryEntry } from '../../../shared/armory/armoryCatalog'
 import type { ArmorySlot } from '../../../shared/armory/armory.types'
 import { isPersonaSlotId } from './state/loadoutSlots'
 import { getHeroSets, getSetEffectiveRarity, isSetEquipped } from '../../../shared/armory/heroSets'
-import { CATEGORY_META, isArmoryCategoryGroup } from '../../../shared/armory/categories'
+import { isArmoryCategoryGroup } from '../../../shared/armory/categories'
 import { SPECIAL_SLOTS } from '../../../shared/constants/dotaConstants'
 import { useAppStore } from '../../state/useAppStore'
 import { FALLBACK_THUMBNAIL_SVG, resolveCatalogThumbnail } from '../../utils/itemImages'
@@ -16,6 +17,7 @@ import EquipmentSlotCard from './EquipmentSlotCard'
 import LoadoutSummary from './LoadoutSummary'
 
 const LoadoutPanel = () => {
+  const { t } = useTranslation()
   const selectedHero = useAppStore((s) => s.selectedHero)
   const heroSlots = useAppStore((s) => s.heroSlots)
   const heroActiveStance = useAppStore((s) => s.heroActiveStance)
@@ -30,10 +32,10 @@ const LoadoutPanel = () => {
             <Sparkles className="w-8 h-8 text-purple-400/80" />
           </div>
           <h3 id="hspEmptyTitle" className="text-base font-bold text-white mb-1">
-            Select an Item or Hero
+            {t('armory.empty.title')}
           </h3>
           <p id="hspEmptyDesc" className="text-xs text-slate-400 max-w-sm">
-            Pick any hero, creep, courier, music pack or weather effect to configure cosmetics
+            {t('armory.empty.description')}
           </p>
         </div>
       </div>
@@ -47,7 +49,7 @@ const LoadoutPanel = () => {
   const heroImgFrame = 'size-14 rounded-lg object-contain p-3 bg-[#0f172a] border-2 border-white/15 shrink-0'
   const heroImgPhoto = 'h-14 w-24 rounded-lg object-cover border-2 border-white/15 shrink-0'
 
-  const catMeta = selectedHero.group && isArmoryCategoryGroup(selectedHero.group) ? CATEGORY_META[selectedHero.group] : null
+  const catGroup = selectedHero.group && isArmoryCategoryGroup(selectedHero.group) ? selectedHero.group : null
 
   const armory = resolveArmoryEntry(selectedHero.tag, selectedHero)
   const currentSlots = heroSlots[selectedHero.tag] || {}
@@ -69,7 +71,7 @@ const LoadoutPanel = () => {
     visibleSets.length > 0
       ? {
           slot: SPECIAL_SLOTS.COMPLETE_SET,
-          title: 'Complete Set',
+          title: t('armory.header.completeSet'),
           mods: visibleSets.map((s) => ({
             name: s.name,
             rarity: getSetEffectiveRarity(s),
@@ -108,11 +110,11 @@ const LoadoutPanel = () => {
             </h2>
             {!isHero && (
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 w-fit">
-                <span>{catMeta ? catMeta.name : 'Cosmetic Category'}</span>
+                <span>{catGroup ? t(`topbar.categories.${catGroup}.name`) : t('armory.header.cosmeticCategory')}</span>
               </div>
             )}
-            <Button variant="ghost" className="ml-auto mr-0" size="sm" onClick={() => resetAllHeroSlots(selectedHero.tag)}>
-              <span>Reset to Default</span>
+            <Button variant="ghost" className="ms-auto me-0" size="sm" onClick={() => resetAllHeroSlots(selectedHero.tag)}>
+              <span>{t('armory.header.resetToDefault')}</span>
             </Button>
           </div>
         </div>
@@ -141,7 +143,7 @@ const LoadoutPanel = () => {
                         }`}
                         onClick={() => setHeroActiveStance(selectedHero.tag, id)}
                       >
-                        {id === 'default' ? 'Default Model' : 'Persona'}
+                        {id === 'default' ? t('armory.header.defaultModel') : t('armory.header.persona')}
                       </button>
                     )
                   })}

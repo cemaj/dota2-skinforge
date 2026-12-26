@@ -1,4 +1,5 @@
 import { Layers } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { ArmoryItem, ArmorySlot, CatalogEntry } from '../../../shared/armory/armory.types'
 import type { HeroCustomizationsMap } from '../../../shared/armory/customization'
 import { findSetForItem, isSetEquipped, recommendedSlotFor, type HeroSet } from '../../../shared/armory/heroSets'
@@ -22,12 +23,13 @@ interface PickerSetOptionProps extends PickerOptionProps {
 }
 
 export function PickerSetOption({ set, item, hero, currentSlots, onSelect, onPreview }: PickerSetOptionProps) {
+  const { t } = useTranslation()
   const rarity = getRarityConfig(item)
 
   return (
     <CosmeticOption
       name={set.name}
-      detail={`${rarity.name} · ${set.items.length} pieces`}
+      detail={`${rarity.name} · ${t('armory.slotCard.piecesCount', { count: set.items.length })}`}
       color={rarity.color}
       selected={isSetEquipped(set, currentSlots)}
       thumbnail={
@@ -37,7 +39,7 @@ export function PickerSetOption({ set, item, hero, currentSlots, onSelect, onPre
       onPreview={onPreview}
     >
       <details className="mt-2 text-[11px] text-slate-400">
-        <summary className="cursor-pointer hover:text-white">Included items</summary>
+        <summary className="cursor-pointer hover:text-white">{t('armory.picker.includedItems')}</summary>
         <ul className="mt-1 space-y-1">
           {set.items.map((it) => (
             <li key={it.slot + it.name}>{it.name}</li>
@@ -71,6 +73,7 @@ export function PickerItemOption({
   onPreview,
   onEquipSet
 }: PickerItemOptionProps) {
+  const { t } = useTranslation()
   const isHero = !hero.group
   const rarity = getRarityConfig(it)
   const selected = equippedBaseName === it.name
@@ -82,7 +85,6 @@ export function PickerItemOption({
     recommendedSlot && !currentSlots[recommendedSlot]
       ? (slots.find((s) => s.slot === recommendedSlot)?.title ?? recommendedSlot)
       : undefined
-  const recommendedArticle = missingRecommendedTitle && /^[aeiou]/i.test(missingRecommendedTitle) ? 'an' : 'a'
 
   return (
     <CosmeticOption
@@ -95,19 +97,17 @@ export function PickerItemOption({
       onPreview={onPreview}
     >
       {missingRecommendedTitle && (
-        <p className="mt-2 text-[11px] text-amber-200">
-          For best experience, use with {recommendedArticle} {missingRecommendedTitle} item.
-        </p>
+        <p className="mt-2 text-[11px] text-amber-200">{t('armory.slotCard.recommendedNote', { slot: missingRecommendedTitle })}</p>
       )}
       {itemSet && (
         <button
           type="button"
           className="mt-2 flex cursor-pointer items-center gap-1 rounded bg-purple-500/15 px-2 py-1 text-[10px] font-semibold text-purple-300 hover:bg-purple-500/30 hover:text-white"
-          title={`Equip all ${itemSet.items.length} pieces of "${itemSet.name}"`}
+          title={t('armory.picker.equipEntireSetTitle', { count: itemSet.items.length, name: itemSet.name })}
           onClick={() => onEquipSet(itemSet)}
         >
           <Layers size={11} />
-          Equip Entire Set
+          {t('armory.picker.equipEntireSet')}
         </button>
       )}
       {selected && <StyleSelect hero={hero} slotId={slot.slot} itemName={equippedName || it.name} item={it} />}

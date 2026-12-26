@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { resolveArmoryEntry } from '../../../shared/armory/armoryCatalog'
 import type { ArmorySlot, CatalogEntry } from '../../../shared/armory/armory.types'
 import { getSetEffectiveRarity, recommendedSlotFor, type HeroSet } from '../../../shared/armory/heroSets'
@@ -23,6 +24,7 @@ interface EquipmentSlotCardProps {
 }
 
 function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: EquipmentSlotCardProps) {
+  const { t } = useTranslation()
   const openSlotModal = useAppStore((s) => s.openSlotModal)
   const resetHeroSlot = useAppStore((s) => s.resetHeroSlot)
   const resetAllHeroSlots = useAppStore((s) => s.resetAllHeroSlots)
@@ -39,14 +41,13 @@ function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: 
       : null
   const styleImg = !completeSet && item ? styleThumbFor(customizations, hero.tag, slot.slot, equippedName) : null
   const rarity = getRarityConfig(item)
-  const name = item?.name ?? 'Official Base Model'
+  const name = item?.name ?? t('armory.slotCard.officialBaseModel')
   const recommendedSlot = item && !completeSet ? recommendedSlotFor(hero.tag, slot.slot) : undefined
   const recommendedTitle =
     recommendedSlot && !equippedSlots?.[recommendedSlot]
       ? (resolveArmoryEntry(hero.tag, hero)?.slots.find((s) => s.slot === recommendedSlot)?.title ?? recommendedSlot)
       : undefined
-  const recommendedArticle = recommendedTitle && /^[aeiou]/i.test(recommendedTitle) ? 'an' : 'a'
-  const recommendedNote = recommendedTitle ? `For best experience, use with ${recommendedArticle} ${recommendedTitle} item.` : undefined
+  const recommendedNote = recommendedTitle ? t('armory.slotCard.recommendedNote', { slot: recommendedTitle }) : undefined
   const thumbnail = item
     ? getItemImage(styleImg ? { ...item, img: styleImg } : item, slotId, hero.tag, hero)
     : completeSet
@@ -88,11 +89,11 @@ function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: 
     >
       <button
         type="button"
-        className="block w-full min-w-0 cursor-pointer rounded-md text-left focus-visible:outline-2 focus-visible:outline-purple-400"
+        className="block w-full min-w-0 cursor-pointer rounded-md text-start focus-visible:outline-2 focus-visible:outline-purple-400"
         onClick={() => openSlotModal(hero, slot)}
-        aria-label={`Choose ${slot.title}: ${name}`}
+        aria-label={t('armory.slotCard.chooseSlotAria', { slot: slot.title, item: name })}
       >
-        <div className={`slot-name mb-2 flex min-h-6 items-center text-xs font-semibold text-white ${item ? 'pr-6' : ''}`}>
+        <div className={`slot-name mb-2 flex min-h-6 items-center text-xs font-semibold text-white ${item ? 'pe-6' : ''}`}>
           <span className="truncate" title={slot.title}>
             {slot.title}
           </span>
@@ -109,7 +110,7 @@ function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: 
           {name}
         </div>
         <div className="mt-0.5 truncate text-[11px] text-slate-400" style={{ color: item ? rarity.color : undefined }}>
-          {equippedSet ? `${rarity.name} · ${equippedSet.items.length} pieces` : rarity.name}
+          {equippedSet ? `${rarity.name} · ${t('armory.slotCard.piecesCount', { count: equippedSet.items.length })}` : rarity.name}
         </div>
         {recommendedNote && (
           <p className="mt-1 text-[11px] leading-tight text-amber-200" title={recommendedNote}>
@@ -120,15 +121,21 @@ function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: 
       {item && (
         <button
           type="button"
-          className="absolute right-2 top-2 cursor-pointer rounded p-1 text-slate-400 hover:bg-white/10 hover:text-white"
-          aria-label={completeSet ? 'Reset loadout to default' : `Reset ${slot.title} to default`}
+          className="absolute end-2 top-2 cursor-pointer rounded p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+          aria-label={completeSet ? t('armory.slotCard.resetLoadoutAria') : t('armory.slotCard.resetSlotAria', { slot: slot.title })}
           data-reset-slot={slot.slot}
           onClick={() => (completeSet ? resetAllHeroSlots(hero.tag) : resetHeroSlot(hero.tag, slot.slot))}
         >
           <X size={14} />
         </button>
       )}
-      {previewEntry && <PreviewZoomButton label={`Inspect ${name}`} className="right-3.5 top-11.5" onClick={() => setPreviewOpen(true)} />}
+      {previewEntry && (
+        <PreviewZoomButton
+          label={t('armory.slotCard.inspectAria', { name })}
+          className="end-3.5 top-11.5"
+          onClick={() => setPreviewOpen(true)}
+        />
+      )}
       {item && !completeSet && equippedName && <StyleSelect hero={hero} slotId={slot.slot} itemName={equippedName} item={item} />}
       {item && !completeSet && equippedName && <PrismaticColorSelect hero={hero} slotId={slot.slot} itemName={equippedName} />}
       {previewEntry && previewOpen && (

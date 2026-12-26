@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import { CornerDownLeft, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { isArmoryCategoryGroup } from '../../../shared/armory/categories'
 import { resolveArmoryEntry } from '../../../shared/armory/armoryCatalog'
 import { getRarityConfig } from '../../../shared/armory/rarityConfig'
@@ -10,6 +11,7 @@ import { searchGlobalArmory, type GlobalSearchResult } from '../../../shared/arm
 import { isPersonaSlotId } from './state/loadoutSlots'
 
 const GlobalSearchModal = () => {
+  const { t } = useTranslation()
   const isOpen = useAppStore((s) => s.isGlobalSearchOpen)
   const setOpen = useAppStore((s) => s.setGlobalSearchOpen)
   const heroes = useAppStore((s) => s.heroes)
@@ -98,11 +100,13 @@ const GlobalSearchModal = () => {
             setActiveIndex(0)
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Jump to any hero, set, Arcana, terrain, courier..."
+          placeholder={t('armory.globalSearch.placeholder')}
           className="flex-1 bg-transparent text-sm text-white placeholder-slate-400 outline-none"
           autoComplete="off"
         />
-        <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-400">ESC</kbd>
+        <kbd dir="ltr" className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-400">
+          ESC
+        </kbd>
       </div>
 
       <div className="max-h-96 overflow-y-auto p-2 flex flex-col gap-1">
@@ -116,7 +120,7 @@ const GlobalSearchModal = () => {
               onMouseEnter={() => setActiveIndex(idx)}
               onClick={() => selectResult(result)}
               className={cn(
-                'w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition-colors cursor-pointer',
+                'w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-start transition-colors cursor-pointer',
                 isActive ? 'bg-purple-500/20 text-white' : 'text-slate-200 hover:bg-white/5'
               )}
             >
@@ -139,7 +143,7 @@ const GlobalSearchModal = () => {
           )
         })}
         {results.length === 0 && (
-          <div className="py-10 text-center text-xs text-slate-400">No heroes, sets, or cosmetics match &ldquo;{query}&rdquo;.</div>
+          <div className="py-10 text-center text-xs text-slate-400">{t('armory.globalSearch.noMatches', { query })}</div>
         )}
       </div>
     </Modal>

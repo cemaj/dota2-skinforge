@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { ArmorySlot, CatalogEntry } from '../../../shared/armory/armory.types'
 import { formatCatalogName } from '../../../shared/armory/armoryCatalog'
 import { findSetForItem, getHeroSets, getSetEffectiveRarity, isSetEquipped, type HeroSet } from '../../../shared/armory/heroSets'
@@ -28,6 +29,7 @@ function pickerRarity(item: ItemDescriptor) {
 }
 
 const CosmeticPicker = ({ hero, slot, slots, inline, onEquipped }: CosmeticPickerProps) => {
+  const { t } = useTranslation()
   const modalRarityFilter = useAppStore((s) => s.modalRarityFilter)
   const modalSearchQuery = useAppStore((s) => s.modalSearchQuery)
   const heroSlots = useAppStore((s) => s.heroSlots)
@@ -74,7 +76,7 @@ const CosmeticPicker = ({ hero, slot, slots, inline, onEquipped }: CosmeticPicke
     )
   )
   const filteredSets = setOptions.filter(({ set, item }) => matchesFilter(item, [set.rarity, ...set.items.map((it) => it.name)]))
-  const defaultName = isHero ? 'Official Base Model' : 'Default'
+  const defaultName = isHero ? t('armory.slotCard.officialBaseModel') : t('common.default')
   const showDefault = activeFilter === 'all' && (!query || defaultName.toLowerCase().includes(query) || 'default'.includes(query))
   const defaultIcon = '../assets/categories/default.svg'
   const baseThumb = resolveCatalogThumbnail(hero)
@@ -91,7 +93,7 @@ const CosmeticPicker = ({ hero, slot, slots, inline, onEquipped }: CosmeticPicke
       setSlotCustomization(hero.tag, slot.slot, { style: impliedStyle })
     }
     onEquipped?.()
-    addLog(`Equipped ${itemName} on ${formatCatalogName(hero.tag)} [${slot.title}].`, 'success')
+    addLog(t('logs.equippedItem', { item: itemName, hero: formatCatalogName(hero.tag), slot: slot.title }), 'success')
   }
 
   const equipCompleteSet = (set: HeroSet) => {
@@ -136,7 +138,7 @@ const CosmeticPicker = ({ hero, slot, slots, inline, onEquipped }: CosmeticPicke
         {showDefault && (
           <CosmeticOption
             name={defaultName}
-            detail={isHero ? 'Default' : 'Valve Official Base'}
+            detail={isHero ? t('common.default') : t('armory.picker.valveOfficialBase')}
             selected={isCompleteSet ? !equippedSet : !equippedName}
             thumbnail={<CosmeticThumbnail src={baseThumb} fallback={defaultIcon} fit={isCompleteSet ? 'cover' : 'contain'} />}
             onSelect={() => {
@@ -144,7 +146,7 @@ const CosmeticPicker = ({ hero, slot, slots, inline, onEquipped }: CosmeticPicke
                 resetAllHeroSlots(hero.tag)
               } else {
                 resetHeroSlot(hero.tag, slot.slot)
-                addLog(`Reset ${formatCatalogName(hero.tag)} [${slot.title}] to Official Base.`, 'info')
+                addLog(t('logs.resetSlot', { hero: formatCatalogName(hero.tag), slot: slot.title }), 'info')
               }
               onEquipped?.()
             }}
@@ -180,7 +182,7 @@ const CosmeticPicker = ({ hero, slot, slots, inline, onEquipped }: CosmeticPicke
         ))}
 
         {!showDefault && !filteredSets.length && !filteredItems.length && (
-          <p className="col-span-full py-8 text-center text-xs text-slate-400">No cosmetics match your filters.</p>
+          <p className="col-span-full py-8 text-center text-xs text-slate-400">{t('armory.picker.noMatches')}</p>
         )}
       </div>
 

@@ -1,8 +1,9 @@
 import { cn } from 'cn'
 import { Star } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { CatalogEntry } from '../../../shared/armory/armory.types'
 import { formatCatalogName } from '../../../shared/armory/armoryCatalog'
-import { getAttrLabel, getHeroAttribute } from '../../../shared/armory/attributes'
+import { getHeroAttribute } from '../../../shared/armory/attributes'
 import { FALLBACK_THUMBNAIL_SVG, resolveCatalogThumbnail } from '../../utils/itemImages'
 
 interface CatalogSidebarItemProps {
@@ -39,6 +40,7 @@ const CatalogSidebarItem = ({
   onSelect,
   onToggleFavorite
 }: CatalogSidebarItemProps) => {
+  const { t } = useTranslation()
   const isHero = !entry.group
   const heroAttr = entry.attribute ?? getHeroAttribute(entry.tag)
   const hasMods = slotCount > 0 || iconCount > 0
@@ -46,14 +48,23 @@ const CatalogSidebarItem = ({
     slotCount > 0 && iconCount > 0
       ? `${slotCount}s · ${iconCount}i`
       : slotCount > 0
-        ? `${slotCount} ${slotCount === 1 ? 'slot' : 'slots'}`
-        : `${iconCount} ${iconCount === 1 ? 'icon' : 'icons'}`
+        ? t('armory.sidebar.slotBadge', { count: slotCount })
+        : t('armory.sidebar.iconBadge', { count: iconCount })
   const badgeTitle = [
-    slotCount > 0 ? `${slotCount} ${slotCount === 1 ? 'slot' : 'slots'}` : '',
-    iconCount > 0 ? `${iconCount} ability ${iconCount === 1 ? 'icon' : 'icons'}` : ''
+    slotCount > 0 ? t('armory.sidebar.slotBadge', { count: slotCount }) : '',
+    iconCount > 0 ? t('armory.sidebar.abilityIconBadge', { count: iconCount }) : ''
   ]
     .filter(Boolean)
     .join(', ')
+  const attrNameKey =
+    heroAttr === 'agi'
+      ? 'armory.attributes.agility'
+      : heroAttr === 'int'
+        ? 'armory.attributes.intelligence'
+        : heroAttr === 'uni'
+          ? 'armory.attributes.universal'
+          : 'armory.attributes.strength'
+  const entryName = entry.name ?? formatCatalogName(entry.tag)
 
   return (
     <div
@@ -82,16 +93,16 @@ const CatalogSidebarItem = ({
         }}
       />
       <div className="flex-1 min-w-0">
-        <span className="hero-item-name block text-xs font-semibold text-white truncate">{entry.name ?? formatCatalogName(entry.tag)}</span>
+        <span className="hero-item-name block text-xs font-semibold text-white truncate">{entryName}</span>
         <div className="flex items-center gap-1.5 text-[11px] text-slate-400 mt-0.5">
           {isHero ? (
             <>
               <span className={cn('w-2 h-2 rounded-full shrink-0', getAttrDotColor(heroAttr))} />
-              <span>{getAttrLabel(heroAttr)}</span>
+              <span>{t(attrNameKey)}</span>
             </>
           ) : (
             <span className="text-[10px] text-purple-400/90 font-medium capitalize">
-              {entry.group ? entry.group.replace('_', ' & ') : 'Global'}
+              {entry.group === 'world' ? t('nav.world') : entry.group === 'interface' ? t('nav.interface') : t('armory.sidebar.global')}
             </span>
           )}
         </div>
@@ -107,8 +118,10 @@ const CatalogSidebarItem = ({
       {isHero && (
         <button
           type="button"
-          aria-label={isFavorite ? `Unfavorite ${entry.name ?? entry.tag}` : `Favorite ${entry.name ?? entry.tag}`}
-          title={isFavorite ? 'Remove from favorites' : 'Pin to favorites'}
+          aria-label={
+            isFavorite ? t('armory.sidebar.unfavoriteAria', { name: entryName }) : t('armory.sidebar.favoriteAria', { name: entryName })
+          }
+          title={isFavorite ? t('armory.sidebar.removeFavorite') : t('armory.sidebar.pinFavorite')}
           className={cn(
             'p-1 rounded transition-opacity cursor-pointer shrink-0',
             isFavorite ? 'text-amber-400 opacity-100' : 'text-slate-500 opacity-0 group-hover:opacity-100 hover:text-amber-300'

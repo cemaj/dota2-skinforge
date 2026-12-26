@@ -1,5 +1,6 @@
 import { Check, ChevronDown, Info, Sparkles } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { CatalogEntry } from '../../../shared/armory/armory.types'
 import {
   displayStyleOptions,
@@ -37,6 +38,7 @@ interface MenuPos {
  * never clipped by the scrolling grid or the modal.
  */
 const StyleSelect = ({ hero, slotId, itemName, item }: StyleSelectProps) => {
+  const { t } = useTranslation()
   const heroCustomizations = useAppStore((s) => s.heroCustomizations)
   const setSlotCustomization = useAppStore((s) => s.setSlotCustomization)
   const wrapperRef = useRef<HTMLDivElement | null>(null)
@@ -116,7 +118,7 @@ const StyleSelect = ({ hero, slotId, itemName, item }: StyleSelectProps) => {
         className="mt-1 w-full flex items-center gap-2 px-2 py-1.5 rounded-lg border border-purple-500/40 bg-purple-950/50 hover:bg-purple-900/60 hover:border-purple-400/60 transition-colors cursor-pointer"
         aria-haspopup="listbox"
         aria-expanded={open}
-        title={`Style: ${activeStyle.name}`}
+        title={t('armory.style.tooltip', { name: activeStyle.name })}
         onClick={toggle}
       >
         <Sparkles className="w-3.5 h-3.5 text-purple-400 shrink-0" />
@@ -129,7 +131,7 @@ const StyleSelect = ({ hero, slotId, itemName, item }: StyleSelectProps) => {
             e.currentTarget.src = fallbackSvg(activeStyle)
           }}
         />
-        <span className="text-[11px] font-semibold text-purple-200 truncate flex-1 text-left">{activeStyle.name}</span>
+        <span className="text-[11px] font-semibold text-purple-200 truncate flex-1 text-start">{activeStyle.name}</span>
         <ChevronDown className={`w-3.5 h-3.5 text-purple-400 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
 
@@ -143,7 +145,7 @@ const StyleSelect = ({ hero, slotId, itemName, item }: StyleSelectProps) => {
       {open && pos && (
         <div
           role="listbox"
-          aria-label="Item styles"
+          aria-label={t('armory.style.listboxAria')}
           className="fixed z-60 overflow-y-auto rounded-lg border border-purple-500/40 bg-slate-950/95 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.6)] py-1"
           style={{ top: pos.top, bottom: pos.bottom, left: pos.left, width: pos.width, maxHeight: pos.height }}
         >
@@ -155,7 +157,7 @@ const StyleSelect = ({ hero, slotId, itemName, item }: StyleSelectProps) => {
                 type="button"
                 role="option"
                 aria-selected={isActive}
-                className={`w-full flex items-center gap-2.5 px-2 py-1.5 text-left transition-colors cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-2 py-1.5 text-start transition-colors cursor-pointer ${
                   isActive ? 'bg-purple-500/25' : 'hover:bg-white/10'
                 }`}
                 onClick={() => {

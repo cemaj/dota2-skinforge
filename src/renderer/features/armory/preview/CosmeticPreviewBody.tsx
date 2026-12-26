@@ -1,5 +1,6 @@
 import { Check, Layers, Sparkles } from 'lucide-react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { getSetEffectiveRarity, type HeroSet, type HeroSetItem } from '../../../../shared/armory/heroSets'
 import {
   displayStyleOptions,
@@ -28,6 +29,7 @@ interface CosmeticPreviewBodyProps {
 }
 
 function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, onNavigate, onClose }: CosmeticPreviewBodyProps) {
+  const { t } = useTranslation()
   const styles: CatalogStyleOption[] = entry.kind === 'item' ? displayStyleOptions(getStyleOptionsByName(entry.item.name)) : []
   const styleNote = entry.kind === 'item' ? getStyleNoteByName(entry.item.name) : undefined
   const initialStyle =
@@ -62,7 +64,7 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
       const setRarity = getRarityConfig(setItem)
       mainSrc = getItemImage(setItem, 'set', entry.hero.tag, entry.hero)
       mainFallback = generateItemSvg(setItem, 'set')
-      rarityName = `${setRarity.name} · ${entry.set.items.length} pieces`
+      rarityName = `${setRarity.name} · ${t('armory.slotCard.piecesCount', { count: entry.set.items.length })}`
       rarityColor = setRarity.color
     }
   } else {
@@ -73,7 +75,7 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
     rarityName = itemRarity.name
     rarityColor = itemRarity.color
     if (styles.length >= 2 && activeStyle) {
-      caption = `Style: ${activeStyle.name}`
+      caption = t('armory.preview.styleCaption', { name: activeStyle.name })
     }
   }
 
@@ -99,7 +101,7 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
         <div className="rounded-xl border border-white/10 bg-white/3 p-3">
           <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-purple-300">
             <Sparkles className="size-3.5" />
-            <span>Preview Styles ({styles.length})</span>
+            <span>{t('armory.preview.previewStyles', { count: styles.length })}</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {styles.map((style) => {
@@ -152,7 +154,7 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
             }}
           >
             <Layers className="size-3.5" />
-            Equip Entire Set
+            {t('armory.picker.equipEntireSet')}
           </Button>
         )}
         {entry.onEquip && (
@@ -171,12 +173,12 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
             {entry.selected && (entry.kind === 'set' || selectedStyleIndex === initialStyle) ? (
               <>
                 <Check className="size-3.5" />
-                Equipped
+                {t('armory.equipped')}
               </>
             ) : entry.kind === 'set' ? (
-              'Equip Set'
+              t('armory.preview.equipSet')
             ) : (
-              'Equip'
+              t('armory.preview.equip')
             )}
           </Button>
         )}

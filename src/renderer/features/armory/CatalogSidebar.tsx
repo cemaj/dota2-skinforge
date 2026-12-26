@@ -1,11 +1,13 @@
 import { cn } from 'cn'
 import { Search, Sparkles, Star } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { getHeroAttribute } from '../../../shared/armory/attributes'
 import { normalizeSearchText, scoreCatalogEntry } from '../../../shared/armory/globalSearch'
 import { useAppStore, type AttributeFilter } from '../../state/useAppStore'
 import CatalogSidebarItem from './CatalogSidebarItem'
 
 const CatalogSidebar = () => {
+  const { t } = useTranslation()
   const heroes = useAppStore((s) => s.heroes)
   const categories = useAppStore((s) => s.categories)
   const selectedHero = useAppStore((s) => s.selectedHero)
@@ -57,14 +59,14 @@ const CatalogSidebar = () => {
     .map(({ entry }) => entry)
 
   return (
-    <div className="w-72 h-full flex flex-col shrink-0 border-r border-white/5 bg-[#0e121d]/50">
+    <div className="w-72 h-full flex flex-col shrink-0 border-e border-white/5 bg-[#0e121d]/50">
       <div className="px-3.5 py-3 border-b border-white/5 relative flex items-center">
-        <Search className="w-4 h-4 text-slate-400 absolute left-6 pointer-events-none" />
+        <Search className="w-4 h-4 text-slate-400 absolute start-6 pointer-events-none" />
         <input
           type="text"
           id="heroSearch"
-          className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-3 py-2 text-xs text-white placeholder-slate-400 outline-none focus:border-purple-500/50 transition-colors"
-          placeholder="Search heroes, creeps, music, weather..."
+          className="w-full bg-white/5 border border-white/10 rounded-lg ps-8 pe-3 py-2 text-xs text-white placeholder-slate-400 outline-none focus:border-purple-500/50 transition-colors"
+          placeholder={t('armory.searchPlaceholder')}
           autoComplete="off"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -86,7 +88,7 @@ const CatalogSidebar = () => {
               data-attr={attr}
               onClick={() => setAttrFilter(attr)}
             >
-              {attr.toUpperCase()}
+              {t(`armory.attributes.${attr}`)}
             </button>
           ))}
         </div>
@@ -105,7 +107,7 @@ const CatalogSidebar = () => {
           onClick={toggleEquippedOnly}
         >
           <Sparkles className="w-3 h-3" />
-          <span>Equipped</span>
+          <span>{t('armory.equipped')}</span>
         </button>
         {isHeroGroup && (
           <button
@@ -120,7 +122,7 @@ const CatalogSidebar = () => {
             onClick={toggleFavoritesOnly}
           >
             <Star className={cn('w-3 h-3', favoritesOnly && 'fill-current')} />
-            <span>Favorites</span>
+            <span>{t('armory.favorites')}</span>
           </button>
         )}
       </div>
@@ -138,7 +140,7 @@ const CatalogSidebar = () => {
             onToggleFavorite={() => toggleFavoriteHero(h.tag)}
           />
         ))}
-        {filtered.length === 0 && <p className="py-8 text-center text-xs text-slate-400">No matching entries.</p>}
+        {filtered.length === 0 && <p className="py-8 text-center text-xs text-slate-400">{t('armory.noMatchingEntries')}</p>}
       </div>
     </div>
   )

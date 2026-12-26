@@ -1,4 +1,5 @@
 import { Save, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import type { HeroSet } from '../../../shared/armory/heroSets'
 import { getRarityConfig } from '../../../shared/armory/rarityConfig'
 import Button from '../../components/ui/Button'
@@ -25,6 +26,7 @@ function LoadoutSummary({
   currentSlots,
   currentStance
 }: LoadoutSummaryProps) {
+  const { t } = useTranslation()
   const heroCustomizations = useAppStore((s) => s.heroCustomizations)
   const heroAbilityIcons = useAppStore((s) => s.heroAbilityIcons)
   const heroPresets = useAppStore((s) => s.heroPresets)
@@ -41,19 +43,22 @@ function LoadoutSummary({
       {/* Active Set Preview */}
       <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-white/5 border border-white/10 mt-auto">
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-slate-400">Active cosmetic set:</span>
+          <span className="text-slate-400">{t('armory.summary.activeSetLabel')}</span>
           <span id="asbSetName" className="font-semibold text-purple-300">
             {equippedSet
-              ? `${equippedSet.name} (${getRarityConfig({ rarity: equippedSet.rarity }).name} Set)`
+              ? t('armory.summary.equippedSetValue', {
+                  name: equippedSet.name,
+                  rarity: getRarityConfig({ rarity: equippedSet.rarity }).name
+                })
               : modifiedCount > 0
-                ? `Custom Loadout (${modifiedCount}/${visibleSlotCount} modified)`
-                : 'Default Equipment Loadout'}
+                ? t('armory.summary.customLoadout', { modified: modifiedCount, total: visibleSlotCount })
+                : t('armory.summary.defaultLoadout')}
           </span>
         </div>
         {isHero && (
           <Button id="btnSaveAsPreset" variant="ghost" size="sm" onClick={() => openPresetModal(heroTag)}>
             <Save className="w-3.5 h-3.5" />
-            <span>Save as Hero Preset</span>
+            <span>{t('armory.summary.saveAsHeroPreset')}</span>
           </Button>
         )}
       </div>
@@ -66,10 +71,10 @@ function LoadoutSummary({
             const iconCount = Object.keys(preset.abilityIcons || {}).length
             const isActive = isHeroPresetActive(preset, currentStance, currentSlots, currentCustomizations, currentAbilityIcons)
             const subtitleParts = [
-              preset.stance === 'persona' ? 'Persona preset' : 'Hero preset',
-              slotCount > 0 ? `${slotCount} ${slotCount === 1 ? 'slot' : 'slots'}` : 'Default'
+              preset.stance === 'persona' ? t('armory.summary.personaPreset') : t('armory.summary.heroPreset'),
+              slotCount > 0 ? t('armory.sidebar.slotBadge', { count: slotCount }) : t('common.default')
             ]
-            if (iconCount > 0) subtitleParts.push(`${iconCount} ${iconCount === 1 ? 'icon' : 'icons'}`)
+            if (iconCount > 0) subtitleParts.push(t('armory.sidebar.iconBadge', { count: iconCount }))
 
             return (
               <div
@@ -82,14 +87,14 @@ function LoadoutSummary({
               >
                 <button
                   type="button"
-                  className="flex-1 min-w-0 p-3 text-left cursor-pointer"
+                  className="flex-1 min-w-0 p-3 text-start cursor-pointer"
                   onClick={() => applyHeroPreset(heroTag, preset)}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="text-sm font-bold text-white truncate">{preset.name}</span>
                     {isActive && (
                       <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-purple-500/25 text-purple-200 border border-purple-400/30">
-                        Active
+                        {t('common.active')}
                       </span>
                     )}
                   </div>
@@ -97,15 +102,15 @@ function LoadoutSummary({
                 </button>
                 <button
                   type="button"
-                  aria-label={`Delete hero preset ${preset.name}`}
-                  className="mr-2 p-1.5 rounded-lg text-slate-400 opacity-70 hover:opacity-100 hover:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer shrink-0"
+                  aria-label={t('armory.summary.deleteHeroPresetAria', { name: preset.name })}
+                  className="me-2 p-1.5 rounded-lg text-slate-400 opacity-70 hover:opacity-100 hover:text-rose-400 hover:bg-rose-500/15 transition-colors cursor-pointer shrink-0"
                   onClick={() => {
                     void (async () => {
                       if (
                         await openConfirm({
-                          title: 'Delete Hero Preset',
-                          message: `Delete hero preset "${preset.name}"?`,
-                          confirmText: 'Delete',
+                          title: t('armory.summary.deleteHeroPresetTitle'),
+                          message: t('armory.summary.deleteHeroPresetMessage', { name: preset.name }),
+                          confirmText: t('common.delete'),
                           danger: true
                         })
                       ) {

@@ -1,5 +1,6 @@
 import { Check, Palette, RotateCcw, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { CatalogEntry } from '../../../shared/armory/armory.types'
 import {
   findPrismaticGemByHex,
@@ -25,6 +26,7 @@ interface PrismaticColorSelectProps {
  * Dota 2 Prismatic Gems, a custom HEX/RGB picker, live preview, and Reset to Default.
  */
 const PrismaticColorSelect = ({ hero, slotId, itemName }: PrismaticColorSelectProps) => {
+  const { t } = useTranslation()
   const heroCustomizations = useAppStore((s) => s.heroCustomizations)
   const setSlotCustomization = useAppStore((s) => s.setSlotCustomization)
   const [open, setOpen] = useState(false)
@@ -74,29 +76,29 @@ const PrismaticColorSelect = ({ hero, slotId, itemName }: PrismaticColorSelectPr
     applyColor(rgbToHex(next[0], next[1], next[2]))
   }
 
-  const activeLabel = activeGem ? activeGem.name : `Custom ${activeHex}`
+  const activeLabel = activeGem ? activeGem.name : t('armory.prismatic.customLabel', { hex: activeHex })
 
   return (
     <div className="relative w-full" onClick={(e) => e.stopPropagation()}>
       <button
         type="button"
         onClick={openModal}
-        title={`Prismatic Color: ${activeLabel} (${activeHex})`}
+        title={t('armory.prismatic.tooltip', { label: activeLabel, hex: activeHex })}
         className="mt-1 w-full flex items-center gap-2 px-2 py-1.5 rounded-lg border border-purple-500/40 bg-purple-950/50 hover:bg-purple-900/60 hover:border-purple-400/60 transition-colors cursor-pointer"
       >
         <span
           className="w-3.5 h-3.5 rounded-full border border-white/30 shrink-0"
           style={{ backgroundColor: activeHex, boxShadow: `0 0 8px ${activeHex}` }}
         />
-        <span className="text-[11px] font-semibold text-purple-200 truncate flex-1 text-left">{activeLabel}</span>
+        <span className="text-[11px] font-semibold text-purple-200 truncate flex-1 text-start">{activeLabel}</span>
         <Palette className="w-3.5 h-3.5 text-purple-400 shrink-0" />
       </button>
 
       <Modal
         isOpen={open}
         onClose={() => setOpen(false)}
-        title="Prismatic Gem Color"
-        subtitle={`${itemName} — choose an official Prismatic Gem or any custom color`}
+        title={t('armory.prismatic.modalTitle')}
+        subtitle={t('armory.prismatic.modalSubtitle', { item: itemName })}
         maxWidth="max-w-2xl"
         bodyClassName="p-5 space-y-5"
       >
@@ -111,14 +113,16 @@ const PrismaticColorSelect = ({ hero, slotId, itemName }: PrismaticColorSelectPr
             />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-white truncate">{activeGem ? activeGem.name : 'Custom Color'}</span>
+                <span className="text-sm font-bold text-white truncate">
+                  {activeGem ? activeGem.name : t('armory.prismatic.customColor')}
+                </span>
                 {isDefault && (
                   <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200 border border-purple-400/30">
-                    Default
+                    {t('common.default')}
                   </span>
                 )}
               </div>
-              <div className="mt-0.5 text-xs text-slate-400 font-mono">
+              <div dir="ltr" className="mt-0.5 text-xs text-slate-400 font-mono">
                 {activeHex} · RGB({r}, {g}, {b})
               </div>
             </div>
@@ -131,7 +135,7 @@ const PrismaticColorSelect = ({ hero, slotId, itemName }: PrismaticColorSelectPr
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset to Default
+            {t('armory.header.resetToDefault')}
           </button>
         </div>
 
@@ -148,21 +152,21 @@ const PrismaticColorSelect = ({ hero, slotId, itemName }: PrismaticColorSelectPr
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
-              Official Prismatic Gems ({OFFICIAL_PRISMATIC_GEMS.length})
+              {t('armory.prismatic.officialGems', { count: OFFICIAL_PRISMATIC_GEMS.length })}
             </span>
             <div className="relative w-52">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute start-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Filter gems..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-white/10 bg-slate-950/70 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-400"
+                placeholder={t('armory.prismatic.filterPlaceholder')}
+                className="w-full ps-8 pe-3 py-1.5 rounded-lg border border-white/10 bg-slate-950/70 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-purple-400"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-72 overflow-y-auto pr-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-72 overflow-y-auto pe-1">
             {filteredGems.map((gem) => {
               const selected = activeHex === gem.hex
               return (
@@ -170,7 +174,7 @@ const PrismaticColorSelect = ({ hero, slotId, itemName }: PrismaticColorSelectPr
                   key={gem.id}
                   type="button"
                   onClick={() => applyColor(gem.hex)}
-                  className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg border text-left transition-colors cursor-pointer ${
+                  className={`flex items-center gap-2.5 px-2.5 py-2 rounded-lg border text-start transition-colors cursor-pointer ${
                     selected
                       ? 'border-purple-400 bg-purple-500/20 text-white'
                       : 'border-white/10 bg-white/2 text-slate-300 hover:bg-white/[0.07] hover:border-white/20'
@@ -182,14 +186,18 @@ const PrismaticColorSelect = ({ hero, slotId, itemName }: PrismaticColorSelectPr
                   />
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold truncate">{gem.name}</div>
-                    <div className="text-[10px] text-slate-400 font-mono">{gem.hex}</div>
+                    <div dir="ltr" className="text-[10px] text-slate-400 font-mono">
+                      {gem.hex}
+                    </div>
                   </div>
                   {selected && <Check className="w-3.5 h-3.5 text-purple-300 shrink-0" />}
                 </button>
               )
             })}
             {filteredGems.length === 0 && (
-              <div className="col-span-full py-6 text-center text-xs text-slate-400">No Prismatic Gems match &ldquo;{search}&rdquo;.</div>
+              <div className="col-span-full py-6 text-center text-xs text-slate-400">
+                {t('armory.prismatic.noMatches', { query: search })}
+              </div>
             )}
           </div>
         </div>

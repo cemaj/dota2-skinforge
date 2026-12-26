@@ -3,6 +3,7 @@ import { formatCatalogName } from '../../../../shared/armory/armoryCatalog'
 import { countEquippedSlots } from './loadoutSlots'
 import { countAbilityIconOverrides } from '../../../../shared/armory/abilityIcons'
 import { dropStaleStyles } from '../../../../shared/armory/customization'
+import i18n from '../../../i18n'
 import { removeStorageKeys, STORAGE_KEYS, writeJsonStorage } from '../../../state/storage'
 import type { AppStoreState } from '../../../state/useAppStore'
 import type { LoadoutSlice } from './loadoutSlice'
@@ -76,7 +77,7 @@ export const createLoadoutResetActions: StateCreator<
       writeJsonStorage(STORAGE_KEYS.abilityIcons, heroAbilityIcons)
       return { heroSlots: updatedHeroSlots, heroStanceSlots: updatedStanceSlots, heroCustomizations: updatedCust, heroAbilityIcons }
     })
-    get().addLog(`Reset active slots for ${formatCatalogName(heroTag)} to default.`, 'info')
+    get().addLog(i18n.t('logs.resetHeroSlots', { hero: formatCatalogName(heroTag) }), 'info')
   },
 
   clearAllEquippedSlots: async () => {
@@ -84,14 +85,14 @@ export const createLoadoutResetActions: StateCreator<
     const totalEquipped = countEquippedSlots(state.heroSlots)
     const totalIcons = countAbilityIconOverrides(state.heroAbilityIcons)
     if (totalEquipped + totalIcons === 0) {
-      state.addLog('No cosmetics or ability icon overrides are selected.', 'info')
+      state.addLog(i18n.t('logs.nothingSelected'), 'info')
       return
     }
 
     const confirmed = await state.openConfirm({
-      title: 'Clear Loadout',
-      message: 'Clear all equipped cosmetics and ability icon overrides from your loadout?',
-      confirmText: 'Clear All',
+      title: i18n.t('dialogs.clearLoadoutTitle'),
+      message: i18n.t('dialogs.clearLoadoutMessage'),
+      confirmText: i18n.t('topbar.clearAll'),
       danger: true
     })
     if (!confirmed) {
@@ -106,6 +107,6 @@ export const createLoadoutResetActions: StateCreator<
       STORAGE_KEYS.heroCustomizations,
       STORAGE_KEYS.abilityIcons
     )
-    get().addLog(`Cleared ${totalEquipped} equipped cosmetic slot(s) and ${totalIcons} ability icon override(s).`, 'info')
+    get().addLog(i18n.t('logs.clearedLoadout', { slots: totalEquipped, icons: totalIcons }), 'info')
   }
 })

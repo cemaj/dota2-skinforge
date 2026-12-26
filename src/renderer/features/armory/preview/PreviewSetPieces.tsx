@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { HeroSetItem } from '../../../../shared/armory/heroSets'
 import { generateItemSvg } from '../../../utils/cardSvgGenerator'
 import { formatSlotLabel } from '../../../utils/cosmeticPreview'
@@ -11,21 +12,24 @@ interface PreviewSetPiecesProps {
 }
 
 function PreviewSetPieces({ entry, inspectedPiece, inspectPiece }: PreviewSetPiecesProps) {
+  const { t } = useTranslation()
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold text-slate-300">Included Pieces ({entry.set.items.length})</span>
+        <span className="text-[11px] font-semibold text-slate-300">
+          {t('armory.preview.includedPieces', { count: entry.set.items.length })}
+        </span>
         {inspectedPiece && (
           <button
             type="button"
             onClick={() => inspectPiece(null)}
             className="cursor-pointer text-[11px] font-medium text-purple-300 hover:text-purple-200"
           >
-            Back to set cover
+            {t('armory.preview.backToSetCover')}
           </button>
         )}
       </div>
-      <div className="grid max-h-48 grid-cols-2 gap-1.5 overflow-y-auto pr-1">
+      <div className="grid max-h-48 grid-cols-2 gap-1.5 overflow-y-auto pe-1">
         {entry.set.items.map((piece) => {
           const pieceKey = `${piece.slot}:${piece.name}`
           const isInspecting = inspectedPiece?.slot === piece.slot && inspectedPiece?.name === piece.name
@@ -36,7 +40,7 @@ function PreviewSetPieces({ entry, inspectedPiece, inspectPiece }: PreviewSetPie
               key={pieceKey}
               type="button"
               onClick={() => inspectPiece(isInspecting ? null : piece)}
-              className={`flex cursor-pointer items-center gap-2 rounded-lg border p-1.5 text-left transition-colors ${
+              className={`flex cursor-pointer items-center gap-2 rounded-lg border p-1.5 text-start transition-colors ${
                 isInspecting ? 'border-purple-400/60 bg-purple-500/20' : 'border-white/10 bg-black/25 hover:bg-white/10'
               }`}
             >

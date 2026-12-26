@@ -1,5 +1,6 @@
 import { ZoomIn } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export const cosmeticGridClass = 'grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] items-start gap-3'
 
@@ -11,12 +12,13 @@ interface PreviewZoomButtonProps {
   onClick: () => void
 }
 
-export function PreviewZoomButton({ label, className = 'right-3.5 top-3.5', onClick }: PreviewZoomButtonProps) {
+export function PreviewZoomButton({ label, className = 'end-3.5 top-3.5', onClick }: PreviewZoomButtonProps) {
+  const { t } = useTranslation()
   return (
     <button
       type="button"
       aria-label={label}
-      title="Inspect larger preview"
+      title={t('armory.slotCard.inspectTooltip')}
       onClick={(e) => {
         e.stopPropagation()
         onClick()
@@ -74,6 +76,7 @@ interface CosmeticOptionProps {
 }
 
 export function CosmeticOption({ name, detail, selected, thumbnail, color, onSelect, onPreview, children }: CosmeticOptionProps) {
+  const { t } = useTranslation()
   return (
     <article
       className={`${cosmeticCardClass} group relative slot-item-option p-2 ${selected ? 'border-purple-500/60' : 'border-white/10'}`}
@@ -82,7 +85,7 @@ export function CosmeticOption({ name, detail, selected, thumbnail, color, onSel
         type="button"
         aria-pressed={selected}
         onClick={onSelect}
-        className="block w-full min-w-0 cursor-pointer rounded-md text-left focus-visible:outline-2 focus-visible:outline-purple-400"
+        className="block w-full min-w-0 cursor-pointer rounded-md text-start focus-visible:outline-2 focus-visible:outline-purple-400"
       >
         {thumbnail}
         <div className="mt-2 truncate text-xs font-semibold text-white" title={name}>
@@ -92,10 +95,10 @@ export function CosmeticOption({ name, detail, selected, thumbnail, color, onSel
           <span className="truncate" style={{ color }}>
             {detail}
           </span>
-          {selected && <span className="shrink-0 font-semibold text-purple-300">Active</span>}
+          {selected && <span className="shrink-0 font-semibold text-purple-300">{t('common.active')}</span>}
         </div>
       </button>
-      {onPreview && <PreviewZoomButton label={`Inspect ${name}`} onClick={onPreview} />}
+      {onPreview && <PreviewZoomButton label={t('armory.slotCard.inspectAria', { name })} onClick={onPreview} />}
       {children}
     </article>
   )

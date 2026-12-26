@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { formatCatalogName } from '../../../shared/armory/armoryCatalog'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import { useAppStore } from '../../state/useAppStore'
 
 const PresetNameModal = () => {
+  const { t } = useTranslation()
   const isPresetModalOpen = useAppStore((s) => s.isPresetModalOpen)
   const presetModalHeroTag = useAppStore((s) => s.presetModalHeroTag)
   const closePresetModal = useAppStore((s) => s.closePresetModal)
@@ -27,7 +29,7 @@ const PresetNameModal = () => {
   const handleSave = () => {
     const trimmed = name.trim()
     if (!trimmed) {
-      setError(isHeroPreset ? 'Please enter a name for your hero preset.' : 'Please enter a name for your preset.')
+      setError(isHeroPreset ? t('presets.modal.heroNameRequired') : t('presets.modal.presetNameRequired'))
       return
     }
     setError('')
@@ -44,14 +46,14 @@ const PresetNameModal = () => {
       isOpen={isPresetModalOpen}
       onClose={closePresetModal}
       maxWidth="max-w-sm"
-      title={isHeroPreset ? `Save ${heroDisplayName} Preset` : 'Name Your Preset'}
+      title={isHeroPreset ? t('presets.modal.saveHeroTitle', { hero: heroDisplayName }) : t('presets.modal.nameTitle')}
     >
       <div className="p-6 flex flex-col gap-4">
         <input
           type="text"
           id="presetNameInput"
           className="w-full bg-white/5 border border-white/10 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-slate-400 outline-none focus:border-purple-500/50 transition-colors"
-          placeholder={isHeroPreset ? `e.g. ${heroDisplayName} Custom Set` : 'e.g. My PA Arcana Build'}
+          placeholder={isHeroPreset ? t('presets.modal.heroPlaceholder', { hero: heroDisplayName }) : t('presets.modal.fullPlaceholder')}
           maxLength={48}
           value={name}
           onChange={(e) => {
@@ -67,10 +69,10 @@ const PresetNameModal = () => {
 
         <div className="flex justify-end gap-2.5 pt-2">
           <Button id="btnPresetNameCancel" variant="ghost" onClick={closePresetModal}>
-            Cancel
+            {t('common.cancel')}
           </Button>
           <Button id="btnPresetNameSave" variant="primary" onClick={handleSave}>
-            {isHeroPreset ? 'Save Hero Preset' : 'Save Preset'}
+            {isHeroPreset ? t('presets.modal.saveHeroButton') : t('presets.modal.saveButton')}
           </Button>
         </div>
       </div>
