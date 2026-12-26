@@ -5,11 +5,13 @@ import { isArmoryCategoryGroup } from '../../../shared/armory/categories'
 import { resolveArmoryEntry } from '../../../shared/armory/armoryCatalog'
 import { getRarityConfig } from '../../../shared/armory/rarityConfig'
 import Modal from '../../components/ui/Modal'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 import { searchGlobalArmory, type GlobalSearchResult } from '../../../shared/armory/globalSearch'
 import { isPersonaSlotId } from './state/loadoutSlots'
 
 const GlobalSearchModal = () => {
+  const t = useT()
   const isOpen = useAppStore((s) => s.isGlobalSearchOpen)
   const setOpen = useAppStore((s) => s.setGlobalSearchOpen)
   const heroes = useAppStore((s) => s.heroes)
@@ -98,7 +100,7 @@ const GlobalSearchModal = () => {
             setActiveIndex(0)
           }}
           onKeyDown={handleKeyDown}
-          placeholder="Jump to any hero, set, Arcana, terrain, courier..."
+          placeholder={t('Jump to any hero, set, Arcana, terrain, courier...')}
           className="flex-1 bg-transparent text-sm text-white placeholder-slate-400 outline-none"
           autoComplete="off"
         />
@@ -139,7 +141,7 @@ const GlobalSearchModal = () => {
           )
         })}
         {results.length === 0 && (
-          <div className="py-10 text-center text-xs text-slate-400">No heroes, sets, or cosmetics match &ldquo;{query}&rdquo;.</div>
+          <div className="py-10 text-center text-xs text-slate-400">{t('No heroes, sets, or cosmetics match "{query}".', { query })}</div>
         )}
       </div>
     </Modal>

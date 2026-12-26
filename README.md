@@ -30,6 +30,19 @@
 
 > **Use at Your Own Risk** — Read the [Disclaimer](#disclaimer) below before using.
 
+---
+
+## Fork Highlights (cemaj)
+
+This is a fork of [javadag/dota2-skinforge](https://github.com/javadag/dota2-skinforge) focused on per-ability effects and a Russian interface:
+
+- **Per-ability effect overrides** — choose visual/particle effects from donor cosmetics (including item styles) independently of equipped models. Abilities with no cosmetic effects are hidden from the effects bar.
+- **Presets and backups** — ability effect overrides are tracked in loadout changes, saved/restored in full and hero presets, and included in configuration backups.
+- **Russian UI** — a separate language selector in Settings switches app interface strings between English and Russian while keeping Dota hero, item, and ability names in English.
+- **Fork builds** — download the portable Windows build from the [fork releases page](https://github.com/cemaj/dota2-skinforge/releases).
+
+---
+
 <p align="center">
   <img src="docs/screenshots/hero-armory.png" alt="Dota 2 SkinForge — Heroes & Cosmetics Armory" width="100%" />
 </p>

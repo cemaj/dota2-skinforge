@@ -1,5 +1,6 @@
 import { ZoomIn } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useT } from '../../i18n'
 
 export const cosmeticGridClass = 'grid min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] items-start gap-3'
 
@@ -12,11 +13,12 @@ interface PreviewZoomButtonProps {
 }
 
 export function PreviewZoomButton({ label, className = 'right-3.5 top-3.5', onClick }: PreviewZoomButtonProps) {
+  const t = useT()
   return (
     <button
       type="button"
       aria-label={label}
-      title="Inspect larger preview"
+      title={t('Inspect larger preview')}
       onClick={(e) => {
         e.stopPropagation()
         onClick()
@@ -74,6 +76,7 @@ interface CosmeticOptionProps {
 }
 
 export function CosmeticOption({ name, detail, selected, thumbnail, color, onSelect, onPreview, children }: CosmeticOptionProps) {
+  const t = useT()
   return (
     <article
       className={`${cosmeticCardClass} group relative slot-item-option p-2 ${selected ? 'border-purple-500/60' : 'border-white/10'}`}
@@ -92,10 +95,10 @@ export function CosmeticOption({ name, detail, selected, thumbnail, color, onSel
           <span className="truncate" style={{ color }}>
             {detail}
           </span>
-          {selected && <span className="shrink-0 font-semibold text-purple-300">Active</span>}
+          {selected && <span className="shrink-0 font-semibold text-purple-300">{t('Active')}</span>}
         </div>
       </button>
-      {onPreview && <PreviewZoomButton label={`Inspect ${name}`} onClick={onPreview} />}
+      {onPreview && <PreviewZoomButton label={t('Inspect {name}', { name })} onClick={onPreview} />}
       {children}
     </article>
   )

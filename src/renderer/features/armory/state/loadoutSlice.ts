@@ -4,8 +4,10 @@ import type { ArmoryEntry, CatalogEntry } from '../../../../shared/armory/armory
 import { isPersonaSlotId } from './loadoutSlots'
 import type { HeroSet } from '../../../../shared/armory/heroSets'
 import { type HeroAbilityIconOverrides } from '../../../../shared/armory/abilityIcons'
+import type { HeroAbilityEffectOverrides } from '../../../../shared/armory/abilityEffects'
 import type { HeroCustomizationsMap, ItemCustomization } from '../../../../shared/armory/customization'
 import { dropStaleStyles } from '../../../../shared/armory/customization'
+import { t } from '../../../i18n/translate'
 import { readJsonStorage, STORAGE_KEYS, writeJsonStorage } from '../../../state/storage'
 import type { AppStoreState } from '../../../state/useAppStore'
 
@@ -23,6 +25,7 @@ export interface LoadoutSlice {
   heroActiveStance: Record<string, HeroStance>
   heroCustomizations: HeroCustomizationsMap
   heroAbilityIcons: HeroAbilityIconOverrides
+  heroAbilityEffects: HeroAbilityEffectOverrides
   activeArmory: ArmoryEntry | null
 
   setSelectedHero: (hero: CatalogEntry | null) => void
@@ -30,6 +33,8 @@ export interface LoadoutSlice {
   setSlotCustomization: (heroTag: string, slotId: string, customization: Partial<ItemCustomization>) => void
   setAbilityIcon: (heroTag: string, ability: string, icon?: string) => void
   resetHeroAbilityIcons: (heroTag: string) => void
+  setAbilityEffect: (heroTag: string, ability: string, value?: string) => void
+  resetHeroAbilityEffects: (heroTag: string) => void
   resetHeroSlot: (heroTag: string, slotId: string) => void
   resetAllHeroSlots: (heroTag: string) => void
   clearAllEquippedSlots: () => Promise<void>
@@ -49,6 +54,7 @@ export const createLoadoutSlice: StateCreator<AppStoreState, [], [], LoadoutSlic
     heroActiveStance: initial.heroActiveStance,
     heroCustomizations: initial.heroCustomizations,
     heroAbilityIcons: readJsonStorage<HeroAbilityIconOverrides>(STORAGE_KEYS.abilityIcons, {}),
+    heroAbilityEffects: readJsonStorage<HeroAbilityEffectOverrides>(STORAGE_KEYS.abilityEffects, {}),
     activeArmory: null,
 
     setSelectedHero: (hero) => {
@@ -120,6 +126,29 @@ export const createLoadoutSlice: StateCreator<AppStoreState, [], [], LoadoutSlic
       })
     },
 
+    setAbilityEffect: (heroTag, ability, value) => {
+      set((state) => {
+        const heroAbilityEffects = { ...state.heroAbilityEffects }
+        const choices = { ...heroAbilityEffects[heroTag] }
+        if (value) choices[ability] = value
+        else delete choices[ability]
+        if (Object.keys(choices).length) heroAbilityEffects[heroTag] = choices
+        else delete heroAbilityEffects[heroTag]
+        writeJsonStorage(STORAGE_KEYS.abilityEffects, heroAbilityEffects)
+        return { heroAbilityEffects }
+      })
+    },
+
+    resetHeroAbilityEffects: (heroTag) => {
+      set((state) => {
+        if (!state.heroAbilityEffects[heroTag]) return state
+        const heroAbilityEffects = { ...state.heroAbilityEffects }
+        delete heroAbilityEffects[heroTag]
+        writeJsonStorage(STORAGE_KEYS.abilityEffects, heroAbilityEffects)
+        return { heroAbilityEffects }
+      })
+    },
+
     ...createLoadoutResetActions(set, get, store),
 
     setHeroActiveStance: (heroTag, stance) => {
@@ -150,7 +179,13 @@ export const createLoadoutSlice: StateCreator<AppStoreState, [], [], LoadoutSlic
       writeJsonStorage(STORAGE_KEYS.heroSlots, updatedHeroSlots)
 
       set({ heroActiveStance: updatedActiveStance, heroStanceSlots: updatedStanceSlots, heroSlots: updatedHeroSlots })
-      get().addLog(`Switched ${formatCatalogName(heroTag)} to ${stance === 'persona' ? 'Persona' : 'Default'} stance.`, 'info')
+      get().addLog(
+        t('Switched {hero} to {stance} stance.', {
+          hero: formatCatalogName(heroTag),
+          stance: stance === 'persona' ? 'Persona' : t('Default')
+        }),
+        'info'
+      )
     },
 
     equipSet: (heroTag, setObj) => {
@@ -190,7 +225,14 @@ export const createLoadoutSlice: StateCreator<AppStoreState, [], [], LoadoutSlic
         heroSlots: updatedHeroSlots,
         heroCustomizations: updatedCust
       })
-      get().addLog(`Equipped entire set "${setObj.name}" for ${formatCatalogName(heroTag)} (${setObj.items.length} pieces).`, 'success')
+      get().addLog(
+        t('Equipped entire set "{set}" for {hero} ({count} pieces).', {
+          set: setObj.name,
+          hero: formatCatalogName(heroTag),
+          count: setObj.items.length
+        }),
+        'success'
+      )
     }
   }
 }

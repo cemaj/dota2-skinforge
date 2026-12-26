@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
+import { useT } from '../../i18n'
 
 // Track open modals in mount/open order so pressing Escape closes only the topmost dialog.
 const openModalStack: symbol[] = []
@@ -34,6 +35,7 @@ const Modal = ({
   bodyClassName,
   children
 }: ModalProps) => {
+  const t = useT()
   const mouseDownOnBackdrop = useRef(false)
   const stackTokenRef = useRef<symbol | null>(null)
   const onCloseRef = useRef(onClose)
@@ -98,6 +100,7 @@ const Modal = ({
             </div>
             <button
               type="button"
+              aria-label={t('Close')}
               onClick={() => canClose && onClose()}
               disabled={!canClose}
               className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-40"

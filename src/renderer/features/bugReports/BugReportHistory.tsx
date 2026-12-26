@@ -1,5 +1,6 @@
 import { ArrowLeft, ExternalLink, Loader2, MessageSquare, RefreshCw } from 'lucide-react'
 import Button from '../../components/ui/Button'
+import { useT } from '../../i18n'
 import BugReportReply from './BugReportReply'
 import type { useBugReportHistory } from './useBugReportHistory'
 
@@ -9,6 +10,7 @@ interface BugReportHistoryProps {
 }
 
 function BugReportHistory({ history, busyImage }: BugReportHistoryProps) {
+  const t = useT()
   const { reports, loadingReports, reportsOffline, selectedReport, selectReport, loadReports, sendingReply } = history
   return selectedReport ? (
     <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
@@ -19,10 +21,10 @@ function BugReportHistory({ history, busyImage }: BugReportHistoryProps) {
           onClick={() => selectReport(null)}
           className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white disabled:opacity-40 cursor-pointer"
         >
-          <ArrowLeft className="size-3.5" /> All reports
+          <ArrowLeft className="size-3.5" /> {t('All reports')}
         </button>
         <Button variant="ghost" size="sm" onClick={() => window.skinforge.openExternal(selectedReport.issueUrl)}>
-          <ExternalLink className="size-3.5" /> View on GitHub
+          <ExternalLink className="size-3.5" /> {t('View on GitHub')}
         </Button>
       </div>
 
@@ -41,7 +43,7 @@ function BugReportHistory({ history, busyImage }: BugReportHistoryProps) {
                   : 'bg-white/10 text-slate-300'
             }`}
           >
-            {selectedReport.state === 'closed' ? 'Closed' : selectedReport.state === 'open' ? 'Open' : 'Saved'}
+            {selectedReport.state === 'closed' ? t('Closed') : selectedReport.state === 'open' ? t('Open') : t('Saved')}
           </span>
         </div>
 
@@ -57,10 +59,11 @@ function BugReportHistory({ history, busyImage }: BugReportHistoryProps) {
 
         <div className="border-t border-white/5 pt-3 flex flex-col gap-2.5">
           <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-            <MessageSquare className="size-3.5 text-slate-400" /> Updates &amp; replies ({selectedReport.comments.length})
+            <MessageSquare className="size-3.5 text-slate-400" />{' '}
+            {t('Updates & replies ({count})', { count: selectedReport.comments.length })}
           </span>
           {selectedReport.comments.length === 0 ? (
-            <p className="text-xs text-slate-500 py-2">No replies yet. You can add an update below if you have new details.</p>
+            <p className="text-xs text-slate-500 py-2">{t('No replies yet. You can add an update below if you have new details.')}</p>
           ) : (
             selectedReport.comments.map((c) => (
               <div
@@ -71,7 +74,7 @@ function BugReportHistory({ history, busyImage }: BugReportHistoryProps) {
               >
                 <div className="flex items-center justify-between text-[11px]">
                   <span className={`font-semibold ${c.fromReporter ? 'text-purple-200' : 'text-emerald-300'}`}>
-                    {c.fromReporter ? 'You' : c.author}
+                    {c.fromReporter ? t('You') : c.author}
                   </span>
                   <span className="text-slate-500">{new Date(c.createdAt).toLocaleString()}</span>
                 </div>
@@ -88,20 +91,20 @@ function BugReportHistory({ history, busyImage }: BugReportHistoryProps) {
     <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
       <div className="px-6 py-2.5 flex items-center justify-between border-b border-white/5 shrink-0">
         <span className="text-xs text-slate-400">
-          {reportsOffline ? 'Showing locally saved reports (offline)' : 'Click a report to view replies or add an update'}
+          {reportsOffline ? t('Showing locally saved reports (offline)') : t('Click a report to view replies or add an update')}
         </span>
         <Button variant="ghost" size="sm" onClick={() => void loadReports()} disabled={loadingReports}>
-          <RefreshCw className={`size-3.5 ${loadingReports ? 'animate-spin' : ''}`} /> Refresh
+          <RefreshCw className={`size-3.5 ${loadingReports ? 'animate-spin' : ''}`} /> {t('Refresh')}
         </Button>
       </div>
       <div className="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-2">
         {loadingReports && reports.length === 0 ? (
           <div className="py-12 flex items-center justify-center text-slate-400 text-xs gap-2">
-            <Loader2 className="size-4 animate-spin" /> Loading your reports…
+            <Loader2 className="size-4 animate-spin" /> {t('Loading your reports…')}
           </div>
         ) : reports.length === 0 ? (
           <div className="py-12 text-center text-xs text-slate-500">
-            You haven&apos;t submitted any bug reports from this installation yet.
+            {t("You haven't submitted any bug reports from this installation yet.")}
           </div>
         ) : (
           reports.map((r) => (
@@ -136,7 +139,7 @@ function BugReportHistory({ history, busyImage }: BugReportHistoryProps) {
                       : 'bg-white/10 text-slate-300'
                 }`}
               >
-                {r.state === 'closed' ? 'Closed' : r.state === 'open' ? 'Open' : 'Saved'}
+                {r.state === 'closed' ? t('Closed') : r.state === 'open' ? t('Open') : t('Saved')}
               </span>
             </button>
           ))

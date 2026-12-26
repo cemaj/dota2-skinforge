@@ -1,5 +1,6 @@
 import { resolveArmoryEntry } from '../../../../shared/armory/armoryCatalog'
 import { SPECIAL_SLOTS, type HeroStance } from '../../../../shared/constants/dotaConstants'
+import { t } from '../../../i18n/translate'
 
 export type { HeroStance }
 
@@ -41,4 +42,57 @@ export function isPersonaSlotId(slotId: string): boolean {
 /** Total number of equipped cosmetic slots across all heroes and categories. */
 export function countEquippedSlots(heroSlots?: Record<string, Record<string, string>> | null): number {
   return Object.values(heroSlots || {}).reduce((acc, slots) => acc + Object.keys(slots || {}).length, 0)
+}
+
+export interface LoadoutBadgeCounts {
+  slotCount: number
+  iconCount: number
+  effectCount: number
+}
+
+/**
+ * Hero-list badge text for equipped slots plus ability icon/effect overrides. A single kind
+ * keeps its readable label (`2 slots`, `1 effect`); mixed kinds stay compact for the sidebar.
+ */
+export function formatLoadoutBadge({ slotCount, iconCount, effectCount }: LoadoutBadgeCounts): {
+  hasMods: boolean
+  badgeLabel: string
+  badgeTitle: string
+} {
+  const kinds = [slotCount, iconCount, effectCount].filter((count) => count > 0).length
+  const slotsLong =
+    slotCount > 0 ? (slotCount === 1 ? t('{count} slot', { count: slotCount }) : t('{count} slots', { count: slotCount })) : ''
+  const iconsLong =
+    iconCount > 0
+      ? iconCount === 1
+        ? t('{count} ability icon', { count: iconCount })
+        : t('{count} ability icons', { count: iconCount })
+      : ''
+  const effectsLong =
+    effectCount > 0
+      ? effectCount === 1
+        ? t('{count} ability effect', { count: effectCount })
+        : t('{count} ability effects', { count: effectCount })
+      : ''
+  const badgeLabel =
+    kinds <= 1
+      ? slotCount > 0
+        ? slotsLong
+        : iconCount > 0
+          ? `${iconCount} ${iconCount === 1 ? t('icon') : t('icons')}`
+          : effectCount > 0
+            ? `${effectCount} ${effectCount === 1 ? t('effect') : t('effects')}`
+            : ''
+      : [
+          slotCount > 0 ? t('{count}s', { count: slotCount }) : '',
+          iconCount > 0 ? t('{count}i', { count: iconCount }) : '',
+          effectCount > 0 ? t('{count}e', { count: effectCount }) : ''
+        ]
+          .filter(Boolean)
+          .join(' · ')
+  return {
+    hasMods: kinds > 0,
+    badgeLabel,
+    badgeTitle: [slotsLong, iconsLong, effectsLong].filter(Boolean).join(', ')
+  }
 }

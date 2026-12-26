@@ -2,10 +2,12 @@ import { useRef, useState, type ChangeEvent } from 'react'
 import { resolveAppSettings } from '../../../shared/settings/appSettings'
 import { BACKUP_STORAGE_KEYS, buildConfigBackup, parseConfigBackup, type BackupStorageKey } from '../../../shared/settings/configBackup'
 import Button from '../../components/ui/Button'
+import { useT } from '../../i18n'
 import { removeStorageKeys, STORAGE_KEYS, writeJsonStorage } from '../../state/storage'
 import { useAppStore } from '../../state/useAppStore'
 
 const ConfigBackupSettings = () => {
+  const t = useT()
   const settings = useAppStore((s) => s.settings)
   const dotaPath = useAppStore((s) => s.dotaPath)
   const updateSettings = useAppStore((s) => s.updateSettings)
@@ -40,8 +42,8 @@ const ConfigBackupSettings = () => {
     link.download = `skinforge-config-${date}.json`
     link.click()
     URL.revokeObjectURL(url)
-    addLog(`Exported configuration backup (skinforge-config-${date}.json).`, 'success')
-    showFeedback('success', 'Configuration exported!')
+    addLog(t('Exported configuration backup (skinforge-config-{date}.json).', { date }), 'success')
+    showFeedback('success', t('Configuration exported!'))
   }
 
   const handleImportFile = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -52,24 +54,25 @@ const ConfigBackupSettings = () => {
     const text = await file.text()
     const parsed = parseConfigBackup(text)
     if (!parsed.ok) {
-      addLog(`Config import failed: ${parsed.error}`, 'error')
-      showFeedback('error', parsed.error)
+      const error = t(parsed.error)
+      addLog(t('Config import failed: {error}', { error }), 'error')
+      showFeedback('error', error)
       return
     }
 
     const { backup, summary } = parsed
     const parts = [
-      `${summary.equippedHeroes} equipped hero(es)`,
-      `${summary.presets} full preset(s)`,
-      `${summary.heroPresets} hero preset(s)`,
-      `${summary.favorites} favorite(s)`
+      t('{count} equipped hero(es)', { count: summary.equippedHeroes }),
+      t('{count} full preset(s)', { count: summary.presets }),
+      t('{count} hero preset(s)', { count: summary.heroPresets }),
+      t('{count} favorite(s)', { count: summary.favorites })
     ]
-    if (summary.hasSettings) parts.push('app settings')
+    if (summary.hasSettings) parts.push(t('app settings'))
 
     const confirmed = await openConfirm({
-      title: 'Import Configuration Backup',
-      message: `Restore ${parts.join(', ')}? Your current loadouts and presets will be replaced.`,
-      confirmText: 'Import & Reload'
+      title: t('Import Configuration Backup'),
+      message: t('Restore {parts}? Your current loadouts and presets will be replaced.', { parts: parts.join(', ') }),
+      confirmText: t('Import & Reload')
     })
     if (!confirmed) return
 
@@ -87,18 +90,20 @@ const ConfigBackupSettings = () => {
       await saveSettings()
     }
 
-    addLog('Imported configuration backup. Reloading app...', 'success')
+    addLog(t('Imported configuration backup. Reloading app...'), 'success')
     window.location.reload()
   }
 
   return (
     <div className="p-5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-4">
-      <div className="text-xs font-bold uppercase tracking-wider text-purple-400">Config Backup & Transfer</div>
+      <div className="text-xs font-bold uppercase tracking-wider text-purple-400">{t('Config Backup & Transfer')}</div>
       <div className="flex items-center justify-between gap-4 py-1">
         <div>
-          <div className="text-xs font-semibold text-white">Export or Import Configuration</div>
+          <div className="text-xs font-semibold text-white">{t('Export or Import Configuration')}</div>
           <span className="text-[11px] text-slate-400 block mt-0.5">
-            Save or transfer your equipped loadouts, presets, styles, ability icons, favorites, and settings as a JSON file.
+            {t(
+              'Save or transfer your equipped loadouts, presets, styles, ability icons, ability effects, favorites, and settings as a JSON file.'
+            )}
           </span>
           {feedback && (
             <span className={`text-[11px] font-semibold block mt-1.5 ${feedback.kind === 'error' ? 'text-rose-400' : 'text-emerald-400'}`}>
@@ -115,10 +120,10 @@ const ConfigBackupSettings = () => {
             onChange={(e) => void handleImportFile(e)}
           />
           <Button id="btnExportConfig" variant="secondary" size="sm" onClick={handleExport}>
-            Export Config
+            {t('Export Config')}
           </Button>
           <Button id="btnImportConfig" variant="secondary" size="sm" onClick={() => fileInputRef.current?.click()}>
-            Import Config
+            {t('Import Config')}
           </Button>
         </div>
       </div>

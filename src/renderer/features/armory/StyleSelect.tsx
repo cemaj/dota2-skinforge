@@ -9,6 +9,7 @@ import {
   type CatalogStyleOption
 } from '../../../shared/armory/itemStyles'
 import type { ItemDescriptor } from '../../../shared/armory/rarityConfig'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 import { generateItemSvg } from '../../utils/cardSvgGenerator'
 import { getItemImage } from '../../utils/itemImages'
@@ -37,6 +38,7 @@ interface MenuPos {
  * never clipped by the scrolling grid or the modal.
  */
 const StyleSelect = ({ hero, slotId, itemName, item }: StyleSelectProps) => {
+  const t = useT()
   const heroCustomizations = useAppStore((s) => s.heroCustomizations)
   const setSlotCustomization = useAppStore((s) => s.setSlotCustomization)
   const wrapperRef = useRef<HTMLDivElement | null>(null)
@@ -116,7 +118,7 @@ const StyleSelect = ({ hero, slotId, itemName, item }: StyleSelectProps) => {
         className="mt-1 w-full flex items-center gap-2 px-2 py-1.5 rounded-lg border border-purple-500/40 bg-purple-950/50 hover:bg-purple-900/60 hover:border-purple-400/60 transition-colors cursor-pointer"
         aria-haspopup="listbox"
         aria-expanded={open}
-        title={`Style: ${activeStyle.name}`}
+        title={t('Style: {name}', { name: activeStyle.name })}
         onClick={toggle}
       >
         <Sparkles className="w-3.5 h-3.5 text-purple-400 shrink-0" />
@@ -143,7 +145,7 @@ const StyleSelect = ({ hero, slotId, itemName, item }: StyleSelectProps) => {
       {open && pos && (
         <div
           role="listbox"
-          aria-label="Item styles"
+          aria-label={t('Item styles')}
           className="fixed z-60 overflow-y-auto rounded-lg border border-purple-500/40 bg-slate-950/95 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.6)] py-1"
           style={{ top: pos.top, bottom: pos.bottom, left: pos.left, width: pos.width, maxHeight: pos.height }}
         >

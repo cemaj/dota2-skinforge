@@ -1,10 +1,13 @@
 import { Check, Plus, Trash2 } from 'lucide-react'
 import { countEquippedSlots } from '../armory/state/loadoutSlots'
 import { countAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import { countAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import Button from '../../components/ui/Button'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 
 const PresetsView = () => {
+  const t = useT()
   const presets = useAppStore((s) => s.presets)
   const openPresetModal = useAppStore((s) => s.openPresetModal)
   const applyPreset = useAppStore((s) => s.applyPreset)
@@ -16,12 +19,12 @@ const PresetsView = () => {
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-xl font-extrabold text-white">Saved Presets</h3>
-            <p className="text-xs text-slate-400 mt-1">Save and switch between full cosmetic configurations across all heroes</p>
+            <h3 className="text-xl font-extrabold text-white">{t('Saved Presets')}</h3>
+            <p className="text-xs text-slate-400 mt-1">{t('Save and switch between full cosmetic configurations across all heroes')}</p>
           </div>
           <Button id="btnNewPreset" variant="primary" onClick={() => openPresetModal()}>
             <Plus className="w-4 h-4" />
-            <span>New Preset</span>
+            <span>{t('New Preset')}</span>
           </Button>
         </div>
 
@@ -33,9 +36,13 @@ const PresetsView = () => {
             const activeIconHeroes = Object.entries(preset.abilityIcons ?? {})
               .filter(([, icons]) => icons && Object.keys(icons).length > 0)
               .map(([hero]) => hero)
-            const heroCount = new Set([...activeSlotHeroes, ...activeIconHeroes]).size
+            const activeEffectHeroes = Object.entries(preset.abilityEffects ?? {})
+              .filter(([, effects]) => effects && Object.keys(effects).length > 0)
+              .map(([hero]) => hero)
+            const heroCount = new Set([...activeSlotHeroes, ...activeIconHeroes, ...activeEffectHeroes]).size
             const totalSlots = countEquippedSlots(preset.heroSlots)
             const totalIcons = countAbilityIconOverrides(preset.abilityIcons ?? {})
+            const totalEffects = countAbilityEffectOverrides(preset.abilityEffects ?? {})
 
             return (
               <div
@@ -48,25 +55,28 @@ const PresetsView = () => {
                     <span>{new Date(preset.timestamp).toLocaleDateString()}</span>
                     <span>·</span>
                     <span>
-                      {heroCount} heroes · {totalSlots} equipped slots{totalIcons > 0 && ` · ${totalIcons} icon overrides`}
+                      {t('{heroes} heroes · {slots} equipped slots', { heroes: heroCount, slots: totalSlots })}
+                      {totalIcons > 0 && ` · ${t('{icons} icon overrides', { icons: totalIcons })}`}
+                      {totalEffects > 0 && ` · ${t('{effects} ability effects', { effects: totalEffects })}`}
                     </span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <Button variant="primary" size="sm" onClick={() => applyPreset(preset)}>
                     <Check className="w-3.5 h-3.5" />
-                    <span>Apply Loadout</span>
+                    <span>{t('Apply Loadout')}</span>
                   </Button>
                   <Button
                     variant="danger"
                     size="sm"
+                    title={t('Delete Preset')}
                     onClick={() => {
                       void (async () => {
                         if (
                           await openConfirm({
-                            title: 'Delete Preset',
-                            message: `Delete preset "${preset.name}"?`,
-                            confirmText: 'Delete',
+                            title: t('Delete Preset'),
+                            message: t('Delete preset "{name}"?', { name: preset.name }),
+                            confirmText: t('Delete'),
                             danger: true
                           })
                         ) {
@@ -88,9 +98,9 @@ const PresetsView = () => {
           className={`text-center py-16 text-slate-400 flex flex-col items-center justify-center ${presets.length === 0 ? '' : 'hidden'}`}
         >
           <div className="text-4xl mb-3">📦</div>
-          <h4 className="text-base font-bold text-white mb-1">No presets yet</h4>
+          <h4 className="text-base font-bold text-white mb-1">{t('No presets yet')}</h4>
           <p className="text-xs text-slate-400">
-            Configure your loadouts and click &quot;New Preset&quot; above to save a full snapshot across all heroes.
+            {t('Configure your loadouts and click "New Preset" above to save a full snapshot across all heroes.')}
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import type { BugReportResult } from '../bugReports'
 import type { HeroAbilityIcons, HeroAbilityIconOverrides } from '../armory/abilityIcons'
+import type { HeroAbilityEffectOverrides, HeroAbilityEffects } from '../armory/abilityEffects'
 import type { HeroCustomizationsMap } from '../armory/customization'
 import type { AppSettingsPayload } from '../settings/appSettings'
 import type {
@@ -42,11 +43,18 @@ export interface SkinforgeBridge {
     slots: Record<string, string>,
     styles: Record<string, { style?: number }>
   ) => Promise<HeroAbilityIcons | null>
+  getHeroAbilityEffects: (
+    customPath: string,
+    hero: string,
+    slots: Record<string, string>,
+    styles: Record<string, { style?: number }>
+  ) => Promise<HeroAbilityEffects | null>
   installMods: (
     customPath?: string,
     equipped?: Record<string, Record<string, string>>,
     customizations?: HeroCustomizationsMap,
-    abilityIcons?: HeroAbilityIconOverrides
+    abilityIcons?: HeroAbilityIconOverrides,
+    abilityEffects?: HeroAbilityEffectOverrides
   ) => Promise<ModInstallResult>
   cancelInstall: () => Promise<boolean>
   uninstallMods: (customPath?: string) => Promise<ModUninstallResult>

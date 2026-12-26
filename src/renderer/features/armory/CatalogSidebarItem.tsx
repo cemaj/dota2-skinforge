@@ -3,7 +3,9 @@ import { Star } from 'lucide-react'
 import type { CatalogEntry } from '../../../shared/armory/armory.types'
 import { formatCatalogName } from '../../../shared/armory/armoryCatalog'
 import { getAttrLabel, getHeroAttribute } from '../../../shared/armory/attributes'
+import { useT } from '../../i18n'
 import { FALLBACK_THUMBNAIL_SVG, resolveCatalogThumbnail } from '../../utils/itemImages'
+import { formatLoadoutBadge } from './state/loadoutSlots'
 
 interface CatalogSidebarItemProps {
   entry: CatalogEntry
@@ -11,6 +13,7 @@ interface CatalogSidebarItemProps {
   isFavorite: boolean
   slotCount: number
   iconCount: number
+  effectCount: number
   onSelect: () => void
   onToggleFavorite: () => void
 }
@@ -36,24 +39,14 @@ const CatalogSidebarItem = ({
   isFavorite,
   slotCount,
   iconCount,
+  effectCount,
   onSelect,
   onToggleFavorite
 }: CatalogSidebarItemProps) => {
+  const t = useT()
   const isHero = !entry.group
   const heroAttr = entry.attribute ?? getHeroAttribute(entry.tag)
-  const hasMods = slotCount > 0 || iconCount > 0
-  const badgeLabel =
-    slotCount > 0 && iconCount > 0
-      ? `${slotCount}s · ${iconCount}i`
-      : slotCount > 0
-        ? `${slotCount} ${slotCount === 1 ? 'slot' : 'slots'}`
-        : `${iconCount} ${iconCount === 1 ? 'icon' : 'icons'}`
-  const badgeTitle = [
-    slotCount > 0 ? `${slotCount} ${slotCount === 1 ? 'slot' : 'slots'}` : '',
-    iconCount > 0 ? `${iconCount} ability ${iconCount === 1 ? 'icon' : 'icons'}` : ''
-  ]
-    .filter(Boolean)
-    .join(', ')
+  const { hasMods, badgeLabel, badgeTitle } = formatLoadoutBadge({ slotCount, iconCount, effectCount })
 
   return (
     <div
@@ -107,8 +100,10 @@ const CatalogSidebarItem = ({
       {isHero && (
         <button
           type="button"
-          aria-label={isFavorite ? `Unfavorite ${entry.name ?? entry.tag}` : `Favorite ${entry.name ?? entry.tag}`}
-          title={isFavorite ? 'Remove from favorites' : 'Pin to favorites'}
+          aria-label={
+            isFavorite ? t('Unfavorite {name}', { name: entry.name ?? entry.tag }) : t('Favorite {name}', { name: entry.name ?? entry.tag })
+          }
+          title={isFavorite ? t('Remove from favorites') : t('Pin to favorites')}
           className={cn(
             'p-1 rounded transition-opacity cursor-pointer shrink-0',
             isFavorite ? 'text-amber-400 opacity-100' : 'text-slate-500 opacity-0 group-hover:opacity-100 hover:text-amber-300'

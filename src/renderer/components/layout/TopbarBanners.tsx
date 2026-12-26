@@ -1,8 +1,10 @@
 import { AlertTriangle, X } from 'lucide-react'
+import { translateMainMessage, useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 import Button from '../ui/Button'
 
 const TopbarBanners = () => {
+  const t = useT()
   const progress = useAppStore((s) => s.progress)
   const canCancel = useAppStore((s) => s.canCancel)
   const cancelInstall = useAppStore((s) => s.cancelInstall)
@@ -22,10 +24,10 @@ const TopbarBanners = () => {
       >
         <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" />
         <span className="flex-1">
-          Steam updated Dota 2 — your mods were reset. <strong>Re-apply now?</strong>
+          {t('Steam updated Dota 2 — your mods were reset.')} <strong>{t('Re-apply now?')}</strong>
         </span>
         <Button id="btnReapply" variant="primary" size="sm" onClick={applyMods}>
-          Quick Re-apply
+          {t('Quick Re-apply')}
         </Button>
         <button
           id="btnDismissAlert"
@@ -40,7 +42,7 @@ const TopbarBanners = () => {
       <div id="progressBar" className={`px-6 py-2 bg-black/30 border-b border-white/5 ${progress ? '' : 'hidden'}`}>
         <div className="flex items-center justify-between gap-3 text-xs text-slate-300 mb-1">
           <span id="progressMsg" className="truncate">
-            {progress?.message || 'Working...'}
+            {progress?.message ? translateMainMessage(progress.message) : t('Working...')}
           </span>
           <div className="flex items-center gap-2 shrink-0">
             <span id="progressPct" className="font-mono">
@@ -54,7 +56,7 @@ const TopbarBanners = () => {
                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-[11px] font-semibold text-rose-200 hover:bg-rose-500/25 transition-colors cursor-pointer"
               >
                 <X className="w-3 h-3" />
-                <span>Cancel</span>
+                <span>{t('Cancel')}</span>
               </button>
             )}
           </div>

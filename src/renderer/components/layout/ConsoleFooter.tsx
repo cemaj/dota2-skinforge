@@ -1,9 +1,11 @@
 import { cn } from 'cn'
 import { Check, ChevronUp, Copy, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 
 const ConsoleFooter = () => {
+  const t = useT()
   const logs = useAppStore((s) => s.logs)
   const isConsoleOpen = useAppStore((s) => s.isConsoleOpen)
   const toggleConsole = useAppStore((s) => s.toggleConsole)
@@ -27,7 +29,7 @@ const ConsoleFooter = () => {
   const unreadLogs = isConsoleOpen ? [] : logs.slice(seenCount)
   const hasUnreadError = unreadLogs.some((entry) => entry.type === 'error')
   const hasUnreadWarn = unreadLogs.some((entry) => entry.type === 'warn')
-  const latestLog = logs.length > 0 ? logs[logs.length - 1].message : 'Ready'
+  const latestLog = logs.length > 0 ? logs[logs.length - 1].message : t('Ready')
 
   const handleCopy = async (e: React.MouseEvent) => {
     e.stopPropagation()
@@ -62,7 +64,7 @@ const ConsoleFooter = () => {
         onClick={toggleConsole}
       >
         <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', dotClass)} />
-        <span className="text-[10px] font-bold tracking-wider text-slate-400">ACTIVITY LOG</span>
+        <span className="text-[10px] font-bold tracking-wider text-slate-400">{t('ACTIVITY LOG')}</span>
         <span id="cfStatus" className="flex-1 font-mono text-[11px] text-slate-400 truncate">
           {latestLog}
         </span>
@@ -70,7 +72,7 @@ const ConsoleFooter = () => {
           <div className="flex items-center gap-1">
             <button
               type="button"
-              title="Copy activity logs"
+              title={t('Copy activity logs')}
               onClick={handleCopy}
               className="p-1 rounded text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
@@ -78,7 +80,7 @@ const ConsoleFooter = () => {
             </button>
             <button
               type="button"
-              title="Clear activity logs"
+              title={t('Clear activity logs')}
               onClick={handleClear}
               className="p-1 rounded text-slate-400 hover:text-rose-300 hover:bg-white/10 transition-colors cursor-pointer"
             >

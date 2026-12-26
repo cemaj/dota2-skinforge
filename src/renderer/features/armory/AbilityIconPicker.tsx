@@ -3,6 +3,7 @@ import { useState } from 'react'
 import type { AbilityIconPreview, HeroAbilityIcons } from '../../../shared/armory/abilityIcons'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
+import { useT } from '../../i18n'
 import Icon, { formatAbilityIconName as iconName } from './AbilityIconImage'
 
 const PAGE_SIZE = 96
@@ -16,6 +17,7 @@ interface AbilityIconPickerProps {
 }
 
 function AbilityIconPicker({ ability, data, override, onChoose, onClose }: AbilityIconPickerProps) {
+  const t = useT()
   const [query, setQuery] = useState('')
   const [showAll, setShowAll] = useState(false)
   const [limit, setLimit] = useState(PAGE_SIZE)
@@ -28,15 +30,15 @@ function AbilityIconPicker({ ability, data, override, onChoose, onClose }: Abili
   )
 
   return (
-    <Modal isOpen onClose={onClose} title={ability.name} subtitle="Choose an ability icon" maxWidth="max-w-4xl">
+    <Modal isOpen onClose={onClose} title={ability.name} subtitle={t('Choose an ability icon')} maxWidth="max-w-4xl">
       <div className="space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex min-w-40 flex-1 items-center gap-2 rounded-lg border border-white/10 bg-black/25 px-3 py-2 focus-within:border-purple-400">
             <Search aria-hidden="true" className="size-4 text-slate-400" />
             <input
               autoFocus
-              aria-label="Search icons"
-              placeholder="Search icons"
+              aria-label={t('Search icons')}
+              placeholder={t('Search icons')}
               className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-400"
               value={query}
               onChange={(event) => {
@@ -46,7 +48,7 @@ function AbilityIconPicker({ ability, data, override, onChoose, onClose }: Abili
             />
           </label>
           <select
-            aria-label="Icon library"
+            aria-label={t('Icon library')}
             className="rounded-lg border border-white/10 bg-[#192131] px-2 py-2 text-sm text-white"
             value={showAll ? 'all' : 'hero'}
             onChange={(event) => {
@@ -54,21 +56,21 @@ function AbilityIconPicker({ ability, data, override, onChoose, onClose }: Abili
               setLimit(PAGE_SIZE)
             }}
           >
-            <option value="hero">Hero icons</option>
-            <option value="all">All icons</option>
+            <option value="hero">{t('Hero icons')}</option>
+            <option value="all">{t('All icons')}</option>
           </select>
           <Button variant="ghost" size="sm" disabled={!override} onClick={() => onChoose()}>
-            <RotateCcw className="size-3.5" /> Use loadout icon
+            <RotateCcw className="size-3.5" /> {t('Use loadout icon')}
           </Button>
         </div>
         <p className="text-xs text-slate-400" aria-live="polite">
-          {filtered.length} icons
+          {t('{count} icons', { count: filtered.length })}
         </p>
         {filtered.length ? (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-2">
             {filtered.slice(0, limit).map((icon) => {
               const selected = icon === active
-              const name = icon === ability.defaultIcon ? `Default · ${ability.name}` : iconName(icon)
+              const name = icon === ability.defaultIcon ? t('Default · {name}', { name: ability.name }) : iconName(icon)
               return (
                 <button
                   key={icon}
@@ -84,18 +86,18 @@ function AbilityIconPicker({ ability, data, override, onChoose, onClose }: Abili
                     <Check aria-hidden="true" className="absolute right-1 top-1 size-4 rounded-full bg-purple-600 p-0.5 text-white" />
                   )}
                   {icon === ability.defaultIcon && (
-                    <span className="absolute inset-x-0 bottom-0 bg-black/70 py-0.5 text-[10px] text-white">Default</span>
+                    <span className="absolute inset-x-0 bottom-0 bg-black/70 py-0.5 text-[10px] text-white">{t('Default')}</span>
                   )}
                 </button>
               )
             })}
           </div>
         ) : (
-          <p className="py-6 text-center text-sm text-slate-400">No icons match your search.</p>
+          <p className="py-6 text-center text-sm text-slate-400">{t('No icons match your search.')}</p>
         )}
         {filtered.length > limit && (
           <Button variant="ghost" size="sm" onClick={() => setLimit(limit + PAGE_SIZE)}>
-            Show more
+            {t('Show more')}
           </Button>
         )}
       </div>

@@ -1,3 +1,5 @@
+import { useT } from '../../i18n'
+
 interface PrismaticColorFieldsProps {
   activeHex: string
   hexDraft: string
@@ -17,14 +19,15 @@ function PrismaticColorFields({
   handleRgbChange,
   resetHexDraft
 }: PrismaticColorFieldsProps) {
+  const t = useT()
   return (
     <div className="rounded-xl border border-white/10 bg-white/2 p-4 space-y-3">
-      <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Custom Color</div>
+      <div className="text-xs font-semibold text-slate-300 uppercase tracking-wider">{t('Custom Color')}</div>
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 cursor-pointer">
           <input
             type="color"
-            aria-label="Pick custom color"
+            aria-label={t('Pick custom color')}
             value={activeHex}
             onChange={(e) => applyColor(e.target.value)}
             className="w-10 h-9 rounded-lg border border-white/15 bg-transparent cursor-pointer"

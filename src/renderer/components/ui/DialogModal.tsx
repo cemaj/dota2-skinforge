@@ -1,8 +1,10 @@
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 import Button from './Button'
 import Modal from './Modal'
 
 const DialogModal = () => {
+  const t = useT()
   const dialog = useAppStore((s) => s.dialog)
   const resolveDialog = useAppStore((s) => s.resolveDialog)
 
@@ -15,11 +17,11 @@ const DialogModal = () => {
         <div className="flex justify-end gap-2.5">
           {dialog.kind === 'confirm' && (
             <Button id="btnDialogCancel" variant="ghost" onClick={() => resolveDialog(false)}>
-              {dialog.cancelText ?? 'Cancel'}
+              {dialog.cancelText ?? t('Cancel')}
             </Button>
           )}
           <Button id="btnDialogConfirm" variant={dialog.danger ? 'danger' : 'primary'} onClick={() => resolveDialog(true)} autoFocus>
-            {dialog.confirmText ?? (dialog.kind === 'alert' ? 'OK' : 'Confirm')}
+            {dialog.confirmText ?? (dialog.kind === 'alert' ? t('OK') : t('Confirm'))}
           </Button>
         </div>
       </div>

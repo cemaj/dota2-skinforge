@@ -1,6 +1,7 @@
 import type { StateCreator } from 'zustand'
 import { resolveAppSettings, type AppSettings } from '../../../shared/settings/appSettings'
 import type { IconCacheStats } from '../../../shared/ipc/payloads.types'
+import { setActiveLanguage, t } from '../../i18n/translate'
 import type { AppStoreState } from '../useAppStore'
 
 export interface SettingsSlice {
@@ -27,6 +28,7 @@ export const createSettingsSlice: StateCreator<AppStoreState, [], [], SettingsSl
     const shouldPersist = options?.persist !== false
     set((state) => {
       const updated = { ...state.settings, ...newSettings }
+      setActiveLanguage(updated.language)
       if (shouldPersist && window.skinforge && typeof window.skinforge.writeSettings === 'function') {
         window.skinforge.writeSettings(updated).catch(() => {})
       }
@@ -41,11 +43,11 @@ export const createSettingsSlice: StateCreator<AppStoreState, [], [], SettingsSl
         await window.skinforge.writeSettings(settings)
       }
       await get().refreshStatus()
-      get().addLog('Settings saved successfully.', 'success')
+      get().addLog(t('Settings saved successfully.'), 'success')
       return true
     } catch (e: unknown) {
       const err = e instanceof Error ? e.message : String(e)
-      get().addLog(`Failed to save settings: ${err}`, 'error')
+      get().addLog(t('Failed to save settings: {error}', { error: err }), 'error')
       return false
     }
   },
@@ -53,9 +55,10 @@ export const createSettingsSlice: StateCreator<AppStoreState, [], [], SettingsSl
   resetSettings: () => {
     const state = get()
     const defaults = resolveAppSettings({ lastSeenWhatsNewVersion: state.settings.lastSeenWhatsNewVersion }, state.dotaPath)
+    setActiveLanguage(defaults.language)
     set({ settings: defaults })
     void get().saveSettings()
-    get().addLog('Settings reset to defaults.', 'info')
+    get().addLog(t('Settings reset to defaults.'), 'info')
   },
 
   selectDotaDirectory: async () => {
@@ -68,11 +71,11 @@ export const createSettingsSlice: StateCreator<AppStoreState, [], [], SettingsSl
           settings: { ...state.settings, dotaPath: res.path }
         }))
         await get().saveSettings()
-        get().addLog(`Game directory updated: ${res.path}`, 'info')
+        get().addLog(t('Game directory updated: {path}', { path: res.path }), 'info')
       }
     } catch (e: unknown) {
       const err = e instanceof Error ? e.message : String(e)
-      get().addLog(`Directory selection failed: ${err}`, 'error')
+      get().addLog(t('Directory selection failed: {error}', { error: err }), 'error')
     }
   },
 
@@ -83,11 +86,11 @@ export const createSettingsSlice: StateCreator<AppStoreState, [], [], SettingsSl
       if (ok) {
         const stats = await window.skinforge.getCacheStats()
         set({ cacheStats: stats })
-        get().addLog('Local icon cache cleared successfully.', 'success')
+        get().addLog(t('Local icon cache cleared successfully.'), 'success')
       }
     } catch (e: unknown) {
       const err = e instanceof Error ? e.message : String(e)
-      get().addLog(`Failed to clear icon cache: ${err}`, 'error')
+      get().addLog(t('Failed to clear icon cache: {error}', { error: err }), 'error')
     }
   },
 
@@ -98,11 +101,11 @@ export const createSettingsSlice: StateCreator<AppStoreState, [], [], SettingsSl
       if (ok) {
         const stats = await window.skinforge.getAssetCacheStats()
         set({ assetCacheStats: stats })
-        get().addLog('Downloaded cosmetic asset cache cleared successfully.', 'success')
+        get().addLog(t('Downloaded cosmetic asset cache cleared successfully.'), 'success')
       }
     } catch (e: unknown) {
       const err = e instanceof Error ? e.message : String(e)
-      get().addLog(`Failed to clear cosmetic asset cache: ${err}`, 'error')
+      get().addLog(t('Failed to clear cosmetic asset cache: {error}', { error: err }), 'error')
     }
   }
 })

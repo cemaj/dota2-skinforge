@@ -9,6 +9,7 @@ import {
 } from '../../../../shared/armory/itemStyles'
 import { getRarityConfig, type ItemDescriptor } from '../../../../shared/armory/rarityConfig'
 import Button from '../../../components/ui/Button'
+import { useT } from '../../../i18n'
 import { generateItemSvg } from '../../../utils/cardSvgGenerator'
 import { formatSlotLabel } from '../../../utils/cosmeticPreview'
 import { getItemImage } from '../../../utils/itemImages'
@@ -28,6 +29,7 @@ interface CosmeticPreviewBodyProps {
 }
 
 function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, onNavigate, onClose }: CosmeticPreviewBodyProps) {
+  const t = useT()
   const styles: CatalogStyleOption[] = entry.kind === 'item' ? displayStyleOptions(getStyleOptionsByName(entry.item.name)) : []
   const styleNote = entry.kind === 'item' ? getStyleNoteByName(entry.item.name) : undefined
   const initialStyle =
@@ -62,7 +64,7 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
       const setRarity = getRarityConfig(setItem)
       mainSrc = getItemImage(setItem, 'set', entry.hero.tag, entry.hero)
       mainFallback = generateItemSvg(setItem, 'set')
-      rarityName = `${setRarity.name} · ${entry.set.items.length} pieces`
+      rarityName = t('{rarity} · {count} pieces', { rarity: setRarity.name, count: entry.set.items.length })
       rarityColor = setRarity.color
     }
   } else {
@@ -73,7 +75,7 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
     rarityName = itemRarity.name
     rarityColor = itemRarity.color
     if (styles.length >= 2 && activeStyle) {
-      caption = `Style: ${activeStyle.name}`
+      caption = t('Style: {name}', { name: activeStyle.name })
     }
   }
 
@@ -99,7 +101,7 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
         <div className="rounded-xl border border-white/10 bg-white/3 p-3">
           <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold text-purple-300">
             <Sparkles className="size-3.5" />
-            <span>Preview Styles ({styles.length})</span>
+            <span>{t('Preview Styles ({count})', { count: styles.length })}</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {styles.map((style) => {
@@ -152,7 +154,7 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
             }}
           >
             <Layers className="size-3.5" />
-            Equip Entire Set
+            {t('Equip Entire Set')}
           </Button>
         )}
         {entry.onEquip && (
@@ -171,12 +173,12 @@ function CosmeticPreviewBody({ entry, index, total, expanded, onToggleExpanded, 
             {entry.selected && (entry.kind === 'set' || selectedStyleIndex === initialStyle) ? (
               <>
                 <Check className="size-3.5" />
-                Equipped
+                {t('Equipped')}
               </>
             ) : entry.kind === 'set' ? (
-              'Equip Set'
+              t('Equip Set')
             ) : (
-              'Equip'
+              t('Equip')
             )}
           </Button>
         )}

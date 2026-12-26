@@ -3,10 +3,12 @@ import { useState } from 'react'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import ReleaseNotesMarkdown from '../../components/ui/ReleaseNotesMarkdown'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 import UpdateDownloadProgress from './UpdateDownloadProgress'
 
 const UpdateModal = () => {
+  const t = useT()
   const isUpdateModalOpen = useAppStore((s) => s.isUpdateModalOpen)
   const setUpdateModalOpen = useAppStore((s) => s.setUpdateModalOpen)
   const updateInfo = useAppStore((s) => s.updateInfo)
@@ -53,37 +55,37 @@ const UpdateModal = () => {
             <Sparkles className="size-4.5" />
           </span>
           <span className="flex items-center gap-2">
-            Update Available
+            {t('Update Available')}
             <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-semibold font-mono">
               {updateInfo.displayVersion}
             </span>
           </span>
         </span>
       }
-      subtitle={`Current version: ${updateInfo.currentVersion || 'Installed'}`}
+      subtitle={t('Current version: {version}', { version: updateInfo.currentVersion || t('Installed') })}
     >
       <div className="p-6 flex flex-col gap-5">
         {/* Release Notes */}
         <div className="flex flex-col gap-2">
           <div className="text-xs font-semibold text-slate-300 flex items-center justify-between">
-            <span>Release Notes</span>
+            <span>{t('Release Notes')}</span>
             <button
               type="button"
               onClick={handleOpenGitHub}
               className="text-[11px] text-purple-400 hover:text-purple-300 flex items-center gap-1 cursor-pointer"
             >
-              View on GitHub <ExternalLink className="size-3" />
+              {t('View on GitHub')} <ExternalLink className="size-3" />
             </button>
           </div>
           <ReleaseNotesMarkdown className="max-h-48 overflow-y-auto rounded-xl bg-black/40 border border-white/5 p-3.5 text-xs text-slate-300 font-sans leading-relaxed">
-            {updateInfo.releaseNotes || 'No release notes provided.'}
+            {updateInfo.releaseNotes || t('No release notes provided.')}
           </ReleaseNotesMarkdown>
         </div>
 
         {/* Package Type Selector */}
         {!isLinux && updateStatus !== 'downloading' && updateStatus !== 'downloaded' && (
           <div className="flex flex-col gap-2">
-            <div className="text-xs font-semibold text-slate-300">Choose Download Format</div>
+            <div className="text-xs font-semibold text-slate-300">{t('Choose Download Format')}</div>
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
@@ -95,9 +97,11 @@ const UpdateModal = () => {
                     : 'bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200'
                 }`}
               >
-                <div className="text-xs font-bold text-white">Portable Executable</div>
+                <div className="text-xs font-bold text-white">{t('Portable Executable')}</div>
                 <div className="text-[10px] text-slate-400 mt-0.5">
-                  {portableAsset ? `Single .exe, no installation (${formatSize(portableAsset.size)})` : 'Not available for this release'}
+                  {portableAsset
+                    ? t('Single .exe, no installation ({size})', { size: formatSize(portableAsset.size) })
+                    : t('Not available for this release')}
                 </div>
               </button>
 
@@ -111,9 +115,11 @@ const UpdateModal = () => {
                     : 'bg-white/5 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200'
                 }`}
               >
-                <div className="text-xs font-bold text-white">Windows Installer</div>
+                <div className="text-xs font-bold text-white">{t('Windows Installer')}</div>
                 <div className="text-[10px] text-slate-400 mt-0.5">
-                  {installerAsset ? `Setup .exe with shortcuts (${formatSize(installerAsset.size)})` : 'Not available for this release'}
+                  {installerAsset
+                    ? t('Setup .exe with shortcuts ({size})', { size: formatSize(installerAsset.size) })
+                    : t('Not available for this release')}
                 </div>
               </button>
             </div>
@@ -128,12 +134,16 @@ const UpdateModal = () => {
           <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-start gap-3">
             <CheckCircle2 className="size-6 text-emerald-400 shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
-              <div className="text-xs font-bold text-emerald-300">Update downloaded successfully!</div>
-              <div className="text-[11px] text-emerald-200/70 mt-0.5">Click below to launch the new version and close the current app.</div>
+              <div className="text-xs font-bold text-emerald-300">{t('Update downloaded successfully!')}</div>
+              <div className="text-[11px] text-emerald-200/70 mt-0.5">
+                {t('Click below to launch the new version and close the current app.')}
+              </div>
               {downloadedUpdateSha256 && (
                 <div className="mt-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-950/60 border border-emerald-500/20 text-[10px] text-emerald-300 font-mono">
                   <ShieldCheck className="size-3.5 text-emerald-400 shrink-0" />
-                  <span className="truncate">Integrity verified (SHA-256: {downloadedUpdateSha256.slice(0, 16)}...)</span>
+                  <span className="truncate">
+                    {t('Integrity verified (SHA-256: {hash}...)', { hash: downloadedUpdateSha256.slice(0, 16) })}
+                  </span>
                 </div>
               )}
             </div>
@@ -143,14 +153,18 @@ const UpdateModal = () => {
         {/* Error Notification */}
         {updateStatus === 'error' && (
           <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">
-            Failed to download update automatically. You can download it directly from GitHub Releases.
+            {t('Failed to download update automatically. You can download it directly from GitHub Releases.')}
           </div>
         )}
 
         {isLinux && (
           <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs text-slate-300 leading-relaxed">
-            In-app self-updates are not enabled on Linux yet. Download the latest <code className="text-purple-300">.AppImage</code> from
-            GitHub Releases and replace your current file.
+            {t(
+              'In-app self-updates are not enabled on Linux yet. Download the latest {ext} from GitHub Releases and replace your current file.',
+              {
+                ext: '.AppImage'
+              }
+            )}
           </div>
         )}
 
@@ -158,28 +172,28 @@ const UpdateModal = () => {
         <div className="flex items-center justify-end gap-3 pt-2">
           {updateStatus !== 'downloading' && (
             <Button id="btnUpdateLater" variant="ghost" onClick={() => setUpdateModalOpen(false)}>
-              Later
+              {t('Later')}
             </Button>
           )}
 
           {isLinux && (
             <Button id="btnOpenLinuxRelease" variant="primary" onClick={handleOpenGitHub} disabled={!updateInfo.htmlUrl}>
               <ExternalLink className="size-4 mr-1.5" />
-              Download on GitHub Releases
+              {t('Download on GitHub Releases')}
             </Button>
           )}
 
           {!isLinux && updateStatus !== 'downloading' && updateStatus !== 'downloaded' && (
             <Button id="btnStartUpdateDownload" variant="primary" onClick={handleStartDownload} disabled={!chosenAsset}>
               <ArrowDownToLine className="size-4 mr-1.5" />
-              Download & Update
+              {t('Download & Update')}
             </Button>
           )}
 
           {!isLinux && updateStatus === 'downloaded' && (
             <Button id="btnInstallUpdateNow" variant="primary" onClick={installUpdate}>
               <RefreshCw className="size-4 mr-1.5" />
-              Install & Restart Now
+              {t('Install & Restart Now')}
             </Button>
           )}
         </div>

@@ -7,6 +7,7 @@ import { ITEMS_GAME_VPK_PATH } from '../dota/vpkFormat'
 import fs from 'fs'
 import path from 'path'
 import { countAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import { countAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import { getStagingPackPath } from '../app/appPaths'
 import { ensurePackagesForGroups } from '../assets/assetDeliveryService'
 import * as cosmeticAssets from '../assets/cosmeticAssets'
@@ -35,10 +36,13 @@ export async function buildSelectionPack(
   options: BuildSelectionOptions,
   onProgress: ProgressCallback = () => {}
 ): Promise<BuildSelectionResult> {
-  const { dotaGameDir, picks, abilityIcons = {}, signal } = options
+  const { dotaGameDir, picks, abilityIcons = {}, abilityEffects = {}, signal } = options
   throwIfAborted(signal)
   const hasAbilityIcons = countAbilityIconOverrides(abilityIcons) > 0
-  if (!picks.length && !hasAbilityIcons) throw new Error('No cosmetics or ability icons selected.')
+  const hasAbilityEffects = countAbilityEffectOverrides(abilityEffects) > 0
+  if (!picks.length && !hasAbilityIcons && !hasAbilityEffects) {
+    throw new Error('No cosmetics, ability icons, or ability effects selected.')
+  }
 
   const dotaVpk = path.join(dotaGameDir, 'dota', 'pak01_dir.vpk')
   if (!fs.existsSync(dotaVpk)) throw new Error(`Valve schema not found at ${dotaVpk}`)
@@ -55,7 +59,7 @@ export async function buildSelectionPack(
   const selection = resolveSelectionPicks(picks, schema, manifest, personaSlotsOnlyIds)
   const { equipped, customizations, unresolved, resolvedIds, overlayPicks } = selection
 
-  if (!Object.keys(equipped).length && !hasAbilityIcons) {
+  if (!Object.keys(equipped).length && !hasAbilityIcons && !hasAbilityEffects) {
     throw new Error(
       'None of the selections could be resolved:\n' + unresolved.map((s) => `  - ${s.hero}/${s.slot}: ${s.reason}`).join('\n')
     )
@@ -109,13 +113,14 @@ export async function buildSelectionPack(
     manifest,
     dotaVpkIndex,
     abilityIcons,
+    abilityEffects,
     warnings
   })
   const { schemaContent, totalPatchedCount } = passes
   const modelSwaps = assets.modelSwaps + passes.modelSwaps
 
-  if (!Object.keys(equipped).length && !passes.iconTargetCount) {
-    throw new Error(warnings.join('\n') || 'No ability icon overrides could be applied.')
+  if (!Object.keys(equipped).length && !passes.iconTargetCount && !passes.effectTargetCount) {
+    throw new Error(warnings.join('\n') || 'No ability icon or effect overrides could be applied.')
   }
 
   // Final structural guard: verify post-compile passes kept `items_game.txt` valid VDF.

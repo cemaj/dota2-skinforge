@@ -1,7 +1,9 @@
 import type { StateCreator } from 'zustand'
 import type { HeroAbilityIconOverrides } from '../../../../shared/armory/abilityIcons'
+import type { HeroAbilityEffectOverrides } from '../../../../shared/armory/abilityEffects'
 import { formatCatalogName } from '../../../../shared/armory/armoryCatalog'
 import { dropStaleStyles, type HeroCustomizationsMap, type ItemCustomization } from '../../../../shared/armory/customization'
+import { t } from '../../../i18n/translate'
 import { removeStorageKeys, STORAGE_KEYS, writeJsonStorage } from '../../../state/storage'
 import type { AppStoreState } from '../../../state/useAppStore'
 import { filterSlotsForStance, splitStanceSlots } from '../../armory/state/loadoutSlots'
@@ -39,20 +41,25 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
     for (const [heroTag, icons] of Object.entries(current.heroAbilityIcons || {})) {
       if (icons && Object.keys(icons).length > 0) abilityIcons[heroTag] = { ...icons }
     }
+    const abilityEffects: HeroAbilityEffectOverrides = {}
+    for (const [heroTag, effects] of Object.entries(current.heroAbilityEffects || {})) {
+      if (effects && Object.keys(effects).length > 0) abilityEffects[heroTag] = { ...effects }
+    }
     const newPreset: Preset = {
       id: 'preset_' + Date.now(),
       name,
       timestamp: Date.now(),
       heroSlots: JSON.parse(JSON.stringify(current.heroSlots)) as Record<string, Record<string, string>>,
       heroCustomizations,
-      abilityIcons: Object.keys(abilityIcons).length > 0 ? abilityIcons : undefined
+      abilityIcons: Object.keys(abilityIcons).length > 0 ? abilityIcons : undefined,
+      abilityEffects: Object.keys(abilityEffects).length > 0 ? abilityEffects : undefined
     }
     set((state) => {
       const updated = [newPreset, ...state.presets]
       writeJsonStorage(STORAGE_KEYS.presets, updated)
       return { presets: updated, isPresetModalOpen: false, presetModalHeroTag: null }
     })
-    get().addLog(`Created preset "${name}".`, 'success')
+    get().addLog(t('Created preset "{name}".', { name }), 'success')
   },
 
   applyPreset: (preset) => {
@@ -61,6 +68,10 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
       const heroAbilityIcons: HeroAbilityIconOverrides = {}
       for (const [heroTag, icons] of Object.entries(preset.abilityIcons ?? {})) {
         if (icons && Object.keys(icons).length > 0) heroAbilityIcons[heroTag] = { ...icons }
+      }
+      const heroAbilityEffects: HeroAbilityEffectOverrides = {}
+      for (const [heroTag, effects] of Object.entries(preset.abilityEffects ?? {})) {
+        if (effects && Object.keys(effects).length > 0) heroAbilityEffects[heroTag] = { ...effects }
       }
       const heroSlots: AppStoreState['heroSlots'] = {}
       const heroStanceSlots = { ...state.heroStanceSlots }
@@ -113,12 +124,13 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
       writeJsonStorage(STORAGE_KEYS.heroStanceSlots, heroStanceSlots)
       writeJsonStorage(STORAGE_KEYS.heroActiveStance, heroActiveStance)
       writeJsonStorage(STORAGE_KEYS.abilityIcons, heroAbilityIcons)
+      writeJsonStorage(STORAGE_KEYS.abilityEffects, heroAbilityEffects)
       if (heroCustomizations !== state.heroCustomizations) {
         writeJsonStorage(STORAGE_KEYS.heroCustomizations, heroCustomizations)
       }
-      return { heroSlots, heroStanceSlots, heroActiveStance, heroCustomizations, heroAbilityIcons }
+      return { heroSlots, heroStanceSlots, heroActiveStance, heroCustomizations, heroAbilityIcons, heroAbilityEffects }
     })
-    get().addLog(`Applied cosmetic preset "${preset.name}".`, 'success')
+    get().addLog(t('Applied cosmetic preset "{preset}".', { preset: preset.name }), 'success')
   },
 
   deletePreset: (presetId) => {
@@ -127,7 +139,7 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
       writeJsonStorage(STORAGE_KEYS.presets, updated)
       return { presets: updated }
     })
-    get().addLog('Preset deleted.', 'info')
+    get().addLog(t('Preset deleted.'), 'info')
   },
 
   addHeroPreset: (heroTag, name) => {
@@ -136,6 +148,7 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
     const slots = filterSlotsForStance(state.heroSlots[heroTag] || {}, stance)
     const customizations = filterCustomizationsForStance(state.heroCustomizations[heroTag], stance)
     const abilityIcons = state.heroAbilityIcons[heroTag] ? { ...state.heroAbilityIcons[heroTag] } : {}
+    const abilityEffects = state.heroAbilityEffects[heroTag] ? { ...state.heroAbilityEffects[heroTag] } : {}
 
     const newPreset: HeroPreset = {
       id: `hero_preset_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
@@ -144,7 +157,8 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
       stance,
       slots,
       customizations: Object.keys(customizations).length > 0 ? customizations : undefined,
-      abilityIcons: Object.keys(abilityIcons).length > 0 ? abilityIcons : undefined
+      abilityIcons: Object.keys(abilityIcons).length > 0 ? abilityIcons : undefined,
+      abilityEffects: Object.keys(abilityEffects).length > 0 ? abilityEffects : undefined
     }
 
     set((prev) => {
@@ -153,7 +167,7 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
       writeJsonStorage(STORAGE_KEYS.heroPresets, updated)
       return { heroPresets: updated, isPresetModalOpen: false, presetModalHeroTag: null }
     })
-    get().addLog(`Created hero preset "${name}" for ${formatCatalogName(heroTag)}.`, 'success')
+    get().addLog(t('Created hero preset "{name}" for {hero}.', { name, hero: formatCatalogName(heroTag) }), 'success')
   },
 
   applyHeroPreset: (heroTag, preset) => {
@@ -191,15 +205,23 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
         delete heroAbilityIcons[heroTag]
       }
 
+      const heroAbilityEffects = { ...state.heroAbilityEffects }
+      if (preset.abilityEffects && Object.keys(preset.abilityEffects).length > 0) {
+        heroAbilityEffects[heroTag] = { ...preset.abilityEffects }
+      } else {
+        delete heroAbilityEffects[heroTag]
+      }
+
       writeJsonStorage(STORAGE_KEYS.heroSlots, heroSlots)
       writeJsonStorage(STORAGE_KEYS.heroStanceSlots, heroStanceSlots)
       writeJsonStorage(STORAGE_KEYS.heroActiveStance, heroActiveStance)
       writeJsonStorage(STORAGE_KEYS.heroCustomizations, heroCustomizations)
       writeJsonStorage(STORAGE_KEYS.abilityIcons, heroAbilityIcons)
+      writeJsonStorage(STORAGE_KEYS.abilityEffects, heroAbilityEffects)
 
-      return { heroSlots, heroStanceSlots, heroActiveStance, heroCustomizations, heroAbilityIcons }
+      return { heroSlots, heroStanceSlots, heroActiveStance, heroCustomizations, heroAbilityIcons, heroAbilityEffects }
     })
-    get().addLog(`Applied hero preset "${preset.name}" for ${formatCatalogName(heroTag)}.`, 'success')
+    get().addLog(t('Applied hero preset "{preset}" for {hero}.', { preset: preset.name, hero: formatCatalogName(heroTag) }), 'success')
   },
 
   deleteHeroPreset: (heroTag, presetId) => {
@@ -211,12 +233,12 @@ export const createPresetsSlice: StateCreator<AppStoreState, [], [], PresetsSlic
       writeJsonStorage(STORAGE_KEYS.heroPresets, updated)
       return { heroPresets: updated }
     })
-    get().addLog('Hero preset deleted.', 'info')
+    get().addLog(t('Hero preset deleted.'), 'info')
   },
 
   clearAllPresets: () => {
     set({ presets: [], heroPresets: {} })
     removeStorageKeys(STORAGE_KEYS.presets, STORAGE_KEYS.heroPresets)
-    get().addLog('All presets cleared.', 'warn')
+    get().addLog(t('All presets cleared.'), 'warn')
   }
 })

@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react'
+import { useT } from '../../../i18n'
 import { clampPanOffset, PREVIEW_ZOOM_LEVELS, stepPreviewIndex, stepPreviewZoom } from '../../../utils/cosmeticPreview'
 
 import type { usePreviewViewport } from './usePreviewViewport'
@@ -35,6 +36,7 @@ function CosmeticPreviewFrame({
   onToggleExpanded,
   onNavigate
 }: CosmeticPreviewFrameProps) {
+  const t = useT()
   const { zoom, pan, dragging, frameRef, dragOriginRef, applyZoom, resetView, setDragging, setPan } = viewport
   const canNavigate = total > 1
   return (
@@ -94,7 +96,7 @@ function CosmeticPreviewFrame({
           <>
             <button
               type="button"
-              aria-label="Previous item"
+              aria-label={t('Previous item')}
               onClick={() => onNavigate(stepPreviewIndex(index, -1, total))}
               className="absolute left-2.5 top-1/2 -translate-y-1/2 flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/65 text-slate-200 backdrop-blur-xs transition-colors hover:bg-black/85 hover:text-white"
             >
@@ -102,7 +104,7 @@ function CosmeticPreviewFrame({
             </button>
             <button
               type="button"
-              aria-label="Next item"
+              aria-label={t('Next item')}
               onClick={() => onNavigate(stepPreviewIndex(index, 1, total))}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 flex size-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/65 text-slate-200 backdrop-blur-xs transition-colors hover:bg-black/85 hover:text-white"
             >
@@ -130,8 +132,8 @@ function CosmeticPreviewFrame({
           <div className="inline-flex items-center rounded-lg border border-white/10 bg-white/5 p-0.5">
             <button
               type="button"
-              aria-label="Zoom out"
-              title="Zoom out"
+              aria-label={t('Zoom out')}
+              title={t('Zoom out')}
               disabled={zoom <= MIN_ZOOM}
               onClick={() => applyZoom(stepPreviewZoom(zoom, -1))}
               className="flex size-6 cursor-pointer items-center justify-center rounded-md text-slate-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
@@ -140,7 +142,7 @@ function CosmeticPreviewFrame({
             </button>
             <button
               type="button"
-              title={zoom > 1 ? 'Reset zoom' : 'Scroll or click + to zoom'}
+              title={zoom > 1 ? t('Reset zoom') : t('Scroll or click + to zoom')}
               disabled={zoom <= MIN_ZOOM}
               onClick={resetView}
               className="min-w-11 px-1.5 text-center text-[11px] font-medium text-slate-200 tabular-nums transition-colors hover:text-white disabled:cursor-default"
@@ -149,8 +151,8 @@ function CosmeticPreviewFrame({
             </button>
             <button
               type="button"
-              aria-label="Zoom in"
-              title="Zoom in"
+              aria-label={t('Zoom in')}
+              title={t('Zoom in')}
               disabled={zoom >= MAX_ZOOM}
               onClick={() => applyZoom(stepPreviewZoom(zoom, 1))}
               className="flex size-6 cursor-pointer items-center justify-center rounded-md text-slate-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
@@ -160,8 +162,8 @@ function CosmeticPreviewFrame({
           </div>
           <button
             type="button"
-            aria-label={expanded ? 'Use normal preview size' : 'Expand preview size'}
-            title={expanded ? 'Normal size' : 'Larger frame'}
+            aria-label={expanded ? t('Use normal preview size') : t('Expand preview size')}
+            title={expanded ? t('Normal size') : t('Larger frame')}
             onClick={onToggleExpanded}
             className="flex size-7 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
           >

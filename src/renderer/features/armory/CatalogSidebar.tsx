@@ -2,10 +2,12 @@ import { cn } from 'cn'
 import { Search, Sparkles, Star } from 'lucide-react'
 import { getHeroAttribute } from '../../../shared/armory/attributes'
 import { normalizeSearchText, scoreCatalogEntry } from '../../../shared/armory/globalSearch'
+import { useT } from '../../i18n'
 import { useAppStore, type AttributeFilter } from '../../state/useAppStore'
 import CatalogSidebarItem from './CatalogSidebarItem'
 
 const CatalogSidebar = () => {
+  const t = useT()
   const heroes = useAppStore((s) => s.heroes)
   const categories = useAppStore((s) => s.categories)
   const selectedHero = useAppStore((s) => s.selectedHero)
@@ -23,6 +25,7 @@ const CatalogSidebar = () => {
   const toggleFavoriteHero = useAppStore((s) => s.toggleFavoriteHero)
   const heroSlots = useAppStore((s) => s.heroSlots)
   const heroAbilityIcons = useAppStore((s) => s.heroAbilityIcons)
+  const heroAbilityEffects = useAppStore((s) => s.heroAbilityEffects)
 
   const query = normalizeSearchText(searchQuery)
   const favoriteSet = new Set(favoriteHeroes)
@@ -40,7 +43,8 @@ const CatalogSidebar = () => {
       if (equippedOnly) {
         const hasSlots = Object.keys(heroSlots[h.tag] || {}).length > 0
         const hasIcons = Object.keys(heroAbilityIcons[h.tag] || {}).length > 0
-        if (!hasSlots && !hasIcons) return []
+        const hasEffects = Object.keys(heroAbilityEffects[h.tag] || {}).length > 0
+        if (!hasSlots && !hasIcons && !hasEffects) return []
       }
       if (query) {
         const score = scoreCatalogEntry(h, query)
@@ -64,7 +68,7 @@ const CatalogSidebar = () => {
           type="text"
           id="heroSearch"
           className="w-full bg-white/5 border border-white/10 rounded-lg pl-8 pr-3 py-2 text-xs text-white placeholder-slate-400 outline-none focus:border-purple-500/50 transition-colors"
-          placeholder="Search heroes, creeps, music, weather..."
+          placeholder={t('Search heroes, creeps, music, weather...')}
           autoComplete="off"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -105,7 +109,7 @@ const CatalogSidebar = () => {
           onClick={toggleEquippedOnly}
         >
           <Sparkles className="w-3 h-3" />
-          <span>Equipped</span>
+          <span>{t('Equipped')}</span>
         </button>
         {isHeroGroup && (
           <button
@@ -120,7 +124,7 @@ const CatalogSidebar = () => {
             onClick={toggleFavoritesOnly}
           >
             <Star className={cn('w-3 h-3', favoritesOnly && 'fill-current')} />
-            <span>Favorites</span>
+            <span>{t('Favorites')}</span>
           </button>
         )}
       </div>
@@ -134,11 +138,12 @@ const CatalogSidebar = () => {
             isFavorite={favoriteSet.has(h.tag)}
             slotCount={Object.keys(heroSlots[h.tag] || {}).length}
             iconCount={Object.keys(heroAbilityIcons[h.tag] || {}).length}
+            effectCount={Object.keys(heroAbilityEffects[h.tag] || {}).length}
             onSelect={() => setSelectedHero(h)}
             onToggleFavorite={() => toggleFavoriteHero(h.tag)}
           />
         ))}
-        {filtered.length === 0 && <p className="py-8 text-center text-xs text-slate-400">No matching entries.</p>}
+        {filtered.length === 0 && <p className="py-8 text-center text-xs text-slate-400">{t('No matching entries.')}</p>}
       </div>
     </div>
   )

@@ -1,19 +1,21 @@
 import { RefreshCw } from 'lucide-react'
 import type { UpdateDownloadProgress as Progress } from '../../../shared/ipc/updatePayloads.types'
+import { useT } from '../../i18n'
 
 interface UpdateDownloadProgressProps {
   updateProgress?: Progress | null
 }
 
 function UpdateDownloadProgress({ updateProgress }: UpdateDownloadProgressProps) {
+  const t = useT()
   return (
     <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 flex flex-col gap-2.5">
       <div className="flex items-center justify-between text-xs">
         <span className="font-semibold text-white flex items-center gap-2">
           <RefreshCw className="size-3.5 animate-spin text-purple-400" />
-          Downloading update...
+          {t('Downloading update...')}
         </span>
-        <span className="font-mono text-purple-300 font-bold">{updateProgress ? `${updateProgress.percent}%` : 'Starting...'}</span>
+        <span className="font-mono text-purple-300 font-bold">{updateProgress ? `${updateProgress.percent}%` : t('Starting...')}</span>
       </div>
 
       <div className="w-full h-2 rounded-full bg-black/50 overflow-hidden">
@@ -27,7 +29,7 @@ function UpdateDownloadProgress({ updateProgress }: UpdateDownloadProgressProps)
         <span>
           {updateProgress
             ? `${(updateProgress.bytesReceived / (1024 * 1024)).toFixed(1)} / ${(updateProgress.totalBytes / (1024 * 1024)).toFixed(1)} MB`
-            : 'Connecting...'}
+            : t('Connecting...')}
         </span>
         <span>
           {updateProgress && updateProgress.speedBytesPerSec > 0

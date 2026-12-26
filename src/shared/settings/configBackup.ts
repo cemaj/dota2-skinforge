@@ -12,6 +12,7 @@ export const BACKUP_STORAGE_KEYS = [
   'skinforge_hero_active_stance',
   'skinforge_hero_customizations',
   'skinforge_ability_icons',
+  'skinforge_ability_effects',
   'skinforge_presets',
   'skinforge_hero_presets',
   'skinforge_favorite_heroes'

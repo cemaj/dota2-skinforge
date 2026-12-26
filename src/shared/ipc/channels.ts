@@ -6,6 +6,7 @@ export const IPC_CHANNELS = {
 
   modsCheckStatus: 'mods:check-status',
   modsGetHeroAbilityIcons: 'mods:get-hero-ability-icons',
+  modsGetHeroAbilityEffects: 'mods:get-hero-ability-effects',
   modsInstall: 'mods:install',
   modsCancelInstall: 'mods:cancel-install',
   modsUninstall: 'mods:uninstall',

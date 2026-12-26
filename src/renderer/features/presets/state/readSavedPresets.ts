@@ -1,5 +1,6 @@
 import { isPersonaSlotId } from '../../armory/state/loadoutSlots'
 import type { HeroAbilityIconOverrides } from '../../../../shared/armory/abilityIcons'
+import type { HeroAbilityEffectOverrides } from '../../../../shared/armory/abilityEffects'
 import type { HeroCustomizationsMap, ItemCustomization } from '../../../../shared/armory/customization'
 import { isPlainObject, lowercaseSlotKeys, readJsonStorage, STORAGE_KEYS } from '../../../state/storage'
 import { filterSlotsForStance } from '../../armory/state/loadoutSlots'
@@ -12,6 +13,7 @@ export interface Preset {
   heroSlots: Record<string, Record<string, string>>
   heroCustomizations?: HeroCustomizationsMap
   abilityIcons?: HeroAbilityIconOverrides
+  abilityEffects?: HeroAbilityEffectOverrides
 }
 
 export interface HeroPreset {
@@ -22,6 +24,7 @@ export interface HeroPreset {
   slots: Record<string, string>
   customizations?: Record<string, ItemCustomization>
   abilityIcons?: Record<string, string>
+  abilityEffects?: Record<string, string>
 }
 
 export function filterCustomizationsForStance(
@@ -67,7 +70,8 @@ export function getStoredPresets(): Preset[] {
       timestamp: typeof item.timestamp === 'number' ? item.timestamp : Date.now(),
       heroSlots: cleanSlots,
       heroCustomizations: cleanCust,
-      abilityIcons: isPlainObject(item.abilityIcons) ? (item.abilityIcons as HeroAbilityIconOverrides) : undefined
+      abilityIcons: isPlainObject(item.abilityIcons) ? (item.abilityIcons as HeroAbilityIconOverrides) : undefined,
+      abilityEffects: isPlainObject(item.abilityEffects) ? (item.abilityEffects as HeroAbilityEffectOverrides) : undefined
     })
   }
   return presets
@@ -90,11 +94,13 @@ export function isHeroPresetActive(
   stance: HeroStance,
   slots: Record<string, string>,
   customizations: Record<string, ItemCustomization> | undefined,
-  abilityIcons: Record<string, string> | undefined
+  abilityIcons: Record<string, string> | undefined,
+  abilityEffects?: Record<string, string>
 ): boolean {
   if (preset.stance !== stance) return false
   if (!recordsEqual(preset.slots, slots)) return false
   if (!recordsEqual(preset.abilityIcons, abilityIcons)) return false
+  if (abilityEffects !== undefined && !recordsEqual(preset.abilityEffects, abilityEffects)) return false
 
   const activeCustEntries = Object.entries(customizations || {}).filter(
     ([slot, cust]) => (stance === 'persona' ? isPersonaSlotId(slot) : !isPersonaSlotId(slot)) && hasCustomizationValue(cust)
@@ -126,6 +132,12 @@ export function getStoredHeroPresets(): Record<string, HeroPreset[]> {
           if (typeof icon === 'string' && icon) rawIcons[ability] = icon
         }
       }
+      const rawEffects: Record<string, string> = {}
+      if (isPlainObject(item.abilityEffects)) {
+        for (const [ability, value] of Object.entries(item.abilityEffects)) {
+          if (typeof value === 'string' && value) rawEffects[ability] = value
+        }
+      }
       presets.push({
         id: item.id,
         name: item.name,
@@ -133,7 +145,8 @@ export function getStoredHeroPresets(): Record<string, HeroPreset[]> {
         stance,
         slots,
         customizations: Object.keys(rawCust).length > 0 ? rawCust : undefined,
-        abilityIcons: Object.keys(rawIcons).length > 0 ? rawIcons : undefined
+        abilityIcons: Object.keys(rawIcons).length > 0 ? rawIcons : undefined,
+        abilityEffects: Object.keys(rawEffects).length > 0 ? rawEffects : undefined
       })
     }
     if (presets.length > 0) byHero[heroTag] = presets

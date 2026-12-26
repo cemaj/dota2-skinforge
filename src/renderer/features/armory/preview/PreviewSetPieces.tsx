@@ -1,4 +1,5 @@
 import type { HeroSetItem } from '../../../../shared/armory/heroSets'
+import { useT } from '../../../i18n'
 import { generateItemSvg } from '../../../utils/cardSvgGenerator'
 import { formatSlotLabel } from '../../../utils/cosmeticPreview'
 import { getItemImage } from '../../../utils/itemImages'
@@ -11,17 +12,20 @@ interface PreviewSetPiecesProps {
 }
 
 function PreviewSetPieces({ entry, inspectedPiece, inspectPiece }: PreviewSetPiecesProps) {
+  const t = useT()
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold text-slate-300">Included Pieces ({entry.set.items.length})</span>
+        <span className="text-[11px] font-semibold text-slate-300">
+          {t('Included Pieces ({count})', { count: entry.set.items.length })}
+        </span>
         {inspectedPiece && (
           <button
             type="button"
             onClick={() => inspectPiece(null)}
             className="cursor-pointer text-[11px] font-medium text-purple-300 hover:text-purple-200"
           >
-            Back to set cover
+            {t('Back to set cover')}
           </button>
         )}
       </div>

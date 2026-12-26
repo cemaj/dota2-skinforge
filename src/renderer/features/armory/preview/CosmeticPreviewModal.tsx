@@ -4,6 +4,7 @@ import type { CatalogEntry } from '../../../../shared/armory/armory.types'
 import type { HeroSet } from '../../../../shared/armory/heroSets'
 import type { ItemDescriptor } from '../../../../shared/armory/rarityConfig'
 import Modal from '../../../components/ui/Modal'
+import { useT } from '../../../i18n'
 import { clampPreviewIndex, stepPreviewIndex } from '../../../utils/cosmeticPreview'
 import CosmeticPreviewBody from './CosmeticPreviewBody'
 
@@ -41,6 +42,7 @@ function previewEntryKey(entry: CosmeticPreviewEntry): string {
 }
 
 const CosmeticPreviewModal = ({ entries, currentIndex, onNavigate, onClose }: CosmeticPreviewModalProps) => {
+  const t = useT()
   const [expanded, setExpanded] = useState(false)
   const safeIndex = clampPreviewIndex(currentIndex, entries.length)
   const entry = safeIndex !== null ? entries[safeIndex] : null
@@ -73,7 +75,7 @@ const CosmeticPreviewModal = ({ entries, currentIndex, onNavigate, onClose }: Co
       onClose={onClose}
       maxWidth={expanded ? 'max-w-4xl' : 'max-w-2xl'}
       overlayClassName="z-60"
-      title={entry.kind === 'set' ? entry.set.name : (entry.item.name ?? 'Cosmetic')}
+      title={entry.kind === 'set' ? entry.set.name : (entry.item.name ?? t('Cosmetic'))}
       subtitle={<span className="text-[11px] font-semibold text-cyan-400 uppercase tracking-wider">{subtitleText}</span>}
       bodyClassName="p-5"
     >

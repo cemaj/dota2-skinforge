@@ -2,7 +2,9 @@ import type { StateCreator } from 'zustand'
 import { formatCatalogName } from '../../../../shared/armory/armoryCatalog'
 import { countEquippedSlots } from './loadoutSlots'
 import { countAbilityIconOverrides } from '../../../../shared/armory/abilityIcons'
+import { countAbilityEffectOverrides } from '../../../../shared/armory/abilityEffects'
 import { dropStaleStyles } from '../../../../shared/armory/customization'
+import { t } from '../../../i18n/translate'
 import { removeStorageKeys, STORAGE_KEYS, writeJsonStorage } from '../../../state/storage'
 import type { AppStoreState } from '../../../state/useAppStore'
 import type { LoadoutSlice } from './loadoutSlice'
@@ -69,43 +71,68 @@ export const createLoadoutResetActions: StateCreator<
       delete updatedCust[heroTag]
       const heroAbilityIcons = { ...state.heroAbilityIcons }
       delete heroAbilityIcons[heroTag]
+      const heroAbilityEffects = { ...state.heroAbilityEffects }
+      delete heroAbilityEffects[heroTag]
 
       writeJsonStorage(STORAGE_KEYS.heroSlots, updatedHeroSlots)
       writeJsonStorage(STORAGE_KEYS.heroStanceSlots, updatedStanceSlots)
       writeJsonStorage(STORAGE_KEYS.heroCustomizations, updatedCust)
       writeJsonStorage(STORAGE_KEYS.abilityIcons, heroAbilityIcons)
-      return { heroSlots: updatedHeroSlots, heroStanceSlots: updatedStanceSlots, heroCustomizations: updatedCust, heroAbilityIcons }
+      writeJsonStorage(STORAGE_KEYS.abilityEffects, heroAbilityEffects)
+      return {
+        heroSlots: updatedHeroSlots,
+        heroStanceSlots: updatedStanceSlots,
+        heroCustomizations: updatedCust,
+        heroAbilityIcons,
+        heroAbilityEffects
+      }
     })
-    get().addLog(`Reset active slots for ${formatCatalogName(heroTag)} to default.`, 'info')
+    get().addLog(t('Reset active slots for {hero} to default.', { hero: formatCatalogName(heroTag) }), 'info')
   },
 
   clearAllEquippedSlots: async () => {
     const state = get()
     const totalEquipped = countEquippedSlots(state.heroSlots)
     const totalIcons = countAbilityIconOverrides(state.heroAbilityIcons)
-    if (totalEquipped + totalIcons === 0) {
-      state.addLog('No cosmetics or ability icon overrides are selected.', 'info')
+    const totalEffects = countAbilityEffectOverrides(state.heroAbilityEffects)
+    if (totalEquipped + totalIcons + totalEffects === 0) {
+      state.addLog(t('No cosmetics, ability icon overrides, or ability effects are selected.'), 'info')
       return
     }
 
     const confirmed = await state.openConfirm({
-      title: 'Clear Loadout',
-      message: 'Clear all equipped cosmetics and ability icon overrides from your loadout?',
-      confirmText: 'Clear All',
+      title: t('Clear Loadout'),
+      message: t('Clear all equipped cosmetics, ability icon overrides, and ability effects from your loadout?'),
+      confirmText: t('Clear All'),
       danger: true
     })
     if (!confirmed) {
       return
     }
 
-    set({ heroSlots: {}, heroStanceSlots: {}, heroActiveStance: {}, heroCustomizations: {}, heroAbilityIcons: {} })
+    set({
+      heroSlots: {},
+      heroStanceSlots: {},
+      heroActiveStance: {},
+      heroCustomizations: {},
+      heroAbilityIcons: {},
+      heroAbilityEffects: {}
+    })
     removeStorageKeys(
       STORAGE_KEYS.heroSlots,
       STORAGE_KEYS.heroStanceSlots,
       STORAGE_KEYS.heroActiveStance,
       STORAGE_KEYS.heroCustomizations,
-      STORAGE_KEYS.abilityIcons
+      STORAGE_KEYS.abilityIcons,
+      STORAGE_KEYS.abilityEffects
     )
-    get().addLog(`Cleared ${totalEquipped} equipped cosmetic slot(s) and ${totalIcons} ability icon override(s).`, 'info')
+    get().addLog(
+      t('Cleared {slots} equipped cosmetic slot(s), {icons} ability icon override(s), and {effects} ability effect(s).', {
+        slots: totalEquipped,
+        icons: totalIcons,
+        effects: totalEffects
+      }),
+      'info'
+    )
   }
 })

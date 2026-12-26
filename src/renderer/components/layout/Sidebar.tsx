@@ -1,7 +1,9 @@
 import { Bug, Globe, Info, Layers, LayoutGrid, Settings, Sparkles, Terminal } from 'lucide-react'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 
 const Sidebar = () => {
+  const t = useT()
   const activeTab = useAppStore((s) => s.activeTab)
   const activeCategoryGroup = useAppStore((s) => s.activeCategoryGroup)
   const setTab = useAppStore((s) => s.setTab)
@@ -13,21 +15,21 @@ const Sidebar = () => {
   const appInfo = typeof window !== 'undefined' ? window.appInfo : null
 
   // Determine status label and dot glow styling
-  let statusText = 'Checking...'
+  let statusText = t('Checking...')
   let dotColor = 'bg-amber-400 shadow-[0_0_8px_#f59e0b] animate-pulse'
 
   if (status) {
     if (status.installed && status.vpkFileExists) {
-      statusText = 'Mods Active (vpk ready)'
+      statusText = t('Mods Active (vpk ready)')
       dotColor = 'bg-emerald-400 shadow-[0_0_8px_#10b981]'
     } else if (status.installed) {
-      statusText = 'Mods Active'
+      statusText = t('Mods Active')
       dotColor = 'bg-emerald-400 shadow-[0_0_8px_#10b981]'
     } else if (status.validDotaDir) {
-      statusText = 'Vanilla (No Mods)'
+      statusText = t('Vanilla (No Mods)')
       dotColor = 'bg-slate-400'
     } else {
-      statusText = 'Dota Not Found'
+      statusText = t('Dota Not Found')
       dotColor = 'bg-rose-500 shadow-[0_0_8px_#f43f5e]'
     }
   }
@@ -61,7 +63,7 @@ const Sidebar = () => {
 
       {/* Navigation Links */}
       <nav className="flex-1 p-2.5 flex flex-col gap-1 overflow-y-auto">
-        <div className="text-[10px] font-bold tracking-wider uppercase text-slate-400 px-3 py-1">Cosmetics</div>
+        <div className="text-[10px] font-bold tracking-wider uppercase text-slate-400 px-3 py-1">{t('Cosmetics')}</div>
 
         <button
           id="navHeroes"
@@ -71,7 +73,7 @@ const Sidebar = () => {
           onClick={() => setTab('heroes', 'hero')}
         >
           <Sparkles className="size-4.25 shrink-0" />
-          <span>Heroes</span>
+          <span>{t('Heroes')}</span>
         </button>
 
         <button
@@ -82,7 +84,7 @@ const Sidebar = () => {
           onClick={() => setTab('heroes', 'world')}
         >
           <Globe className="size-4.25 shrink-0" />
-          <span>World</span>
+          <span>{t('World')}</span>
         </button>
 
         <button
@@ -93,11 +95,11 @@ const Sidebar = () => {
           onClick={() => setTab('heroes', 'interface')}
         >
           <LayoutGrid className="size-4.25 shrink-0" />
-          <span>Interface</span>
+          <span>{t('Interface')}</span>
         </button>
 
         <div className="h-px bg-white/5 my-1.5 mx-2.5" />
-        <div className="text-[10px] font-bold tracking-wider uppercase text-slate-400 px-3 py-1">Library & Tools</div>
+        <div className="text-[10px] font-bold tracking-wider uppercase text-slate-400 px-3 py-1">{t('Library & Tools')}</div>
 
         <button
           id="navPresets"
@@ -106,7 +108,7 @@ const Sidebar = () => {
           onClick={() => setTab('presets')}
         >
           <Layers className="size-4.25 shrink-0" />
-          <span>Presets</span>
+          <span>{t('Presets')}</span>
         </button>
 
         <button
@@ -116,7 +118,7 @@ const Sidebar = () => {
           onClick={() => setTab('launch')}
         >
           <Terminal className="size-4.25 shrink-0" />
-          <span>Launch</span>
+          <span>{t('Launch')}</span>
         </button>
 
         <button
@@ -127,7 +129,7 @@ const Sidebar = () => {
         >
           <div className="flex items-center gap-3">
             <Settings className="size-4.25 shrink-0" />
-            <span>Settings</span>
+            <span>{t('Settings')}</span>
           </div>
           {(updateStatus === 'available' || updateStatus === 'downloaded') && (
             <span className="w-2 h-2 rounded-full bg-purple-400 shadow-[0_0_8px_#c084fc] animate-pulse" />
@@ -141,12 +143,12 @@ const Sidebar = () => {
           onClick={() => setTab('about')}
         >
           <Info className="size-4.25 shrink-0" />
-          <span>About</span>
+          <span>{t('About')}</span>
         </button>
 
         <button id="navReportBug" className={navBtnBase} onClick={() => setBugReportOpen(true)}>
           <Bug className="size-4.25 shrink-0" />
-          <span>Report a Bug</span>
+          <span>{t('Report a Bug')}</span>
         </button>
       </nav>
 
@@ -157,7 +159,7 @@ const Sidebar = () => {
           <span id="statusLabel">{statusText}</span>
         </div>
         <div id="dotaPathSidebar" className="text-[10px] text-slate-400 font-mono truncate" title={dotaPath}>
-          {dotaPath || 'Not detected'}
+          {dotaPath || t('Not detected')}
         </div>
       </div>
     </aside>

@@ -2,9 +2,11 @@ import { ExternalLink, Sparkles } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
 import ReleaseNotesMarkdown from '../../components/ui/ReleaseNotesMarkdown'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 
 const WhatsNewModal = () => {
+  const t = useT()
   const isOpen = useAppStore((s) => s.isWhatsNewOpen)
   const info = useAppStore((s) => s.whatsNewInfo)
   const dismiss = useAppStore((s) => s.dismissWhatsNew)
@@ -23,10 +25,10 @@ const WhatsNewModal = () => {
       title={
         <span className="flex items-center gap-2">
           <Sparkles className="size-4 text-purple-300" />
-          What&apos;s new in v{info.version}?
+          {t("What's new in v{version}?", { version: info.version })}
         </span>
       }
-      subtitle="Thanks for updating Dota 2 SkinForge. Here are the latest changes."
+      subtitle={t('Thanks for updating Dota 2 SkinForge. Here are the latest changes.')}
     >
       <div className="p-6 flex flex-col gap-5">
         {info.releaseNotes ? (
@@ -36,10 +38,10 @@ const WhatsNewModal = () => {
         ) : (
           <div className="rounded-xl bg-purple-500/10 border border-purple-500/20 p-4 text-sm text-slate-300 leading-relaxed">
             {info.loading
-              ? 'Loading release notes…'
+              ? t('Loading release notes…')
               : info.error
-                ? 'Release notes could not be loaded right now. You can check this version’s release page for details.'
-                : 'This update includes fixes and improvements. More updates are on the way.'}
+                ? t('Release notes could not be loaded right now. You can check this version’s release page for details.')
+                : t('This update includes fixes and improvements. More updates are on the way.')}
           </div>
         )}
 
@@ -50,13 +52,13 @@ const WhatsNewModal = () => {
               onClick={openReleasePage}
               className="text-xs text-purple-300 hover:text-purple-200 inline-flex items-center gap-1.5 cursor-pointer"
             >
-              View release page <ExternalLink className="size-3" />
+              {t('View release page')} <ExternalLink className="size-3" />
             </button>
           ) : (
             <span />
           )}
           <Button variant="primary" onClick={() => void dismiss()}>
-            Let&apos;s go
+            {t("Let's go")}
           </Button>
         </div>
       </div>

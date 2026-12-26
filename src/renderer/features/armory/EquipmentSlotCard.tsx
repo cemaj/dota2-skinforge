@@ -6,6 +6,7 @@ import { getSetEffectiveRarity, recommendedSlotFor, type HeroSet } from '../../.
 import { getStyleOptionsByName, inferStyleIndex, styleThumbFor } from '../../../shared/armory/itemStyles'
 import { getRarityConfig } from '../../../shared/armory/rarityConfig'
 import CosmeticPreviewModal, { type CosmeticPreviewEntry } from './preview/CosmeticPreviewModal'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 import { generateItemSvg } from '../../utils/cardSvgGenerator'
 import { getItemImage } from '../../utils/itemImages'
@@ -23,6 +24,7 @@ interface EquipmentSlotCardProps {
 }
 
 function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: EquipmentSlotCardProps) {
+  const t = useT()
   const openSlotModal = useAppStore((s) => s.openSlotModal)
   const resetHeroSlot = useAppStore((s) => s.resetHeroSlot)
   const resetAllHeroSlots = useAppStore((s) => s.resetAllHeroSlots)
@@ -39,14 +41,18 @@ function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: 
       : null
   const styleImg = !completeSet && item ? styleThumbFor(customizations, hero.tag, slot.slot, equippedName) : null
   const rarity = getRarityConfig(item)
-  const name = item?.name ?? 'Official Base Model'
+  const name = item?.name ?? t('Official Base Model')
   const recommendedSlot = item && !completeSet ? recommendedSlotFor(hero.tag, slot.slot) : undefined
   const recommendedTitle =
     recommendedSlot && !equippedSlots?.[recommendedSlot]
       ? (resolveArmoryEntry(hero.tag, hero)?.slots.find((s) => s.slot === recommendedSlot)?.title ?? recommendedSlot)
       : undefined
-  const recommendedArticle = recommendedTitle && /^[aeiou]/i.test(recommendedTitle) ? 'an' : 'a'
-  const recommendedNote = recommendedTitle ? `For best experience, use with ${recommendedArticle} ${recommendedTitle} item.` : undefined
+  const recommendedNote = recommendedTitle
+    ? t('For best experience, use with {article} {slot} item.', {
+        article: /^[aeiou]/i.test(recommendedTitle) ? 'an' : 'a',
+        slot: recommendedTitle
+      })
+    : undefined
   const thumbnail = item
     ? getItemImage(styleImg ? { ...item, img: styleImg } : item, slotId, hero.tag, hero)
     : completeSet
@@ -90,7 +96,7 @@ function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: 
         type="button"
         className="block w-full min-w-0 cursor-pointer rounded-md text-left focus-visible:outline-2 focus-visible:outline-purple-400"
         onClick={() => openSlotModal(hero, slot)}
-        aria-label={`Choose ${slot.title}: ${name}`}
+        aria-label={t('Choose {slot}: {name}', { slot: slot.title, name })}
       >
         <div className={`slot-name mb-2 flex min-h-6 items-center text-xs font-semibold text-white ${item ? 'pr-6' : ''}`}>
           <span className="truncate" title={slot.title}>
@@ -109,7 +115,7 @@ function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: 
           {name}
         </div>
         <div className="mt-0.5 truncate text-[11px] text-slate-400" style={{ color: item ? rarity.color : undefined }}>
-          {equippedSet ? `${rarity.name} · ${equippedSet.items.length} pieces` : rarity.name}
+          {equippedSet ? t('{rarity} · {count} pieces', { rarity: rarity.name, count: equippedSet.items.length }) : rarity.name}
         </div>
         {recommendedNote && (
           <p className="mt-1 text-[11px] leading-tight text-amber-200" title={recommendedNote}>
@@ -121,14 +127,16 @@ function EquipmentSlotCard({ hero, slot, equippedName, equippedSet, portrait }: 
         <button
           type="button"
           className="absolute right-2 top-2 cursor-pointer rounded p-1 text-slate-400 hover:bg-white/10 hover:text-white"
-          aria-label={completeSet ? 'Reset loadout to default' : `Reset ${slot.title} to default`}
+          aria-label={completeSet ? t('Reset loadout to default') : t('Reset {slot} to default', { slot: slot.title })}
           data-reset-slot={slot.slot}
           onClick={() => (completeSet ? resetAllHeroSlots(hero.tag) : resetHeroSlot(hero.tag, slot.slot))}
         >
           <X size={14} />
         </button>
       )}
-      {previewEntry && <PreviewZoomButton label={`Inspect ${name}`} className="right-3.5 top-11.5" onClick={() => setPreviewOpen(true)} />}
+      {previewEntry && (
+        <PreviewZoomButton label={t('Inspect {name}', { name })} className="right-3.5 top-11.5" onClick={() => setPreviewOpen(true)} />
+      )}
       {item && !completeSet && equippedName && <StyleSelect hero={hero} slotId={slot.slot} itemName={equippedName} item={item} />}
       {item && !completeSet && equippedName && <PrismaticColorSelect hero={hero} slotId={slot.slot} itemName={equippedName} />}
       {previewEntry && previewOpen && (

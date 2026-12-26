@@ -1,6 +1,9 @@
 import { APP_CONFIG } from '../constants/appConfig'
 import { DEFAULT_LAUNCH_OPTIONS, type LaunchOptionsSettings } from './launchOptions'
 
+/** Interface language. Only app chrome is translated; Dota content names stay English. */
+export type AppLanguage = 'en' | 'ru'
+
 export interface AppSettings {
   dotaPath: string
   modFolder: string
@@ -8,6 +11,7 @@ export interface AppSettings {
   launchAfter: boolean
   confirmRestore: boolean
   autoCheckUpdates: boolean
+  language: AppLanguage
   lastSeenWhatsNewVersion?: string
   launchOptions?: LaunchOptionsSettings
   /** Optional custom proxy URL (e.g. `socks5://127.0.0.1:1080` or `http://127.0.0.1:7890`). Empty uses system proxy. */
@@ -24,6 +28,7 @@ export function resolveAppSettings(saved: AppSettingsPayload = {}, detectedDotaP
     launchAfter: typeof saved.launchAfter === 'boolean' ? saved.launchAfter : false,
     confirmRestore: typeof saved.confirmRestore === 'boolean' ? saved.confirmRestore : true,
     autoCheckUpdates: typeof saved.autoCheckUpdates === 'boolean' ? saved.autoCheckUpdates : true,
+    language: saved.language === 'ru' ? 'ru' : 'en',
     lastSeenWhatsNewVersion: typeof saved.lastSeenWhatsNewVersion === 'string' ? saved.lastSeenWhatsNewVersion : undefined,
     launchOptions: { ...DEFAULT_LAUNCH_OPTIONS, ...saved.launchOptions },
     proxyUrl: typeof saved.proxyUrl === 'string' ? saved.proxyUrl : ''

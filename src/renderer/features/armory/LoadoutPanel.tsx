@@ -5,10 +5,12 @@ import { isPersonaSlotId } from './state/loadoutSlots'
 import { getHeroSets, getSetEffectiveRarity, isSetEquipped } from '../../../shared/armory/heroSets'
 import { CATEGORY_META, isArmoryCategoryGroup } from '../../../shared/armory/categories'
 import { SPECIAL_SLOTS } from '../../../shared/constants/dotaConstants'
+import { useT } from '../../i18n'
 import { useAppStore } from '../../state/useAppStore'
 import { FALLBACK_THUMBNAIL_SVG, resolveCatalogThumbnail } from '../../utils/itemImages'
 import Button from '../../components/ui/Button'
 import AbilityIconsBar from './AbilityIconsBar'
+import AbilityEffectsBar from './AbilityEffectsBar'
 import { cosmeticGridClass } from './CosmeticCardPrimitives'
 import CosmeticPicker from './CosmeticPicker'
 import EquipmentSlotCard from './EquipmentSlotCard'
@@ -16,6 +18,7 @@ import EquipmentSlotCard from './EquipmentSlotCard'
 import LoadoutSummary from './LoadoutSummary'
 
 const LoadoutPanel = () => {
+  const t = useT()
   const selectedHero = useAppStore((s) => s.selectedHero)
   const heroSlots = useAppStore((s) => s.heroSlots)
   const heroActiveStance = useAppStore((s) => s.heroActiveStance)
@@ -30,10 +33,10 @@ const LoadoutPanel = () => {
             <Sparkles className="w-8 h-8 text-purple-400/80" />
           </div>
           <h3 id="hspEmptyTitle" className="text-base font-bold text-white mb-1">
-            Select an Item or Hero
+            {t('Select an Item or Hero')}
           </h3>
           <p id="hspEmptyDesc" className="text-xs text-slate-400 max-w-sm">
-            Pick any hero, creep, courier, music pack or weather effect to configure cosmetics
+            {t('Pick any hero, creep, courier, music pack or weather effect to configure cosmetics')}
           </p>
         </div>
       </div>
@@ -69,7 +72,7 @@ const LoadoutPanel = () => {
     visibleSets.length > 0
       ? {
           slot: SPECIAL_SLOTS.COMPLETE_SET,
-          title: 'Complete Set',
+          title: t('Complete Set'),
           mods: visibleSets.map((s) => ({
             name: s.name,
             rarity: getSetEffectiveRarity(s),
@@ -108,16 +111,17 @@ const LoadoutPanel = () => {
             </h2>
             {!isHero && (
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold text-slate-300 bg-white/5 border border-white/10 w-fit">
-                <span>{catMeta ? catMeta.name : 'Cosmetic Category'}</span>
+                <span>{catMeta ? t(catMeta.name) : t('Cosmetic Category')}</span>
               </div>
             )}
             <Button variant="ghost" className="ml-auto mr-0" size="sm" onClick={() => resetAllHeroSlots(selectedHero.tag)}>
-              <span>Reset to Default</span>
+              <span>{t('Reset to Default')}</span>
             </Button>
           </div>
         </div>
 
-        {isHero && <AbilityIconsBar key={selectedHero.tag} hero={selectedHero.tag} />}
+        {isHero && <AbilityIconsBar key={`icons-${selectedHero.tag}`} hero={selectedHero.tag} />}
+        {isHero && <AbilityEffectsBar key={`effects-${selectedHero.tag}`} hero={selectedHero.tag} />}
 
         {/* Slot Grid View — a category with a single slot shows its items right here */}
         {inlineSlot ? (
@@ -141,7 +145,7 @@ const LoadoutPanel = () => {
                         }`}
                         onClick={() => setHeroActiveStance(selectedHero.tag, id)}
                       >
-                        {id === 'default' ? 'Default Model' : 'Persona'}
+                        {id === 'default' ? t('Default Model') : t('Persona')}
                       </button>
                     )
                   })}

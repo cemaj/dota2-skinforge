@@ -1,9 +1,11 @@
 import type { HeroAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import type { HeroAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import type { CosmeticAssetsManifest } from '../assets/cosmeticAssets'
 import { stageHeroSelectionCards } from '../assets/heroSelectionCards'
 import { readEntry, type VpkIndex } from '../dota/vpkService'
 import { isPersonaSlot, type CompileResult, type SchemaIndex } from '../modifier'
 import { applyOverlaySchemaPatches } from './applyOverlaySchemaPatches'
+import { applyAbilityEffectOverrides } from './passes/applyUserAbilityEffects'
 import { applyAbilityIconOverrides } from './passes/applyUserAbilityIcons'
 import { routeWearableModelMerges } from './passes/mergeReconnectWearables'
 import { mirrorEventAbilityIcons } from './passes/mirrorEventAbilityIcons'
@@ -24,6 +26,7 @@ export async function applySelectionSchemaPasses({
   manifest,
   dotaVpkIndex,
   abilityIcons,
+  abilityEffects,
   warnings
 }: {
   compiled: CompileResult
@@ -34,6 +37,7 @@ export async function applySelectionSchemaPasses({
   manifest: CosmeticAssetsManifest
   dotaVpkIndex: VpkIndex
   abilityIcons: HeroAbilityIconOverrides
+  abilityEffects: HeroAbilityEffectOverrides
   warnings: string[]
 }) {
   const { overlay, stagedEntries, stageEntry } = assets
@@ -45,7 +49,8 @@ export async function applySelectionSchemaPasses({
   // 5. Overlay particle conflict resolution
   // 6. Overlay ability-icon conflict resolution
   // 7. Neutralize non-persona adult wearables for heroes with an active Persona
-  // 8. User custom ability-icon overrides (always last so manual choices win)
+  // 8. User ability-effect overrides (staged over stock particles and schema redirects)
+  // 9. User custom ability-icon overrides (always last so manual choices win)
   const overlayEdits = applyOverlaySchemaPatches(compiled, overlayPicks, assets)
   let { schemaContent } = overlayEdits
   const { overlayTargetIds, patchedTargetIds } = overlayEdits
@@ -125,6 +130,10 @@ export async function applySelectionSchemaPasses({
     }
   }
 
+  const effectEdits = applyAbilityEffectOverrides(schemaContent, baseText, schema, dotaVpkIndex, abilityEffects, stagedEntries, warnings)
+  schemaContent = effectEdits.content
+  for (const id of effectEdits.targets) patchedTargetIds.add(id)
+
   const iconEdits = applyAbilityIconOverrides(schemaContent, schema, dotaVpkIndex, abilityIcons, warnings)
   schemaContent = iconEdits.content
   for (const id of iconEdits.targets) patchedTargetIds.add(id)
@@ -138,6 +147,7 @@ export async function applySelectionSchemaPasses({
   return {
     schemaContent,
     iconTargetCount: iconEdits.targets.length,
+    effectTargetCount: effectEdits.targets.length,
     modelSwaps: routed.models + mergedWearables.models,
     totalPatchedCount: Math.max(compiled.report.patchedCount, patchedTargetIds.size)
   }

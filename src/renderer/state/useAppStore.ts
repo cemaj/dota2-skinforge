@@ -14,6 +14,7 @@ import { createPipelineSlice, isPatchReset, type PipelineSlice } from './slices/
 import { createPresetsSlice, type PresetsSlice } from '../features/presets/state/presetsSlice'
 import { createSettingsSlice, type SettingsSlice } from './slices/settingsSlice'
 import { createUpdateSlice, type UpdateSlice } from './slices/updateSlice'
+import { setActiveLanguage, t, translateMainMessage } from '../i18n/translate'
 
 interface InitAppSlice {
   initApp: () => Promise<void>
@@ -56,7 +57,7 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
           unsubscribeInstallProgress = window.skinforge.onInstallProgress((data: StepProgress) => {
             if (data && data.total) {
               set({ progress: data })
-              addLog(`[${data.step}/${data.total}] ${data.message}`, 'info')
+              addLog(`[${data.step}/${data.total}] ${translateMainMessage(data.message)}`, 'info')
             }
           })
         }
@@ -67,7 +68,7 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
             const prevRunning = get().status?.dotaRunning
             set({ status: liveStatus, patchAlertVisible: isPatchReset(liveStatus, get().settings.autoDetect) })
             if (prevRunning && !liveStatus.dotaRunning) {
-              addLog('Dota 2 closed — ready to apply or restore mods.', 'info')
+              addLog(t('Dota 2 closed — ready to apply or restore mods.'), 'info')
             }
           })
         }
@@ -93,7 +94,14 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
         }
 
         const settings = resolveAppSettings(savedSettings, dotaPath)
-        set({ dotaPath, status, patchAlertVisible: isPatchReset(status, settings.autoDetect), settings })
+        setActiveLanguage(settings.language)
+        set((state) => ({
+          dotaPath,
+          status,
+          patchAlertVisible: isPatchReset(status, settings.autoDetect),
+          settings,
+          logs: state.logs.map((entry) => (entry.id === 'init' ? { ...entry, message: t('Dota 2 SkinForge initialized.') } : entry))
+        }))
 
         const installedVersion = window.appInfo?.version
         if (installedVersion && settings.lastSeenWhatsNewVersion !== installedVersion) {
@@ -112,11 +120,11 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
             .catch(() => {})
         }
 
-        addLog(`Loaded ${heroes.length} heroes from local database.`, 'success')
+        addLog(t('Loaded {count} heroes from local database.', { count: heroes.length }), 'success')
         if (dotaPath) {
-          addLog(`Dota 2 installation identified: ${dotaPath}`, 'info')
+          addLog(t('Dota 2 installation identified: {path}', { path: dotaPath }), 'info')
         } else {
-          addLog('Dota 2 directory not automatically found. Please set it in Settings.', 'warn')
+          addLog(t('Dota 2 directory not automatically found. Please set it in Settings.'), 'warn')
         }
 
         // Check for updates automatically in background if enabled
@@ -128,7 +136,7 @@ export const useAppStore = create<AppStoreState>((set, get, store) => ({
         }
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err)
-        addLog(`Initialization error: ${msg}`, 'error')
+        addLog(t('Initialization error: {msg}', { msg: translateMainMessage(msg) }), 'error')
       }
     })()
     return initAppPromise

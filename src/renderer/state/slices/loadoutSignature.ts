@@ -1,4 +1,5 @@
 import type { HeroAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import type { HeroAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import type { HeroCustomizationsMap } from '../../../shared/armory/customization'
 import { filterSlotsForStance, isPersonaSlotId, type HeroStance } from '../../features/armory/state/loadoutSlots'
 
@@ -28,7 +29,8 @@ export function computeLoadoutSignature(
   heroSlots: Record<string, Record<string, string>>,
   heroActiveStance: Record<string, HeroStance>,
   heroCustomizations: HeroCustomizationsMap,
-  heroAbilityIcons: HeroAbilityIconOverrides
+  heroAbilityIcons: HeroAbilityIconOverrides,
+  heroAbilityEffects: HeroAbilityEffectOverrides = {}
 ): string {
   const slots: Record<string, Record<string, string>> = {}
   for (const [hero, rawSlots] of sortedEntries(heroSlots)) {
@@ -58,5 +60,11 @@ export function computeLoadoutSignature(
     if (entries.length > 0) icons[hero] = Object.fromEntries(entries)
   }
 
-  return JSON.stringify({ slots, customizations, icons })
+  const effects: Record<string, Record<string, string>> = {}
+  for (const [hero, rawEffects] of sortedEntries(heroAbilityEffects)) {
+    const entries = sortedEntries(rawEffects).filter(([, value]) => Boolean(value))
+    if (entries.length > 0) effects[hero] = Object.fromEntries(entries)
+  }
+
+  return JSON.stringify({ slots, customizations, icons, effects })
 }

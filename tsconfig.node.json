@@ -22,6 +22,7 @@
     "src/renderer/state/**/*.ts",
     "src/renderer/features/**/state/**/*.ts",
     "src/renderer/utils/**/*.ts",
+    "src/renderer/i18n/translate.ts",
     "workers/**/*",
     "electron.vite.config.*",
     "package.json"
