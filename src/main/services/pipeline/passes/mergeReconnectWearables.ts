@@ -125,8 +125,25 @@ export async function routeWearableModelMerges(options: MergeOptions): Promise<{
       const host = hostSpan ? parseVdf(content.slice(hostSpan.start, hostSpan.end)).root : undefined
       if (host && getString(host, 'model_player') !== hostModel) continue
 
-      const hostPath = `${hostModel.toLowerCase()}_c`
-      const hostBytes = readModel(hostPath)
+      const hostModelLower = hostModel.toLowerCase()
+      const hostPath = `${hostModelLower}_c`
+      // If the guest refits this host's model (e.g. PL head cosmetics swapping
+      // `phantom_lancer_head.vmdl` -> `*_refit.vmdl`), merge into the refit bytes and
+      // drop that modifier so Dota doesn't swap away our merged model at runtime.
+      const hostRefitModifier =
+        candidate.kind === 'slot'
+          ? guestModifiers.find(
+              (entry) =>
+                isNode(entry.value) &&
+                getString(entry.value, 'type') === 'model' &&
+                getString(entry.value, 'asset')?.toLowerCase() === hostModelLower &&
+                getString(entry.value, 'modifier')?.toLowerCase().endsWith('.vmdl')
+            )
+          : undefined
+      const hostRefitModel =
+        hostRefitModifier && isNode(hostRefitModifier.value) ? getString(hostRefitModifier.value, 'modifier') : undefined
+      const hostRefitBytes = hostRefitModel ? readModel(`${hostRefitModel.toLowerCase()}_c`) : undefined
+      const hostBytes = hostRefitBytes ?? readModel(hostPath)
       if (!hostBytes) continue
 
       const bodyExtras =
@@ -167,7 +184,8 @@ export async function routeWearableModelMerges(options: MergeOptions): Promise<{
         guestSkins,
         hasNonZeroSkin,
         preserveVisuals: Boolean(override?.preserveGuestVisuals && candidate.kind === 'slot'),
-        bodyMergedParticles
+        bodyMergedParticles,
+        consumedRefitModifier: hostRefitBytes ? hostRefitModifier : undefined
       })
       content = applyItemBlocks(content, changes, { sanitize: false }).text
       spans = undefined

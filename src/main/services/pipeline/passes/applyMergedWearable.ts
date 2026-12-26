@@ -17,6 +17,7 @@ export interface ApplyMergedWearableOptions {
   hasNonZeroSkin: boolean
   preserveVisuals: boolean
   bodyMergedParticles: BodyMergedParticle[]
+  consumedRefitModifier?: VdfEntry
 }
 
 export function applyMergedWearable({
@@ -32,7 +33,8 @@ export function applyMergedWearable({
   guestSkins,
   hasNonZeroSkin,
   preserveVisuals,
-  bodyMergedParticles
+  bodyMergedParticles,
+  consumedRefitModifier
 }: ApplyMergedWearableOptions): Map<string, string> {
   const bodygroups = stockModifiers.filter((entry) => isNode(entry.value) && getString(entry.value, 'type') === 'bodygroup_visibility')
   const eol = detectEol(content)
@@ -77,6 +79,9 @@ export function applyMergedWearable({
     if (guestAdditions.length) {
       const mergedAdditions = new Set(guestAdditions)
       guestVisuals.entries = guestVisuals.entries.filter((entry) => !mergedAdditions.has(entry))
+    }
+    if (consumedRefitModifier) {
+      guestVisuals.entries = guestVisuals.entries.filter((entry) => entry !== consumedRefitModifier)
     }
     if (!hasNonZeroSkin) {
       guestVisuals.entries = guestVisuals.entries.filter((entry) => !guestSkins.has(entry))

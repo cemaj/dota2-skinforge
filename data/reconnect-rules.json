@@ -7,6 +7,11 @@
       "preserveGuestVisuals": true
     },
     {
+      "hero": "phantom_lancer",
+      "slot": "head",
+      "preferredHosts": ["body_head"]
+    },
+    {
       "hero": "morphling",
       "slot": "head",
       "itemIds": ["33035"],

@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { buildSchema } from '../src/main/services/modifier/schema'
 import { retargetAttachedParticlesToParent } from '../src/main/services/modifier/retargetAttachedParticles'
+import { getNode, parseVdf } from '../src/main/services/modifier/vdf'
+import { assetModifiers } from '../src/main/services/modifier/visuals'
+import { applyMergedWearable } from '../src/main/services/pipeline/passes/applyMergedWearable'
 import { buildHostCandidates } from '../src/main/services/pipeline/passes/mergeReconnectWearables'
 import { findReconnectRule, type ReconnectRule } from '../src/shared/armory/reconnectRules'
 
@@ -148,4 +151,72 @@ test('findReconnectRule prefers item-specific skipMerge rules over slot-wide rul
   assert.equal(findReconnectRule(rules, 'morphling', 'head', '33035')?.skipMerge, true)
   assert.equal(findReconnectRule(rules, 'morphling', 'head', '19164')?.skipMerge, undefined)
   assert.deepEqual(findReconnectRule(rules, 'morphling', 'head', '19164')?.preferredHosts, ['body'])
+})
+
+test('applyMergedWearable drops consumed host refit modifier while moving guest particles onto host', () => {
+  const hostText = [
+    '{',
+    '\t"name"\t\t"Phantom Lancer\'s Head"',
+    '\t"model_player"\t\t"models/heroes/phantom_lancer/phantom_lancer_head.vmdl"',
+    '}'
+  ].join('\n')
+  const guestText = [
+    '{',
+    '\t"name"\t\t"Phantom Lancer\'s Hat"',
+    '\t"model_player"\t\t"models/items/phantom_lancer/anubis_phantom_lancer_head/anubis_phantom_lancer_head.vmdl"',
+    '\t"visuals"',
+    '\t{',
+    '\t\t"skip_model_combine"\t\t"1"',
+    '\t\t"asset_modifier"',
+    '\t\t{',
+    '\t\t\t"type"\t\t"model"',
+    '\t\t\t"asset"\t\t"models/heroes/phantom_lancer/phantom_lancer_head.vmdl"',
+    '\t\t\t"modifier"\t\t"models/items/phantom_lancer/anubis_phantom_lancer_head/anubis_phantom_lancer_head_refit.vmdl"',
+    '\t\t}',
+    '\t\t"asset_modifier"',
+    '\t\t{',
+    '\t\t\t"type"\t\t"particle_create"',
+    '\t\t\t"modifier"\t\t"particles/econ/items/phantom_lancer/phantom_lancer_anubis/pl_anubis_head_ambient.vpcf"',
+    '\t\t}',
+    '\t}',
+    '}'
+  ].join('\n')
+
+  const host = parseVdf(hostText).root
+  const guest = parseVdf(guestText).root
+  const guestVisuals = getNode(guest, 'visuals')
+  const guestModifiers = assetModifiers(guestVisuals)
+  const refitMod = guestModifiers[0]
+
+  const changes = applyMergedWearable({
+    content: guestText,
+    pick: {
+      hero: 'phantom_lancer',
+      slot: 'head',
+      itemName: 'Scales of the Shadow Walker - Head',
+      targetId: '637',
+      reason: 'requested',
+      style: 0
+    },
+    host,
+    hostId: '127',
+    guest,
+    guestVisuals,
+    guestModifiers,
+    guestAdditions: [],
+    stockModifiers: [],
+    guestSkins: new Set(),
+    hasNonZeroSkin: false,
+    preserveVisuals: false,
+    bodyMergedParticles: [],
+    consumedRefitModifier: refitMod
+  })
+
+  const updatedHost = changes.get('127') ?? ''
+  const updatedGuest = changes.get('637') ?? ''
+  assert.match(updatedHost, /pl_anubis_head_ambient\.vpcf/)
+  assert.match(updatedHost, /"skip_model_combine"\s+"1"/)
+  assert.doesNotMatch(updatedGuest, /anubis_phantom_lancer_head_refit\.vmdl/)
+  assert.doesNotMatch(updatedGuest, /pl_anubis_head_ambient\.vpcf/)
+  assert.doesNotMatch(updatedGuest, /"model_player"/)
 })
