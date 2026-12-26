@@ -1,7 +1,7 @@
 import { Check, Play, RefreshCw, RotateCcw, Search, Trash2 } from 'lucide-react'
 import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { countAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
-import { CATEGORY_META } from '../../../shared/armory/categories'
 import { countEquippedSlots } from '../../features/armory/state/loadoutSlots'
 import { computeLoadoutSignature } from '../../state/slices/loadoutSignature'
 import { useAppStore } from '../../state/useAppStore'
@@ -9,6 +9,7 @@ import Button from '../ui/Button'
 import TopbarBanners from './TopbarBanners'
 
 const Topbar = () => {
+  const { t } = useTranslation()
   const activeTab = useAppStore((s) => s.activeTab)
   const activeCategoryGroup = useAppStore((s) => s.activeCategoryGroup)
   const status = useAppStore((s) => s.status)
@@ -39,63 +40,65 @@ const Topbar = () => {
     name: 'Dota 2 SkinForge'
   }
 
-  let title = 'Heroes & Cosmetics'
-  let sub = 'Select a hero or category to configure per-slot cosmetics'
+  let title = t('topbar.categories.hero.title')
+  let sub = t('topbar.categories.hero.sub')
 
   if (activeTab === 'heroes') {
-    const meta = CATEGORY_META[activeCategoryGroup] || CATEGORY_META.hero
-    title = meta.title
-    sub = meta.sub
+    const group = activeCategoryGroup === 'world' || activeCategoryGroup === 'interface' ? activeCategoryGroup : 'hero'
+    title = t(`topbar.categories.${group}.title`)
+    sub = t(`topbar.categories.${group}.sub`)
   } else if (activeTab === 'presets') {
-    title = 'Cosmetic Presets'
-    sub = 'Manage and quickly apply full loadout presets'
+    title = t('topbar.tabs.presets.title')
+    sub = t('topbar.tabs.presets.sub')
   } else if (activeTab === 'launch') {
-    title = 'Steam Launch Options'
-    sub = 'Tweak launch flags for optimal FPS and engine startup'
+    title = t('topbar.tabs.launch.title')
+    sub = t('topbar.tabs.launch.sub')
   } else if (activeTab === 'settings') {
-    title = 'Preferences & Storage'
-    sub = 'Configure game directories and automation rules'
+    title = t('topbar.tabs.settings.title')
+    sub = t('topbar.tabs.settings.sub')
   } else if (activeTab === 'about') {
-    title = `About ${appInfo.name}`
-    sub = 'Architecture and safety guarantees'
+    title = t('topbar.tabs.about.title', { appName: appInfo.name })
+    sub = t('topbar.tabs.about.sub')
   }
 
   return (
     <>
       <header className="h-16 px-6 flex items-center justify-between border-b border-white/5 bg-[#0e121d]/85 backdrop-blur-md z-10 shrink-0">
-        <div className="flex flex-col">
-          <span id="topbarTitle" className="text-base font-bold tracking-tight text-white">
+        <div className="flex flex-col min-w-0">
+          <span id="topbarTitle" className="text-base font-bold tracking-tight text-white truncate">
             {title}
           </span>
-          <span id="topbarSub" className="text-[11px] text-slate-400">
+          <span id="topbarSub" className="text-[11px] text-slate-400 truncate">
             {sub}
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 shrink-0">
           <div
             id="dotaRunningPill"
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 ${
               status?.dotaRunning ? '' : 'hidden'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse" /> Running
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981] animate-pulse" /> {t('topbar.running')}
           </div>
 
           <Button
             id="btnGlobalSearch"
             variant="ghost"
             size="sm"
-            title="Quick search heroes, sets, and cosmetics (Ctrl+K)"
+            title={t('topbar.globalSearchTitle')}
             onClick={() => setGlobalSearchOpen(true)}
           >
             <Search className="w-3.5 h-3.5 text-slate-400" />
-            <kbd className="text-[10px] font-mono text-slate-400">Ctrl+K</kbd>
+            <kbd dir="ltr" className="text-[10px] font-mono text-slate-400">
+              Ctrl+K
+            </kbd>
           </Button>
 
-          <Button id="btnPlayDota" variant="play" title="Launch Dota 2 via Steam" onClick={launchDota}>
+          <Button id="btnPlayDota" variant="play" title={t('topbar.playTitle')} onClick={launchDota}>
             <Play className="w-3.5 h-3.5 fill-current" />
-            <span>Play</span>
+            <span>{t('topbar.play')}</span>
           </Button>
 
           <Button
@@ -103,13 +106,16 @@ const Topbar = () => {
             variant="primary"
             glow
             disabled={isBusy}
-            title={hasUnappliedChanges ? 'You have unapplied cosmetic changes' : 'Build and apply selected cosmetics'}
+            title={hasUnappliedChanges ? t('topbar.applyModsUnappliedTitle') : t('topbar.applyModsTitle')}
             onClick={applyMods}
           >
             <Check className="w-4 h-4" />
-            <span>Apply Mods</span>
+            <span>{t('topbar.applyMods')}</span>
             {hasUnappliedChanges && (
-              <span aria-label="Unapplied changes" className="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d] animate-pulse" />
+              <span
+                aria-label={t('topbar.unappliedChanges')}
+                className="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fcd34d] animate-pulse"
+              />
             )}
           </Button>
 
@@ -117,30 +123,22 @@ const Topbar = () => {
             id="btnClearAllSlots"
             variant="ghost"
             disabled={isBusy || totalChanges === 0}
-            title={
-              totalChanges > 0 ? 'Clear equipped cosmetics and ability icon overrides' : 'No cosmetics or ability icon overrides selected'
-            }
+            title={totalChanges > 0 ? t('topbar.clearAllTitle') : t('topbar.clearAllEmptyTitle')}
             onClick={clearAllEquippedSlots}
           >
             <Trash2 className="w-4 h-4 text-slate-400" />
-            <span>Clear All</span>
+            <span>{t('topbar.clearAll')}</span>
             {totalChanges > 0 && (
               <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded-full text-slate-300 font-mono">{totalChanges}</span>
             )}
           </Button>
 
-          <Button
-            id="btnRestore"
-            variant="ghost"
-            disabled={isBusy}
-            title="Restore clean original Dota 2 game files (uninstalls mods from Dota 2)"
-            onClick={restoreMods}
-          >
+          <Button id="btnRestore" variant="ghost" disabled={isBusy} title={t('topbar.restoreTitle')} onClick={restoreMods}>
             <RotateCcw className="w-4 h-4" />
-            <span>Restore</span>
+            <span>{t('topbar.restore')}</span>
           </Button>
 
-          <Button id="btnRefreshTop" variant="icon" title="Refresh Status" onClick={refreshStatus}>
+          <Button id="btnRefreshTop" variant="icon" title={t('topbar.refreshTitle')} onClick={refreshStatus}>
             <RefreshCw className={`w-4 h-4 ${isBusy ? 'animate-spin' : ''}`} />
           </Button>
         </div>

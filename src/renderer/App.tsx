@@ -1,4 +1,5 @@
 import { Component, useEffect } from 'react'
+import i18n from './i18n'
 import ConsoleFooter from './components/layout/ConsoleFooter'
 import Sidebar from './components/layout/Sidebar'
 import Topbar from './components/layout/Topbar'
@@ -27,11 +28,12 @@ class AppErrorBoundary extends Component<{ children: React.ReactNode }, { error:
     if (this.state.error) {
       return (
         <div className="flex h-screen w-screen flex-col items-center justify-center gap-4 bg-bg-app p-8 text-center text-[#f8fafc] select-text">
-          <h1 className="text-lg font-bold text-white">Something went wrong</h1>
-          <p className="max-w-md text-xs text-slate-400">
-            SkinForge encountered an unexpected UI error. Reloading usually recovers cleanly.
-          </p>
-          <pre className="max-w-lg overflow-auto rounded-lg border border-white/10 bg-black/40 p-3 text-left font-mono text-[11px] text-rose-300">
+          <h1 className="text-lg font-bold text-white">{i18n.t('errorBoundary.title')}</h1>
+          <p className="max-w-md text-xs text-slate-400">{i18n.t('errorBoundary.description')}</p>
+          <pre
+            dir="ltr"
+            className="max-w-lg overflow-auto rounded-lg border border-white/10 bg-black/40 p-3 text-left font-mono text-[11px] text-rose-300"
+          >
             {this.state.error.message}
           </pre>
           <button
@@ -39,7 +41,7 @@ class AppErrorBoundary extends Component<{ children: React.ReactNode }, { error:
             onClick={() => window.location.reload()}
             className="rounded-lg bg-purple-600 px-4 py-2 text-xs font-semibold text-white hover:bg-purple-500 cursor-pointer"
           >
-            Reload App
+            {i18n.t('errorBoundary.reload')}
           </button>
         </div>
       )

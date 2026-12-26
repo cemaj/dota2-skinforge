@@ -4,6 +4,7 @@ import { useAppStore } from '../../state/useAppStore'
 
 import ConfigBackupSettings from './ConfigBackupSettings'
 import GameSettingsFields from './GameSettingsFields'
+import LanguageSettings from './LanguageSettings'
 import UpdateSettings from './UpdateSettings'
 
 const SettingsView = () => {
@@ -92,6 +93,8 @@ const SettingsView = () => {
             Configure <span data-app-name>Dota 2 SkinForge</span> preferences and Dota 2 path
           </p>
         </div>
+
+        <LanguageSettings />
 
         <GameSettingsFields />
 
