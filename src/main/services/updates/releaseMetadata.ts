@@ -19,30 +19,60 @@ export function parseChecksums(manifestText: string): Record<string, string> {
   return result
 }
 
+interface ParsedVersion {
+  base: number[]
+  prerelease: string[]
+}
+
+function parseVersion(version: string): ParsedVersion {
+  const clean = version.trim().replace(/^v/i, '').split('+')[0]
+  const dashIndex = clean.indexOf('-')
+  const main = dashIndex >= 0 ? clean.slice(0, dashIndex) : clean
+  const pre = dashIndex >= 0 ? clean.slice(dashIndex + 1) : ''
+  const base = main.split('.').map((part) => parseInt(part, 10) || 0)
+  while (base.length < 3) base.push(0)
+  return { base, prerelease: pre ? pre.split('.').filter(Boolean) : [] }
+}
+
+function comparePrereleaseIdentifiers(a: string, b: string): number {
+  if (a === b) return 0
+  const aNumeric = /^\d+$/.test(a)
+  const bNumeric = /^\d+$/.test(b)
+  if (aNumeric && bNumeric) return Number(a) - Number(b)
+  if (aNumeric) return -1
+  if (bNumeric) return 1
+  return a < b ? -1 : 1
+}
+
+function comparePrerelease(a: string[], b: string[]): number {
+  if (a.length === 0 && b.length === 0) return 0
+  if (a.length === 0) return 1
+  if (b.length === 0) return -1
+  const length = Math.max(a.length, b.length)
+  for (let i = 0; i < length; i++) {
+    if (a[i] === undefined) return -1
+    if (b[i] === undefined) return 1
+    const cmp = comparePrereleaseIdentifiers(a[i], b[i])
+    if (cmp !== 0) return cmp
+  }
+  return 0
+}
+
 /**
- * Compare two semver strings (e.g. `'1.3.1'` vs `'v1.4.0'`).
+ * Compare two semver strings (e.g. `'1.3.1'` vs `'v1.4.0'`, or fork builds like
+ * `'1.8.0-fork.1'` vs `'1.8.0-fork.2'`).
  * Returns true if `latestVersion` is strictly newer than `currentVersion`.
  */
 export function isNewerVersion(currentVersion: string, latestVersion: string): boolean {
-  const clean = (v: string) => v.trim().replace(/^v/i, '')
-  const cParts = clean(currentVersion)
-    .split(/[-+]/)[0]
-    .split('.')
-    .map((n) => parseInt(n, 10) || 0)
-  const lParts = clean(latestVersion)
-    .split(/[-+]/)[0]
-    .split('.')
-    .map((n) => parseInt(n, 10) || 0)
-
-  while (cParts.length < 3) cParts.push(0)
-  while (lParts.length < 3) lParts.push(0)
+  const current = parseVersion(currentVersion)
+  const latest = parseVersion(latestVersion)
 
   for (let i = 0; i < 3; i++) {
-    if (lParts[i] > cParts[i]) return true
-    if (lParts[i] < cParts[i]) return false
+    if (latest.base[i] > current.base[i]) return true
+    if (latest.base[i] < current.base[i]) return false
   }
 
-  return currentVersion.includes('-') && !latestVersion.includes('-')
+  return comparePrerelease(latest.prerelease, current.prerelease) > 0
 }
 
 export function parseReleaseInfo(release: Record<string, unknown>, currentVersion: string): ReleaseInfo {

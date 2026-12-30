@@ -4,11 +4,13 @@
 
 import { BrowserWindow, ipcMain } from 'electron'
 import type { HeroAbilityIconOverrides } from '../../shared/armory/abilityIcons'
+import type { HeroAbilityEffectOverrides } from '../../shared/armory/abilityEffects'
 import type { HeroCustomizationsMap } from '../../shared/armory/customization'
 import { IPC_CHANNELS } from '../../shared/ipc/channels'
 import type { ModInstallResult, ModUninstallResult, StepProgress } from '../../shared/ipc/payloads.types'
 import { storedModFolder } from '../services/app/settingsService'
 import { getHeroAbilityIcons } from '../services/assets/abilityIconResolver'
+import { getHeroAbilityEffects } from '../services/assets/abilityEffectResolver'
 import { resolveDotaPathAsync } from '../services/dota/dotaService'
 import * as pipeline from '../services/pipeline'
 
@@ -42,19 +44,29 @@ export function registerModsIpc(getMainWindow: () => BrowserWindow | null) {
   )
 
   ipcMain.handle(
+    IPC_CHANNELS.modsGetHeroAbilityEffects,
+    async (_event, customPath: string, hero: string, slots: Record<string, string>, styles: Record<string, { style?: number }>) => {
+      const dota = await resolveDotaPathAsync(customPath)
+      return dota ? getHeroAbilityEffects(dota, hero, slots, styles) : null
+    }
+  )
+
+  ipcMain.handle(
     IPC_CHANNELS.modsInstall,
     async (
       _event,
       customPath?: string,
       equipped?: Record<string, Record<string, string>>,
       customizations?: HeroCustomizationsMap,
-      abilityIcons?: HeroAbilityIconOverrides
+      abilityIcons?: HeroAbilityIconOverrides,
+      abilityEffects?: HeroAbilityEffectOverrides
     ): Promise<ModInstallResult> => {
       try {
         const dotaPath = await resolveDotaPathAsync(customPath)
         return await pipeline.installMods(dotaPath, equipped || {}, customizations || {}, sendProgress, {
           modFolder: storedModFolder(),
-          abilityIcons
+          abilityIcons,
+          abilityEffects
         })
       } catch (err) {
         return toFailureEnvelope(err)

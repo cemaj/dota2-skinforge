@@ -56,8 +56,8 @@
     "applyModsTitle": "Ausgewählte Kosmetik erstellen und anwenden",
     "unappliedChanges": "Nicht angewendete Änderungen",
     "clearAll": "Alles leeren",
-    "clearAllTitle": "Ausgerüstete Kosmetik und Fähigkeiten-Symbole zurücksetzen",
-    "clearAllEmptyTitle": "Keine Kosmetik oder Fähigkeiten-Symbole ausgewählt",
+    "clearAllTitle": "Ausgerüstete Kosmetik, Fähigkeitensymbol-Overrides und Fähigkeitseffekte zurücksetzen",
+    "clearAllEmptyTitle": "Keine Kosmetik, Fähigkeitensymbole oder Fähigkeitseffekte ausgewählt",
     "restore": "Wiederherstellen",
     "restoreTitle": "Originale Dota 2-Dateien wiederherstellen (deinstalliert Mods)",
     "refreshTitle": "Status aktualisieren",
@@ -135,7 +135,11 @@
       "pinFavorite": "Zu Favoriten hinzufügen",
       "removeFavorite": "Aus Favoriten entfernen",
       "favoriteAria": "{{name}} favorisieren",
-      "unfavoriteAria": "{{name}} aus Favoriten entfernen"
+      "unfavoriteAria": "{{name}} aus Favoriten entfernen",
+      "effectBadge_one": "{{count}} Effekt",
+      "effectBadge_other": "{{count}} Effekte",
+      "abilityEffectBadge_one": "{{count}} Fähigkeitseffekt",
+      "abilityEffectBadge_other": "{{count}} Fähigkeitseffekte"
     },
     "empty": {
       "title": "Gegenstand oder Helden wählen",
@@ -244,6 +248,28 @@
       "expandSizeAria": "Vorschau vergrößern",
       "normalSizeTitle": "Normale Größe",
       "largerFrameTitle": "Größeres Fenster"
+    },
+    "abilityEffects": {
+      "title": "Fähigkeitseffekte",
+      "resetEffects": "Effekte zurücksetzen",
+      "customEffect": "Benutzerdefinierter Effekt",
+      "loadoutEffect": "Loadout-Effekt",
+      "defaultEffect": "Standardeffekt",
+      "noEffectsAvailable": "Keine Effekte verfügbar",
+      "fromName": "Von {{name}}",
+      "changeEffect": "Effekt ändern",
+      "loading": "Fähigkeitseffekte werden geladen…",
+      "empty": "Keine Fähigkeiten mit kosmetischen Effekten für diesen Helden gefunden.",
+      "pickerSubtitle": "Wähle, welches Kosmetikobjekt den visuellen und Partikel-Effekt dieser Fähigkeit liefert",
+      "searchAria": "Fähigkeitseffekte durchsuchen",
+      "searchPlaceholder": "Kosmetik, Stile oder Seltenheiten durchsuchen",
+      "loadoutEffectTitle": "Effekt, den dein ausgerüstetes Loadout derzeit liefert",
+      "loadoutEffectName": "Loadout-Effekt: {{name}}",
+      "useLoadoutEffect": "Loadout-Effekt verwenden",
+      "effectCount_one": "{{count}} Effekt",
+      "effectCount_other": "{{count}} Effekte",
+      "noMatches": "Keine Fähigkeitseffekte passen zu deiner Suche.",
+      "itemId": "Gegenstand {{id}}"
     }
   },
   "presets": {
@@ -270,7 +296,9 @@
       "presetNameRequired": "Bitte gib einen Namen für die Vorlage ein.",
       "saveHeroButton": "Helden-Vorlage speichern",
       "saveButton": "Vorlage speichern"
-    }
+    },
+    "summaryEffects_one": "{{count}} Effekt-Override",
+    "summaryEffects_other": "{{count}} Effekt-Overrides"
   },
   "launch": {
     "title": "Steam-Startoptionen",
@@ -353,7 +381,7 @@
     "backup": {
       "section": "Konfigurations-Backup & Übertragung",
       "title": "Konfiguration exportieren oder importieren",
-      "description": "Sichere oder übertrage deine Loadouts, Vorlagen, Stile, Fähigkeitensymbole, Favoriten und Einstellungen als JSON-Datei.",
+      "description": "Sichere oder übertrage deine Loadouts, Vorlagen, Stile, Fähigkeitensymbole, Fähigkeitseffekte, Favoriten und Einstellungen als JSON-Datei.",
       "exportButton": "Exportieren",
       "importButton": "Importieren",
       "exportedFeedback": "Konfiguration exportiert!",
@@ -528,7 +556,7 @@
     "dotaRunningTitle": "Dota 2 läuft",
     "dotaRunningMessage": "Dota 2 läuft derzeit. Bitte schließe Dota 2, bevor du Mods anwendest.",
     "nothingSelectedTitle": "Nichts ausgewählt",
-    "nothingSelectedMessage": "Rüste Kosmetik aus oder wähle ein Fähigkeitensymbol, bevor du Mods anwendest. Nutze „Wiederherstellen“, um installierte Mods zu entfernen.",
+    "nothingSelectedMessage": "Rüste Kosmetik aus oder wähle ein Fähigkeitensymbol bzw. einen Fähigkeitseffekt, bevor du Mods anwendest. Nutze „Wiederherstellen“, um installierte Mods zu entfernen.",
     "installFailedTitle": "Installation fehlgeschlagen",
     "installFailedMessage": "Mods konnten nicht angewendet werden:\n{{error}}",
     "installErrorTitle": "Installationsfehler",
@@ -540,7 +568,7 @@
     "restoreErrorTitle": "Wiederherstellungsfehler",
     "restoreErrorMessage": "Wiederherstellung fehlgeschlagen: {{error}}",
     "clearLoadoutTitle": "Loadout leeren",
-    "clearLoadoutMessage": "Alle ausgerüsteten Kosmetiken und Fähigkeitensymbol-Overrides aus deinem Loadout entfernen?"
+    "clearLoadoutMessage": "Alle ausgerüsteten Kosmetiken, Fähigkeitensymbol-Overrides und Fähigkeitseffekte aus deinem Loadout entfernen?"
   },
   "logs": {
     "dotaClosed": "Dota 2 geschlossen — bereit zum Anwenden oder Wiederherstellen.",
@@ -557,9 +585,9 @@
     "iconCacheClearFailed": "Symbol-Cache konnte nicht geleert werden: {{error}}",
     "assetCacheCleared": "Kosmetik-Asset-Cache erfolgreich geleert.",
     "assetCacheClearFailed": "Kosmetik-Asset-Cache konnte nicht geleert werden: {{error}}",
-    "nothingSelected": "Keine Kosmetik oder Fähigkeitensymbol-Overrides ausgewählt.",
+    "nothingSelected": "Keine Kosmetik, Fähigkeitensymbol-Overrides oder Fähigkeitseffekte ausgewählt.",
     "preparingPack": "Bereite benutzerdefinierte Items und VPK-Paket vor...",
-    "buildingPack": "Erstelle Mod-Paket mit {{slots}} Kosmetik-Slot(s) und {{icons}} Fähigkeitensymbol(en)...",
+    "buildingPack": "Erstelle Mod-Paket mit {{slots}} Kosmetik-Slot(s), {{icons}} Fähigkeitensymbol-Overrides und {{effects}} Fähigkeitseffekt(en)...",
     "zeroItemsMatched": "Hinweis: 0 Items wurden im Schema gefunden. Bitte gültige Kosmetik wählen.",
     "installedPack": "Mod-Paket mit {{count}} gepatchten Item-Blöcken installiert.",
     "zeroItemsApplied": "Hinweis: 0 Items angewendet",
@@ -593,7 +621,7 @@
     "equippedItem": "{{item}} für {{hero}} [{{slot}}] ausgerüstet.",
     "resetSlot": "{{hero}} [{{slot}}] auf Original zurückgesetzt.",
     "resetHeroSlots": "Aktive Slots für {{hero}} auf Standard zurückgesetzt.",
-    "clearedLoadout": "{{slots}} Kosmetik-Slot(s) und {{icons}} Fähigkeitensymbol(e) geleert.",
+    "clearedLoadout": "{{slots}} Kosmetik-Slot(s), {{icons}} Fähigkeitensymbol(e) und {{effects}} Fähigkeitseffekt(e) geleert.",
     "createdPreset": "Vorlage „{{name}}“ erstellt.",
     "appliedPreset": "Kosmetik-Vorlage „{{name}}“ angewendet.",
     "deletedPreset": "Vorlage gelöscht.",

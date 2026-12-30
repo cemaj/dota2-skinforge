@@ -16,8 +16,10 @@ const api: SkinforgeBridge = {
   selectDirectory: () => ipcRenderer.invoke(IPC_CHANNELS.settingsSelectDotaDir),
   getHeroAbilityIcons: (customPath, hero, slots, styles) =>
     ipcRenderer.invoke(IPC_CHANNELS.modsGetHeroAbilityIcons, customPath, hero, slots, styles),
-  installMods: (customPath, equipped, customizations, abilityIcons) =>
-    ipcRenderer.invoke(IPC_CHANNELS.modsInstall, customPath, equipped, customizations, abilityIcons),
+  getHeroAbilityEffects: (customPath, hero, slots, styles) =>
+    ipcRenderer.invoke(IPC_CHANNELS.modsGetHeroAbilityEffects, customPath, hero, slots, styles),
+  installMods: (customPath, equipped, customizations, abilityIcons, abilityEffects) =>
+    ipcRenderer.invoke(IPC_CHANNELS.modsInstall, customPath, equipped, customizations, abilityIcons, abilityEffects),
   cancelInstall: () => ipcRenderer.invoke(IPC_CHANNELS.modsCancelInstall),
   uninstallMods: (customPath) => ipcRenderer.invoke(IPC_CHANNELS.modsUninstall, customPath),
   openExternal: (url) => ipcRenderer.invoke(IPC_CHANNELS.systemOpenExternal, url),

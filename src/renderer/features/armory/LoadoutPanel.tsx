@@ -10,6 +10,7 @@ import { useAppStore } from '../../state/useAppStore'
 import { FALLBACK_THUMBNAIL_SVG, resolveCatalogThumbnail } from '../../utils/itemImages'
 import Button from '../../components/ui/Button'
 import AbilityIconsBar from './AbilityIconsBar'
+import AbilityEffectsBar from './AbilityEffectsBar'
 import { cosmeticGridClass } from './CosmeticCardPrimitives'
 import CosmeticPicker from './CosmeticPicker'
 import EquipmentSlotCard from './EquipmentSlotCard'
@@ -119,7 +120,8 @@ const LoadoutPanel = () => {
           </div>
         </div>
 
-        {isHero && <AbilityIconsBar key={selectedHero.tag} hero={selectedHero.tag} />}
+        {isHero && <AbilityIconsBar key={`icons-${selectedHero.tag}`} hero={selectedHero.tag} />}
+        {isHero && <AbilityEffectsBar key={`effects-${selectedHero.tag}`} hero={selectedHero.tag} />}
 
         {/* Slot Grid View — a category with a single slot shows its items right here */}
         {inlineSlot ? (

@@ -56,8 +56,8 @@
     "applyModsTitle": "Build and apply selected cosmetics",
     "unappliedChanges": "Unapplied changes",
     "clearAll": "Clear All",
-    "clearAllTitle": "Clear equipped cosmetics and ability icon overrides",
-    "clearAllEmptyTitle": "No cosmetics or ability icon overrides selected",
+    "clearAllTitle": "Clear equipped cosmetics, ability icon overrides, and ability effects",
+    "clearAllEmptyTitle": "No cosmetics, ability icon overrides, or ability effects selected",
     "restore": "Restore",
     "restoreTitle": "Restore clean original Dota 2 game files (uninstalls mods from Dota 2)",
     "refreshTitle": "Refresh Status",
@@ -135,7 +135,11 @@
       "pinFavorite": "Pin to favorites",
       "removeFavorite": "Remove from favorites",
       "favoriteAria": "Favorite {{name}}",
-      "unfavoriteAria": "Unfavorite {{name}}"
+      "unfavoriteAria": "Unfavorite {{name}}",
+      "effectBadge_one": "{{count}} effect",
+      "effectBadge_other": "{{count}} effects",
+      "abilityEffectBadge_one": "{{count}} ability effect",
+      "abilityEffectBadge_other": "{{count}} ability effects"
     },
     "empty": {
       "title": "Select an Item or Hero",
@@ -244,6 +248,28 @@
       "expandSizeAria": "Expand preview size",
       "normalSizeTitle": "Normal size",
       "largerFrameTitle": "Larger frame"
+    },
+    "abilityEffects": {
+      "title": "Ability effects",
+      "resetEffects": "Reset effects",
+      "customEffect": "Custom effect",
+      "loadoutEffect": "Loadout effect",
+      "defaultEffect": "Default effect",
+      "noEffectsAvailable": "No effects available",
+      "fromName": "From {{name}}",
+      "changeEffect": "Change effect",
+      "loading": "Loading ability effects…",
+      "empty": "No abilities with cosmetic effects found for this hero.",
+      "pickerSubtitle": "Choose which cosmetic supplies this ability's visual and particle effect",
+      "searchAria": "Search ability effects",
+      "searchPlaceholder": "Search cosmetics, styles, or rarities",
+      "loadoutEffectTitle": "Effect currently supplied by your equipped cosmetics",
+      "loadoutEffectName": "Loadout effect: {{name}}",
+      "useLoadoutEffect": "Use loadout effect",
+      "effectCount_one": "{{count}} effect",
+      "effectCount_other": "{{count}} effects",
+      "noMatches": "No ability effects match your search.",
+      "itemId": "Item {{id}}"
     }
   },
   "presets": {
@@ -270,7 +296,9 @@
       "presetNameRequired": "Please enter a name for your preset.",
       "saveHeroButton": "Save Hero Preset",
       "saveButton": "Save Preset"
-    }
+    },
+    "summaryEffects_one": "{{count}} effect override",
+    "summaryEffects_other": "{{count}} effect overrides"
   },
   "launch": {
     "title": "Steam Launch Options",
@@ -353,7 +381,7 @@
     "backup": {
       "section": "Config Backup & Transfer",
       "title": "Export or Import Configuration",
-      "description": "Save or transfer your equipped loadouts, presets, styles, ability icons, favorites, and settings as a JSON file.",
+      "description": "Save or transfer your equipped loadouts, presets, styles, ability icons, ability effects, favorites, and settings as a JSON file.",
       "exportButton": "Export Config",
       "importButton": "Import Config",
       "exportedFeedback": "Configuration exported!",
@@ -528,7 +556,7 @@
     "dotaRunningTitle": "Dota 2 Is Running",
     "dotaRunningMessage": "Dota 2 is currently running. Please close Dota 2 before applying mods.",
     "nothingSelectedTitle": "Nothing Selected",
-    "nothingSelectedMessage": "Equip a cosmetic or choose an ability icon before applying mods. Use Restore to remove an installed mod pack.",
+    "nothingSelectedMessage": "Equip a cosmetic, choose an ability icon, or choose an ability effect before applying mods. Use Restore to remove an installed mod pack.",
     "installFailedTitle": "Install Failed",
     "installFailedMessage": "Failed to apply mods:\n{{error}}",
     "installErrorTitle": "Install Error",
@@ -540,7 +568,7 @@
     "restoreErrorTitle": "Restore Error",
     "restoreErrorMessage": "Failed to restore: {{error}}",
     "clearLoadoutTitle": "Clear Loadout",
-    "clearLoadoutMessage": "Clear all equipped cosmetics and ability icon overrides from your loadout?"
+    "clearLoadoutMessage": "Clear all equipped cosmetics, ability icon overrides, and ability effects from your loadout?"
   },
   "logs": {
     "dotaClosed": "Dota 2 closed — ready to apply or restore mods.",
@@ -557,9 +585,9 @@
     "iconCacheClearFailed": "Failed to clear icon cache: {{error}}",
     "assetCacheCleared": "Downloaded cosmetic asset cache cleared successfully.",
     "assetCacheClearFailed": "Failed to clear cosmetic asset cache: {{error}}",
-    "nothingSelected": "No cosmetics or ability icon overrides are selected.",
+    "nothingSelected": "No cosmetics, ability icon overrides, or ability effects are selected.",
     "preparingPack": "Preparing custom items and VPK package...",
-    "buildingPack": "Building the mod pack with {{slots}} cosmetic slot(s) and {{icons}} ability icon override(s)...",
+    "buildingPack": "Building the mod pack with {{slots}} cosmetic slot(s), {{icons}} ability icon override(s), and {{effects}} ability effect(s)...",
     "zeroItemsMatched": "Notice: 0 items were matched with the items schema. Please select valid cosmetics.",
     "installedPack": "Installed the mod pack with {{count}} patched item blocks.",
     "zeroItemsApplied": "Notice: 0 items applied",
@@ -593,7 +621,7 @@
     "equippedItem": "Equipped {{item}} on {{hero}} [{{slot}}].",
     "resetSlot": "Reset {{hero}} [{{slot}}] to Official Base.",
     "resetHeroSlots": "Reset active slots for {{hero}} to default.",
-    "clearedLoadout": "Cleared {{slots}} equipped cosmetic slot(s) and {{icons}} ability icon override(s).",
+    "clearedLoadout": "Cleared {{slots}} equipped cosmetic slot(s), {{icons}} ability icon override(s), and {{effects}} ability effect(s).",
     "createdPreset": "Created preset \"{{name}}\".",
     "appliedPreset": "Applied cosmetic preset \"{{name}}\".",
     "deletedPreset": "Preset deleted.",

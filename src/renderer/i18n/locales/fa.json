@@ -56,8 +56,8 @@
     "applyModsTitle": "ساخت و اعمال آیتم‌های انتخاب‌شده",
     "unappliedChanges": "تغییرات اعمال‌نشده",
     "clearAll": "پاک کردن همه",
-    "clearAllTitle": "پاک کردن تمام آیتم‌ها و آیکون‌های اسپل انتخاب‌شده",
-    "clearAllEmptyTitle": "هیچ آیتم یا آیکون اسپلی انتخاب نشده است",
+    "clearAllTitle": "پاک کردن آیتم‌ها، آیکون‌های اسپل و افکت‌های اسپل انتخاب‌شده",
+    "clearAllEmptyTitle": "هیچ آیتم، آیکون اسپلی یا افکت اسپلی انتخاب نشده است",
     "restore": "بازگردانی",
     "restoreTitle": "بازگردانی فایل‌های اصلی Dota 2 (حذف کامل مادها)",
     "refreshTitle": "تازه‌سازی وضعیت",
@@ -135,7 +135,11 @@
       "pinFavorite": "افزودن به علاقه‌مندی‌ها",
       "removeFavorite": "حذف از علاقه‌مندی‌ها",
       "favoriteAria": "افزودن {{name}} به علاقه‌مندی‌ها",
-      "unfavoriteAria": "حذف {{name}} از علاقه‌مندی‌ها"
+      "unfavoriteAria": "حذف {{name}} از علاقه‌مندی‌ها",
+      "effectBadge_one": "{{count}} افکت",
+      "effectBadge_other": "{{count}} افکت",
+      "abilityEffectBadge_one": "{{count}} افکت اسپل",
+      "abilityEffectBadge_other": "{{count}} افکت اسپل"
     },
     "empty": {
       "title": "یک Hero یا دسته انتخاب کنید",
@@ -244,6 +248,28 @@
       "expandSizeAria": "بزرگ کردن قاب پیش‌نمایش",
       "normalSizeTitle": "اندازه معمولی",
       "largerFrameTitle": "قاب بزرگ‌تر"
+    },
+    "abilityEffects": {
+      "title": "افکت‌های اسپل",
+      "resetEffects": "بازنشانی افکت‌ها",
+      "customEffect": "افکت سفارشی",
+      "loadoutEffect": "افکت تجهیزات",
+      "defaultEffect": "افکت پیش‌فرض",
+      "noEffectsAvailable": "هیچ افکتی موجود نیست",
+      "fromName": "از {{name}}",
+      "changeEffect": "تغییر افکت",
+      "loading": "در حال بارگذاری افکت‌های اسپل…",
+      "empty": "برای این Hero هیچ اسپلی با افکت آیتمی پیدا نشد.",
+      "pickerSubtitle": "انتخاب کنید کدام آیتم، افکت بصری و ذره‌ای این اسپل را تأمین کند",
+      "searchAria": "جستجوی افکت‌های اسپل",
+      "searchPlaceholder": "جستجوی آیتم‌ها، استایل‌ها یا کمیابی‌ها",
+      "loadoutEffectTitle": "افکتی که تجهیزات فعلی شما تأمین می‌کند",
+      "loadoutEffectName": "افکت تجهیزات: {{name}}",
+      "useLoadoutEffect": "استفاده از افکت تجهیزات",
+      "effectCount_one": "{{count}} افکت",
+      "effectCount_other": "{{count}} افکت",
+      "noMatches": "هیچ افکت اسپلی با جستجوی شما مطابقت ندارد.",
+      "itemId": "آیتم {{id}}"
     }
   },
   "presets": {
@@ -270,7 +296,9 @@
       "presetNameRequired": "لطفاً نامی برای الگو وارد کنید.",
       "saveHeroButton": "ذخیره الگوی Hero",
       "saveButton": "ذخیره الگو"
-    }
+    },
+    "summaryEffects_one": "{{count}} افکت سفارشی",
+    "summaryEffects_other": "{{count}} افکت سفارشی"
   },
   "launch": {
     "title": "گزینه‌های اجرای Steam",
@@ -353,7 +381,7 @@
     "backup": {
       "section": "پشتیبان‌گیری و انتقال تنظیمات",
       "title": "خروجی یا ورودی تنظیمات",
-      "description": "چیدمان‌ها، الگوها، استایل‌ها، آیکون‌های اسپل، علاقه‌مندی‌ها و تنظیمات را در یک فایل JSON ذخیره یا منتقل کنید.",
+      "description": "چیدمان‌ها، الگوها، استایل‌ها، آیکون‌ها و افکت‌های اسپل، علاقه‌مندی‌ها و تنظیمات را در یک فایل JSON ذخیره یا منتقل کنید.",
       "exportButton": "خروجی گرفتن",
       "importButton": "ورود فایل",
       "exportedFeedback": "پشتیبان تنظیمات ذخیره شد!",
@@ -528,7 +556,7 @@
     "dotaRunningTitle": "Dota 2 در حال اجراست",
     "dotaRunningMessage": "بازی Dota 2 اکنون باز است. لطفاً پیش از اعمال مادها آن را ببندید.",
     "nothingSelectedTitle": "چیزی انتخاب نشده",
-    "nothingSelectedMessage": "پیش از اعمال مادها حداقل یک آیتم یا آیکون اسپل انتخاب کنید. برای حذف مادها از بازگردانی استفاده کنید.",
+    "nothingSelectedMessage": "پیش از اعمال مادها یک آیتم، آیکون اسپل یا افکت اسپل انتخاب کنید. برای حذف مادها از بازگردانی استفاده کنید.",
     "installFailedTitle": "نصب ناموفق بود",
     "installFailedMessage": "اعمال مادها با خطا مواجه شد:\n{{error}}",
     "installErrorTitle": "خطای نصب",
@@ -540,7 +568,7 @@
     "restoreErrorTitle": "خطای بازگردانی",
     "restoreErrorMessage": "بازگردانی با خطا مواجه شد: {{error}}",
     "clearLoadoutTitle": "پاک کردن چیدمان",
-    "clearLoadoutMessage": "همه آیتم‌ها و آیکون‌های اسپل انتخاب‌شده پاک شوند؟"
+    "clearLoadoutMessage": "همه آیتم‌ها، آیکون‌های اسپل و افکت‌های اسپل انتخاب‌شده پاک شوند؟"
   },
   "logs": {
     "dotaClosed": "Dota 2 بسته شد — آماده برای اعمال یا بازگردانی مادها.",
@@ -557,9 +585,9 @@
     "iconCacheClearFailed": "پاک‌سازی حافظه موقت آیکون‌ها ناموفق بود: {{error}}",
     "assetCacheCleared": "فایل‌های دانلودشده با موفقیت پاک شدند.",
     "assetCacheClearFailed": "پاک‌سازی فایل‌های دانلودشده ناموفق بود: {{error}}",
-    "nothingSelected": "هیچ آیتم یا آیکون اسپلی انتخاب نشده است.",
+    "nothingSelected": "هیچ آیتم، آیکون اسپلی یا افکت اسپلی انتخاب نشده است.",
     "preparingPack": "در حال آماده‌سازی آیتم‌ها و بسته VPK...",
-    "buildingPack": "در حال ساخت بسته ماد با {{slots}} بخش و {{icons}} آیکون اسپل...",
+    "buildingPack": "در حال ساخت بسته ماد با {{slots}} بخش، {{icons}} آیکون اسپل و {{effects}} افکت اسپل...",
     "zeroItemsMatched": "توجه: ۰ آیتم با ساختار بازی تطبیق یافت. لطفاً آیتم‌های معتبر انتخاب کنید.",
     "installedPack": "بسته ماد با {{count}} بلوک ویرایش‌شده نصب شد.",
     "zeroItemsApplied": "توجه: ۰ آیتم اعمال شد",
@@ -593,7 +621,7 @@
     "equippedItem": "آیتم {{item}} روی {{hero}} [{{slot}}] انتخاب شد.",
     "resetSlot": "بخش {{hero}} [{{slot}}] به حالت اصلی برگشت.",
     "resetHeroSlots": "بخش‌های فعال {{hero}} به پیش‌فرض بازنشانی شد.",
-    "clearedLoadout": "{{slots}} بخش و {{icons}} آیکون اسپل پاک شد.",
+    "clearedLoadout": "{{slots}} بخش، {{icons}} آیکون اسپل و {{effects}} افکت اسپل پاک شد.",
     "createdPreset": "الگوی «{{name}}» ساخته شد.",
     "appliedPreset": "الگوی «{{name}}» اعمال شد.",
     "deletedPreset": "الگو حذف شد.",

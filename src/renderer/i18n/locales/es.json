@@ -56,8 +56,8 @@
     "applyModsTitle": "Compilar y aplicar los cosméticos seleccionados",
     "unappliedChanges": "Cambios sin aplicar",
     "clearAll": "Limpiar todo",
-    "clearAllTitle": "Quitar cosméticos equipados e iconos de habilidades personalizados",
-    "clearAllEmptyTitle": "No hay cosméticos ni iconos de habilidades seleccionados",
+    "clearAllTitle": "Quitar cosméticos equipados, iconos de habilidades personalizados y efectos de habilidad",
+    "clearAllEmptyTitle": "No hay cosméticos, iconos de habilidades ni efectos de habilidad seleccionados",
     "restore": "Restaurar",
     "restoreTitle": "Restaurar archivos originales de Dota 2 (desinstala los mods)",
     "refreshTitle": "Actualizar estado",
@@ -135,7 +135,11 @@
       "pinFavorite": "Añadir a favoritos",
       "removeFavorite": "Quitar de favoritos",
       "favoriteAria": "Marcar {{name}} como favorito",
-      "unfavoriteAria": "Quitar {{name}} de favoritos"
+      "unfavoriteAria": "Quitar {{name}} de favoritos",
+      "effectBadge_one": "{{count}} efecto",
+      "effectBadge_other": "{{count}} efectos",
+      "abilityEffectBadge_one": "{{count}} efecto de habilidad",
+      "abilityEffectBadge_other": "{{count}} efectos de habilidad"
     },
     "empty": {
       "title": "Selecciona un objeto o héroe",
@@ -244,6 +248,28 @@
       "expandSizeAria": "Ampliar vista previa",
       "normalSizeTitle": "Tamaño normal",
       "largerFrameTitle": "Marco grande"
+    },
+    "abilityEffects": {
+      "title": "Efectos de habilidad",
+      "resetEffects": "Restablecer efectos",
+      "customEffect": "Efecto personalizado",
+      "loadoutEffect": "Efecto del equipamiento",
+      "defaultEffect": "Efecto predeterminado",
+      "noEffectsAvailable": "No hay efectos disponibles",
+      "fromName": "De {{name}}",
+      "changeEffect": "Cambiar efecto",
+      "loading": "Cargando efectos de habilidad…",
+      "empty": "No se encontraron habilidades con efectos cosméticos para este héroe.",
+      "pickerSubtitle": "Elige qué cosmético aporta el efecto visual y de partículas de esta habilidad",
+      "searchAria": "Buscar efectos de habilidad",
+      "searchPlaceholder": "Buscar cosméticos, estilos o rarezas",
+      "loadoutEffectTitle": "Efecto que aporta tu equipamiento actual",
+      "loadoutEffectName": "Efecto del equipamiento: {{name}}",
+      "useLoadoutEffect": "Usar efecto del equipamiento",
+      "effectCount_one": "{{count}} efecto",
+      "effectCount_other": "{{count}} efectos",
+      "noMatches": "Ningún efecto de habilidad coincide con tu búsqueda.",
+      "itemId": "Objeto {{id}}"
     }
   },
   "presets": {
@@ -270,7 +296,9 @@
       "presetNameRequired": "Introduce un nombre para el preajuste.",
       "saveHeroButton": "Guardar preajuste de héroe",
       "saveButton": "Guardar preajuste"
-    }
+    },
+    "summaryEffects_one": "{{count}} efecto personalizado",
+    "summaryEffects_other": "{{count}} efectos personalizados"
   },
   "launch": {
     "title": "Opciones de lanzamiento de Steam",
@@ -353,7 +381,7 @@
     "backup": {
       "section": "Copia de seguridad y transferencia",
       "title": "Exportar o importar configuración",
-      "description": "Guarda o transfiere tus equipamientos, preajustes, estilos, iconos de habilidades, favoritos y ajustes en un archivo JSON.",
+      "description": "Guarda o transfiere tus equipamientos, preajustes, estilos, iconos y efectos de habilidades, favoritos y ajustes en un archivo JSON.",
       "exportButton": "Exportar",
       "importButton": "Importar",
       "exportedFeedback": "¡Configuración exportada!",
@@ -528,7 +556,7 @@
     "dotaRunningTitle": "Dota 2 está en ejecución",
     "dotaRunningMessage": "Dota 2 se está ejecutando actualmente. Ciérralo antes de aplicar mods.",
     "nothingSelectedTitle": "Nada seleccionado",
-    "nothingSelectedMessage": "Equipa un cosmético o elige un icono de habilidad antes de aplicar mods. Usa Restaurar para quitar los mods instalados.",
+    "nothingSelectedMessage": "Equipa un cosmético, elige un icono de habilidad o un efecto de habilidad antes de aplicar mods. Usa Restaurar para quitar los mods instalados.",
     "installFailedTitle": "Error de instalación",
     "installFailedMessage": "No se pudieron aplicar los mods:\n{{error}}",
     "installErrorTitle": "Error de instalación",
@@ -540,7 +568,7 @@
     "restoreErrorTitle": "Error al restaurar",
     "restoreErrorMessage": "No se pudo restaurar: {{error}}",
     "clearLoadoutTitle": "Limpiar equipamiento",
-    "clearLoadoutMessage": "¿Quitar todos los cosméticos equipados e iconos de habilidades personalizados?"
+    "clearLoadoutMessage": "¿Quitar todos los cosméticos equipados, iconos de habilidades y efectos de habilidad?"
   },
   "logs": {
     "dotaClosed": "Dota 2 cerrado — listo para aplicar o restaurar mods.",
@@ -557,9 +585,9 @@
     "iconCacheClearFailed": "Error al limpiar la caché de iconos: {{error}}",
     "assetCacheCleared": "Caché de recursos cosméticos limpiada correctamente.",
     "assetCacheClearFailed": "Error al limpiar la caché de recursos: {{error}}",
-    "nothingSelected": "No hay cosméticos ni iconos de habilidades seleccionados.",
+    "nothingSelected": "No hay cosméticos, iconos de habilidades ni efectos de habilidad seleccionados.",
     "preparingPack": "Preparando objetos personalizados y paquete VPK...",
-    "buildingPack": "Compilando paquete de mods con {{slots}} ranura(s) y {{icons}} icono(s) de habilidad...",
+    "buildingPack": "Compilando paquete de mods con {{slots}} ranura(s), {{icons}} icono(s) de habilidad y {{effects}} efecto(s) de habilidad...",
     "zeroItemsMatched": "Aviso: 0 objetos coincidieron con el esquema. Selecciona cosméticos válidos.",
     "installedPack": "Paquete de mods instalado con {{count}} bloques modificados.",
     "zeroItemsApplied": "Aviso: 0 objetos aplicados",
@@ -593,7 +621,7 @@
     "equippedItem": "Equipado {{item}} en {{hero}} [{{slot}}].",
     "resetSlot": "Restablecido {{hero}} [{{slot}}] a la base oficial.",
     "resetHeroSlots": "Ranuras activas de {{hero}} restablecidas a predeterminadas.",
-    "clearedLoadout": "Se limpiaron {{slots}} ranura(s) cosmética(s) y {{icons}} icono(s) de habilidad.",
+    "clearedLoadout": "Se limpiaron {{slots}} ranura(s) cosmética(s), {{icons}} icono(s) de habilidad y {{effects}} efecto(s) de habilidad.",
     "createdPreset": "Preajuste «{{name}}» creado.",
     "appliedPreset": "Preajuste cosmético «{{name}}» aplicado.",
     "deletedPreset": "Preajuste eliminado.",

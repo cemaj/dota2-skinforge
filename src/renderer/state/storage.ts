@@ -9,6 +9,7 @@ export const STORAGE_KEYS = {
   heroActiveStance: 'skinforge_hero_active_stance',
   heroCustomizations: 'skinforge_hero_customizations',
   abilityIcons: 'skinforge_ability_icons',
+  abilityEffects: 'skinforge_ability_effects',
   presets: 'skinforge_presets',
   heroPresets: 'skinforge_hero_presets',
   favoriteHeroes: 'skinforge_favorite_heroes',

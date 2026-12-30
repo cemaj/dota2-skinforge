@@ -2,6 +2,7 @@ import type { StateCreator } from 'zustand'
 import { formatCatalogName } from '../../../../shared/armory/armoryCatalog'
 import { countEquippedSlots } from './loadoutSlots'
 import { countAbilityIconOverrides } from '../../../../shared/armory/abilityIcons'
+import { countAbilityEffectOverrides } from '../../../../shared/armory/abilityEffects'
 import { dropStaleStyles } from '../../../../shared/armory/customization'
 import i18n from '../../../i18n'
 import { removeStorageKeys, STORAGE_KEYS, writeJsonStorage } from '../../../state/storage'
@@ -70,12 +71,21 @@ export const createLoadoutResetActions: StateCreator<
       delete updatedCust[heroTag]
       const heroAbilityIcons = { ...state.heroAbilityIcons }
       delete heroAbilityIcons[heroTag]
+      const heroAbilityEffects = { ...state.heroAbilityEffects }
+      delete heroAbilityEffects[heroTag]
 
       writeJsonStorage(STORAGE_KEYS.heroSlots, updatedHeroSlots)
       writeJsonStorage(STORAGE_KEYS.heroStanceSlots, updatedStanceSlots)
       writeJsonStorage(STORAGE_KEYS.heroCustomizations, updatedCust)
       writeJsonStorage(STORAGE_KEYS.abilityIcons, heroAbilityIcons)
-      return { heroSlots: updatedHeroSlots, heroStanceSlots: updatedStanceSlots, heroCustomizations: updatedCust, heroAbilityIcons }
+      writeJsonStorage(STORAGE_KEYS.abilityEffects, heroAbilityEffects)
+      return {
+        heroSlots: updatedHeroSlots,
+        heroStanceSlots: updatedStanceSlots,
+        heroCustomizations: updatedCust,
+        heroAbilityIcons,
+        heroAbilityEffects
+      }
     })
     get().addLog(i18n.t('logs.resetHeroSlots', { hero: formatCatalogName(heroTag) }), 'info')
   },
@@ -84,7 +94,8 @@ export const createLoadoutResetActions: StateCreator<
     const state = get()
     const totalEquipped = countEquippedSlots(state.heroSlots)
     const totalIcons = countAbilityIconOverrides(state.heroAbilityIcons)
-    if (totalEquipped + totalIcons === 0) {
+    const totalEffects = countAbilityEffectOverrides(state.heroAbilityEffects)
+    if (totalEquipped + totalIcons + totalEffects === 0) {
       state.addLog(i18n.t('logs.nothingSelected'), 'info')
       return
     }
@@ -99,14 +110,22 @@ export const createLoadoutResetActions: StateCreator<
       return
     }
 
-    set({ heroSlots: {}, heroStanceSlots: {}, heroActiveStance: {}, heroCustomizations: {}, heroAbilityIcons: {} })
+    set({
+      heroSlots: {},
+      heroStanceSlots: {},
+      heroActiveStance: {},
+      heroCustomizations: {},
+      heroAbilityIcons: {},
+      heroAbilityEffects: {}
+    })
     removeStorageKeys(
       STORAGE_KEYS.heroSlots,
       STORAGE_KEYS.heroStanceSlots,
       STORAGE_KEYS.heroActiveStance,
       STORAGE_KEYS.heroCustomizations,
-      STORAGE_KEYS.abilityIcons
+      STORAGE_KEYS.abilityIcons,
+      STORAGE_KEYS.abilityEffects
     )
-    get().addLog(i18n.t('logs.clearedLoadout', { slots: totalEquipped, icons: totalIcons }), 'info')
+    get().addLog(i18n.t('logs.clearedLoadout', { slots: totalEquipped, icons: totalIcons, effects: totalEffects }), 'info')
   }
 })

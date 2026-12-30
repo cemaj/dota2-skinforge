@@ -6,6 +6,7 @@
 import fs from 'fs'
 import path from 'path'
 import { countAbilityIconOverrides, type HeroAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import { countAbilityEffectOverrides, type HeroAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import type { HeroCustomizationsMap } from '../../../shared/armory/customization'
 import { sanitizeModFolder } from '../../../shared/constants/appConfig'
 import * as gameinfo from '../dota/gameinfoService'
@@ -42,6 +43,7 @@ export type UninstallResult = { success: true } | { success: false; error: strin
 
 export interface InstallOptions {
   abilityIcons?: HeroAbilityIconOverrides
+  abilityEffects?: HeroAbilityEffectOverrides
   /** Folder name inside `game/`. Defaults to the app config (`skinforge`). */
   modFolder?: string
 }
@@ -81,8 +83,12 @@ export async function installMods(
         })
       }
     }
-    if (!picks.length && !countAbilityIconOverrides(options.abilityIcons ?? {})) {
-      return { success: false, error: 'No cosmetics or ability icons selected.' }
+    if (
+      !picks.length &&
+      !countAbilityIconOverrides(options.abilityIcons ?? {}) &&
+      !countAbilityEffectOverrides(options.abilityEffects ?? {})
+    ) {
+      return { success: false, error: 'No cosmetics, ability icons, or ability effects selected.' }
     }
 
     const BUILD_STEPS = 5
@@ -91,8 +97,15 @@ export async function installMods(
     activeInstallController = controller
 
     try {
-      const pack = await buildSelectionPack({ dotaGameDir, picks, abilityIcons: options.abilityIcons, signal: controller.signal }, (p) =>
-        onProgress({ step: p.step, total: TOTAL_STEPS, message: p.message })
+      const pack = await buildSelectionPack(
+        {
+          dotaGameDir,
+          picks,
+          abilityIcons: options.abilityIcons,
+          abilityEffects: options.abilityEffects,
+          signal: controller.signal
+        },
+        (p) => onProgress({ step: p.step, total: TOTAL_STEPS, message: p.message })
       )
       try {
         throwIfAborted(controller.signal)

@@ -5,6 +5,7 @@ import type { CatalogEntry } from '../../../shared/armory/armory.types'
 import { formatCatalogName } from '../../../shared/armory/armoryCatalog'
 import { getHeroAttribute } from '../../../shared/armory/attributes'
 import { FALLBACK_THUMBNAIL_SVG, resolveCatalogThumbnail } from '../../utils/itemImages'
+import { formatLoadoutBadge } from './state/loadoutSlots'
 
 interface CatalogSidebarItemProps {
   entry: CatalogEntry
@@ -12,6 +13,7 @@ interface CatalogSidebarItemProps {
   isFavorite: boolean
   slotCount: number
   iconCount: number
+  effectCount: number
   onSelect: () => void
   onToggleFavorite: () => void
 }
@@ -37,25 +39,14 @@ const CatalogSidebarItem = ({
   isFavorite,
   slotCount,
   iconCount,
+  effectCount,
   onSelect,
   onToggleFavorite
 }: CatalogSidebarItemProps) => {
   const { t } = useTranslation()
   const isHero = !entry.group
   const heroAttr = entry.attribute ?? getHeroAttribute(entry.tag)
-  const hasMods = slotCount > 0 || iconCount > 0
-  const badgeLabel =
-    slotCount > 0 && iconCount > 0
-      ? `${slotCount}s · ${iconCount}i`
-      : slotCount > 0
-        ? t('armory.sidebar.slotBadge', { count: slotCount })
-        : t('armory.sidebar.iconBadge', { count: iconCount })
-  const badgeTitle = [
-    slotCount > 0 ? t('armory.sidebar.slotBadge', { count: slotCount }) : '',
-    iconCount > 0 ? t('armory.sidebar.abilityIconBadge', { count: iconCount }) : ''
-  ]
-    .filter(Boolean)
-    .join(', ')
+  const { hasMods, badgeLabel, badgeTitle } = formatLoadoutBadge({ slotCount, iconCount, effectCount })
   const attrNameKey =
     heroAttr === 'agi'
       ? 'armory.attributes.agility'

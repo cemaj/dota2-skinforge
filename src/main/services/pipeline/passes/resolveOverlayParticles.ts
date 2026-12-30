@@ -61,7 +61,7 @@ function readRerlRefs(buf: Buffer): string[] {
  * `nevermore_base_attack.vpcf`, or Morphling's Blade of Tears wrapping
  * `morphling_adaptive_strike.vpcf`).
  */
-function referencesParticle(
+export function referencesParticle(
   donor: string,
   target: string,
   entries: ReadonlyMap<string, VpkPackEntry>,

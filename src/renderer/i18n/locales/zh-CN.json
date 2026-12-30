@@ -56,8 +56,8 @@
     "applyModsTitle": "构建并应用所选饰品",
     "unappliedChanges": "未应用的更改",
     "clearAll": "全部清空",
-    "clearAllTitle": "清空已装备的饰品和技能图标替换",
-    "clearAllEmptyTitle": "未选择任何饰品或技能图标替换",
+    "clearAllTitle": "清空已装备的饰品、技能图标替换和技能特效",
+    "clearAllEmptyTitle": "未选择任何饰品、技能图标替换或技能特效",
     "restore": "恢复原版",
     "restoreTitle": "恢复 Dota 2 原始游戏文件（从 Dota 2 中卸载模组）",
     "refreshTitle": "刷新状态",
@@ -135,7 +135,11 @@
       "pinFavorite": "添加到收藏",
       "removeFavorite": "取消收藏",
       "favoriteAria": "收藏 {{name}}",
-      "unfavoriteAria": "取消收藏 {{name}}"
+      "unfavoriteAria": "取消收藏 {{name}}",
+      "effectBadge_one": "{{count}} 个特效",
+      "effectBadge_other": "{{count}} 个特效",
+      "abilityEffectBadge_one": "{{count}} 个技能特效",
+      "abilityEffectBadge_other": "{{count}} 个技能特效"
     },
     "empty": {
       "title": "选择物品或英雄",
@@ -244,6 +248,28 @@
       "expandSizeAria": "放大预览窗口",
       "normalSizeTitle": "标准尺寸",
       "largerFrameTitle": "大窗预览"
+    },
+    "abilityEffects": {
+      "title": "技能特效",
+      "resetEffects": "重置特效",
+      "customEffect": "自定义特效",
+      "loadoutEffect": "装备特效",
+      "defaultEffect": "默认特效",
+      "noEffectsAvailable": "无可用特效",
+      "fromName": "来自 {{name}}",
+      "changeEffect": "更改特效",
+      "loading": "正在加载技能特效…",
+      "empty": "未找到该英雄拥有饰品特效的技能。",
+      "pickerSubtitle": "选择为此技能提供视觉与粒子特效的饰品",
+      "searchAria": "搜索技能特效",
+      "searchPlaceholder": "搜索饰品、样式或稀有度",
+      "loadoutEffectTitle": "当前装备提供的特效",
+      "loadoutEffectName": "装备特效：{{name}}",
+      "useLoadoutEffect": "使用装备特效",
+      "effectCount_one": "{{count}} 个特效",
+      "effectCount_other": "{{count}} 个特效",
+      "noMatches": "没有匹配的技能特效。",
+      "itemId": "物品 {{id}}"
     }
   },
   "presets": {
@@ -270,7 +296,9 @@
       "presetNameRequired": "请输入预设名称。",
       "saveHeroButton": "保存英雄预设",
       "saveButton": "保存预设"
-    }
+    },
+    "summaryEffects_one": "{{count}} 个特效替换",
+    "summaryEffects_other": "{{count}} 个特效替换"
   },
   "launch": {
     "title": "Steam 启动选项",
@@ -353,7 +381,7 @@
     "backup": {
       "section": "配置备份与迁移",
       "title": "导出或导入配置",
-      "description": "将已装备的饰品、预设、款式、技能图标、收藏和设置导出或导入为 JSON 文件。",
+      "description": "将已装备的饰品、预设、款式、技能图标、技能特效、收藏和设置导出或导入为 JSON 文件。",
       "exportButton": "导出配置",
       "importButton": "导入配置",
       "exportedFeedback": "配置已导出！",
@@ -528,7 +556,7 @@
     "dotaRunningTitle": "Dota 2 正在运行",
     "dotaRunningMessage": "Dota 2 当前正在运行，请先关闭 Dota 2 再应用模组。",
     "nothingSelectedTitle": "未选择任何内容",
-    "nothingSelectedMessage": "请先装备饰品或选择技能图标后再应用模组。如需卸载已安装的模组，请点击“恢复原版”。",
+    "nothingSelectedMessage": "请先装备饰品、选择技能图标或技能特效后再应用模组。如需卸载已安装的模组，请点击“恢复原版”。",
     "installFailedTitle": "安装失败",
     "installFailedMessage": "应用模组失败：\n{{error}}",
     "installErrorTitle": "安装错误",
@@ -540,7 +568,7 @@
     "restoreErrorTitle": "恢复错误",
     "restoreErrorMessage": "恢复失败：{{error}}",
     "clearLoadoutTitle": "清空搭配",
-    "clearLoadoutMessage": "确定清空所有已装备的饰品和技能图标替换吗？"
+    "clearLoadoutMessage": "确定清空所有已装备的饰品、技能图标替换和技能特效吗？"
   },
   "logs": {
     "dotaClosed": "Dota 2 已关闭 — 可以应用或恢复模组。",
@@ -557,9 +585,9 @@
     "iconCacheClearFailed": "清除图标缓存失败：{{error}}",
     "assetCacheCleared": "已下载的饰品资源缓存已清除。",
     "assetCacheClearFailed": "清除饰品资源缓存失败：{{error}}",
-    "nothingSelected": "未选择任何饰品或技能图标替换。",
+    "nothingSelected": "未选择任何饰品、技能图标替换或技能特效。",
     "preparingPack": "正在准备自定义物品与 VPK 资源包...",
-    "buildingPack": "正在构建模组包：{{slots}} 个饰品槽位，{{icons}} 个技能图标替换...",
+    "buildingPack": "正在构建模组包：{{slots}} 个饰品槽位，{{icons}} 个技能图标替换，{{effects}} 个技能特效...",
     "zeroItemsMatched": "提示：有 0 个物品与物品架构匹配，请选择有效的饰品。",
     "installedPack": "模组包安装完成，共修补 {{count}} 个物品块。",
     "zeroItemsApplied": "提示：已应用 0 项",
@@ -593,7 +621,7 @@
     "equippedItem": "已为 {{hero}} [{{slot}}] 装备 {{item}}。",
     "resetSlot": "已将 {{hero}} [{{slot}}] 重置为官方默认。",
     "resetHeroSlots": "已将 {{hero}} 的当前槽位重置为默认。",
-    "clearedLoadout": "已清空 {{slots}} 个饰品槽位和 {{icons}} 个技能图标替换。",
+    "clearedLoadout": "已清空 {{slots}} 个饰品槽位、{{icons}} 个技能图标替换和 {{effects}} 个技能特效。",
     "createdPreset": "已创建预设“{{name}}”。",
     "appliedPreset": "已应用饰品预设“{{name}}”。",
     "deletedPreset": "预设已删除。",

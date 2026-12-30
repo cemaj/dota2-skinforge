@@ -29,6 +29,7 @@ function LoadoutSummary({
   const { t } = useTranslation()
   const heroCustomizations = useAppStore((s) => s.heroCustomizations)
   const heroAbilityIcons = useAppStore((s) => s.heroAbilityIcons)
+  const heroAbilityEffects = useAppStore((s) => s.heroAbilityEffects)
   const heroPresets = useAppStore((s) => s.heroPresets)
   const openPresetModal = useAppStore((s) => s.openPresetModal)
   const applyHeroPreset = useAppStore((s) => s.applyHeroPreset)
@@ -37,6 +38,7 @@ function LoadoutSummary({
   const currentHeroPresets = isHero ? heroPresets[heroTag] || [] : []
   const currentCustomizations = heroCustomizations[heroTag]
   const currentAbilityIcons = heroAbilityIcons[heroTag]
+  const currentAbilityEffects = heroAbilityEffects[heroTag]
 
   return (
     <>
@@ -69,12 +71,21 @@ function LoadoutSummary({
           {currentHeroPresets.map((preset) => {
             const slotCount = Object.keys(preset.slots).length
             const iconCount = Object.keys(preset.abilityIcons || {}).length
-            const isActive = isHeroPresetActive(preset, currentStance, currentSlots, currentCustomizations, currentAbilityIcons)
+            const effectCount = Object.keys(preset.abilityEffects || {}).length
+            const isActive = isHeroPresetActive(
+              preset,
+              currentStance,
+              currentSlots,
+              currentCustomizations,
+              currentAbilityIcons,
+              currentAbilityEffects
+            )
             const subtitleParts = [
               preset.stance === 'persona' ? t('armory.summary.personaPreset') : t('armory.summary.heroPreset'),
               slotCount > 0 ? t('armory.sidebar.slotBadge', { count: slotCount }) : t('common.default')
             ]
             if (iconCount > 0) subtitleParts.push(t('armory.sidebar.iconBadge', { count: iconCount }))
+            if (effectCount > 0) subtitleParts.push(t('armory.sidebar.effectBadge', { count: effectCount }))
 
             return (
               <div

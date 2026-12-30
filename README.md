@@ -4,15 +4,15 @@
   <p><strong>Free, open-source Dota 2 skin changer &amp; cosmetic loader — no DLL injection, no memory writes.</strong></p>
 
   <p>
-    <a href="https://github.com/javadag/dota2-skinforge/releases/latest"><img src="https://img.shields.io/github/v/release/javadag/dota2-skinforge?label=Latest%20Release&color=7c3aed" alt="Latest Release" /></a>
-    <a href="https://github.com/javadag/dota2-skinforge/releases"><img src="https://img.shields.io/github/downloads/javadag/dota2-skinforge/total?label=Downloads&color=10b981" alt="Total Downloads" /></a>
+    <a href="https://github.com/cemaj/dota2-skinforge/releases/latest"><img src="https://img.shields.io/github/v/release/cemaj/dota2-skinforge?label=Latest%20Release&color=7c3aed" alt="Latest Release" /></a>
+    <a href="https://github.com/cemaj/dota2-skinforge/releases"><img src="https://img.shields.io/github/downloads/cemaj/dota2-skinforge/total?label=Downloads&color=10b981" alt="Total Downloads" /></a>
     <a href="https://github.com/javadag/dota2-skinforge/stargazers"><img src="https://img.shields.io/github/stars/javadag/dota2-skinforge?style=flat&color=f59e0b" alt="GitHub Stars" /></a>
-    <a href="https://github.com/javadag/dota2-skinforge/releases/latest"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Linux%20x64-blue.svg" alt="Platform: Windows and Linux x64" /></a>
+    <a href="https://github.com/cemaj/dota2-skinforge/releases/latest"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Linux%20x64-blue.svg" alt="Platform: Windows and Linux x64" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-slate.svg" alt="License: MIT" /></a>
   </p>
 
   <p>
-    <a href="https://github.com/javadag/dota2-skinforge/releases/latest">
+    <a href="https://github.com/cemaj/dota2-skinforge/releases/latest">
       <img src="https://img.shields.io/badge/Download_Latest_Release-Windows_(.exe)-7c3aed?style=for-the-badge&logo=windows" alt="Download Latest Release for Windows" />
     </a>
   </p>
@@ -30,6 +30,17 @@
 
 > **Use at Your Own Risk** — Read the [Disclaimer](#disclaimer) below before using.
 
+---
+
+## Fork Highlights (cemaj)
+
+This is a fork of [javadag/dota2-skinforge](https://github.com/javadag/dota2-skinforge) based on upstream `v1.8.0`:
+
+- **Per-ability effect overrides** — choose visual/particle effects from donor cosmetics (including item styles) independently of equipped models. Abilities with no cosmetic effects are hidden from the effects bar.
+- **Presets and backups** — ability effect overrides are tracked in loadout changes, saved/restored in full and hero presets, and included in configuration backups.
+- **Multilingual UI** — keeps the upstream `v1.8.0` interface and its 7 languages (English, Russian, Chinese, Spanish, German, Persian, Arabic) while leaving Dota hero, item, and ability names in English.
+- **Fork builds and updates** — download the portable Windows build from the [fork releases page](https://github.com/cemaj/dota2-skinforge/releases). Auto-updates point only to `cemaj/dota2-skinforge` and verify release SHA-256 checksums. Users coming from `v1.7.13-fork.1` (or upstream builds) must install this first `v1.8.0-fork.1` build manually; later updates arrive automatically from the fork.
+
 <p align="center">
   <img src="docs/screenshots/hero-armory.png" alt="Dota 2 SkinForge — Heroes & Cosmetics Armory" width="100%" />
 </p>
@@ -38,7 +49,7 @@
 
 ## Quick Start
 
-1. **Download** the latest release from **[GitHub Releases](https://github.com/javadag/dota2-skinforge/releases/latest)**:
+1. **Download** the latest release from **[GitHub Releases](https://github.com/cemaj/dota2-skinforge/releases/latest)**:
    - **`Dota2SkinForge-Portable.exe`** — Windows single-file portable app (no installation required)
    - **`Dota2SkinForge-Setup-vX.X.X.exe`** — Standard Windows installer
    - **`Dota2SkinForge-Linux-x64.AppImage`** — Portable Linux x64 AppImage (`chmod +x` and run; use `--appimage-extract-and-run --no-sandbox` if your distro restricts FUSE or the Electron sandbox)
@@ -149,7 +160,7 @@ Prerequisites:
 - Dota 2 installed via Steam
 
 ```powershell
-git clone https://github.com/javadag/dota2-skinforge.git
+git clone https://github.com/cemaj/dota2-skinforge.git
 cd dota2-skinforge
 npm install
 

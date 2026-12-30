@@ -56,8 +56,8 @@
     "applyModsTitle": "بناء وتطبيق العناصر التجميلية المحددة",
     "unappliedChanges": "تغييرات غير مطبّقة",
     "clearAll": "مسح الكل",
-    "clearAllTitle": "مسح العناصر المجهزة وتعديلات أيقونات القدرات",
-    "clearAllEmptyTitle": "لم يتم تحديد عناصر أو أيقونات قدرات",
+    "clearAllTitle": "مسح العناصر المجهزة وتعديلات أيقونات القدرات ومؤثرات القدرات",
+    "clearAllEmptyTitle": "لم يتم تحديد عناصر أو أيقونات قدرات أو مؤثرات قدرات",
     "restore": "استعادة",
     "restoreTitle": "استعادة ملفات Dota 2 الأصلية (إزالة التعديلات)",
     "refreshTitle": "تحديث الحالة",
@@ -135,7 +135,11 @@
       "pinFavorite": "إضافة للمفضلة",
       "removeFavorite": "إزالة من المفضلة",
       "favoriteAria": "إضافة {{name}} إلى المفضلة",
-      "unfavoriteAria": "إزالة {{name}} من المفضلة"
+      "unfavoriteAria": "إزالة {{name}} من المفضلة",
+      "effectBadge_one": "{{count}} مؤثر",
+      "effectBadge_other": "{{count}} مؤثرات",
+      "abilityEffectBadge_one": "{{count}} مؤثر قدرة",
+      "abilityEffectBadge_other": "{{count}} مؤثرات قدرات"
     },
     "empty": {
       "title": "اختر عنصراً أو بطلاً",
@@ -244,6 +248,28 @@
       "expandSizeAria": "توسيع نافذة المعاينة",
       "normalSizeTitle": "حجم عادي",
       "largerFrameTitle": "إطار أكبر"
+    },
+    "abilityEffects": {
+      "title": "مؤثرات القدرات",
+      "resetEffects": "إعادة ضبط المؤثرات",
+      "customEffect": "مؤثر مخصص",
+      "loadoutEffect": "مؤثر التجهيز",
+      "defaultEffect": "المؤثر الافتراضي",
+      "noEffectsAvailable": "لا توجد مؤثرات متاحة",
+      "fromName": "من {{name}}",
+      "changeEffect": "تغيير المؤثر",
+      "loading": "جارٍ تحميل مؤثرات القدرات…",
+      "empty": "لم يتم العثور على قدرات لها مؤثرات تجميلية لهذا البطل.",
+      "pickerSubtitle": "اختر العنصر التجميلي الذي يوفّر المؤثر البصري ومؤثر الجسيمات لهذه القدرة",
+      "searchAria": "البحث في مؤثرات القدرات",
+      "searchPlaceholder": "ابحث في العناصر أو الأنماط أو الندرة",
+      "loadoutEffectTitle": "المؤثر الذي يوفّره تجهيزك الحالي",
+      "loadoutEffectName": "مؤثر التجهيز: {{name}}",
+      "useLoadoutEffect": "استخدام مؤثر التجهيز",
+      "effectCount_one": "{{count}} مؤثر",
+      "effectCount_other": "{{count}} مؤثرات",
+      "noMatches": "لا توجد مؤثرات قدرات تطابق بحثك.",
+      "itemId": "العنصر {{id}}"
     }
   },
   "presets": {
@@ -270,7 +296,9 @@
       "presetNameRequired": "يرجى إدخال اسم للإعداد المسبق.",
       "saveHeroButton": "حفظ إعداد البطل",
       "saveButton": "حفظ الإعداد المسبق"
-    }
+    },
+    "summaryEffects_one": "{{count}} مؤثر مخصص",
+    "summaryEffects_other": "{{count}} مؤثرات مخصصة"
   },
   "launch": {
     "title": "خيارات تشغيل Steam",
@@ -353,7 +381,7 @@
     "backup": {
       "section": "النسخ الاحتياطي ونقل الإعدادات",
       "title": "تصدير أو استيراد الإعدادات",
-      "description": "احفظ أو انقل تشكيلاتك وإعداداتك المسبقة والأنماط وأيقونات القدرات والمفضلة والإعدادات كملف JSON.",
+      "description": "احفظ أو انقل تشكيلاتك وإعداداتك المسبقة والأنماط وأيقونات القدرات ومؤثرات القدرات والمفضلة والإعدادات كملف JSON.",
       "exportButton": "تصدير",
       "importButton": "استيراد",
       "exportedFeedback": "تم تصدير الإعدادات!",
@@ -528,7 +556,7 @@
     "dotaRunningTitle": "Dota 2 قيد التشغيل",
     "dotaRunningMessage": "لعبة Dota 2 تعمل حالياً. يرجى إغلاقها قبل تطبيق التعديلات.",
     "nothingSelectedTitle": "لم يتم تحديد شيء",
-    "nothingSelectedMessage": "جهّز عنصراً تجميلياً أو اختر أيقونة قدرة قبل تطبيق التعديلات. استخدم «استعادة» لإزالة التعديلات المثبتة.",
+    "nothingSelectedMessage": "جهّز عنصراً تجميلياً أو اختر أيقونة قدرة أو مؤثر قدرة قبل تطبيق التعديلات. استخدم «استعادة» لإزالة التعديلات المثبتة.",
     "installFailedTitle": "فشل التثبيت",
     "installFailedMessage": "فشل تطبيق التعديلات:\n{{error}}",
     "installErrorTitle": "خطأ في التثبيت",
@@ -540,7 +568,7 @@
     "restoreErrorTitle": "خطأ في الاستعادة",
     "restoreErrorMessage": "فشلت الاستعادة: {{error}}",
     "clearLoadoutTitle": "مسح التشكيلة",
-    "clearLoadoutMessage": "هل تريد مسح جميع العناصر المجهزة وتعديلات أيقونات القدرات؟"
+    "clearLoadoutMessage": "هل تريد مسح جميع العناصر المجهزة وتعديلات أيقونات القدرات ومؤثرات القدرات؟"
   },
   "logs": {
     "dotaClosed": "تم إغلاق Dota 2 — جاهز لتطبيق التعديلات أو استعادة الملفات.",
@@ -557,9 +585,9 @@
     "iconCacheClearFailed": "فشل مسح ذاكرة الأيقونات: {{error}}",
     "assetCacheCleared": "تم مسح ذاكرة الأصول التجميلية بنجاح.",
     "assetCacheClearFailed": "فشل مسح ذاكرة الأصول التجميلية: {{error}}",
-    "nothingSelected": "لم يتم تحديد أي عناصر تجميلية أو أيقونات قدرات.",
+    "nothingSelected": "لم يتم تحديد أي عناصر تجميلية أو أيقونات قدرات أو مؤثرات قدرات.",
     "preparingPack": "جارٍ تجهيز العناصر المخصصة وحزمة VPK...",
-    "buildingPack": "جارٍ بناء حزمة التعديلات ({{slots}} خانات تجميلية و{{icons}} أيقونات قدرات)...",
+    "buildingPack": "جارٍ بناء حزمة التعديلات ({{slots}} خانات تجميلية و{{icons}} أيقونات قدرات و{{effects}} مؤثرات قدرات)...",
     "zeroItemsMatched": "تنبيه: تمت مطابقة 0 عنصر مع مخطط اللعبة. يرجى اختيار عناصر صالحة.",
     "installedPack": "تم تثبيت حزمة التعديلات مع تعديل {{count}} كتلة عنصر.",
     "zeroItemsApplied": "تنبيه: تم تطبيق 0 عنصر",
@@ -593,7 +621,7 @@
     "equippedItem": "تم تجهيز {{item}} على {{hero}} [{{slot}}].",
     "resetSlot": "تمت إعادة {{hero}} [{{slot}}] إلى النموذج الرسمي.",
     "resetHeroSlots": "تمت إعادة الخانات النشطة لـ {{hero}} إلى الافتراضي.",
-    "clearedLoadout": "تم مسح {{slots}} خانة تجميلية و{{icons}} أيقونة قدرة.",
+    "clearedLoadout": "تم مسح {{slots}} خانة تجميلية و{{icons}} أيقونة قدرة و{{effects}} مؤثر قدرة.",
     "createdPreset": "تم إنشاء الإعداد المسبق «{{name}}».",
     "appliedPreset": "تم تطبيق الإعداد المسبق «{{name}}».",
     "deletedPreset": "تم حذف الإعداد المسبق.",

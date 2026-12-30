@@ -28,9 +28,10 @@ export const APP_CONFIG: AppConfig = {
   displayVersion: `v${pkg.version}`,
   tagline: pkg.tagline || 'Cosmetic Suite',
   description: pkg.description || 'Local Dota 2 cosmetic suite via VPK modding',
-  githubRepo: 'javadag/dota2-skinforge',
+  githubRepo: 'cemaj/dota2-skinforge',
   cdnUrl: 'https://dota2skinforge.space',
-  bugReportUrl: 'https://skinforge-bug-report.j-aghebati93.workers.dev'
+  // This fork ships its own releases and does not deploy the upstream bug-report Worker.
+  bugReportUrl: ''
 }
 
 const MOD_FOLDER_PATTERN = /^[A-Za-z0-9_-]{1,64}$/

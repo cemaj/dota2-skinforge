@@ -11,6 +11,8 @@ test('appConfig syncs seamlessly with package.json single source of truth', () =
   assert.equal(APP_CONFIG.modFolder, pkg.modFolder)
   assert.equal(APP_CONFIG.tagline, pkg.tagline)
   assert.equal(APP_CONFIG.description, pkg.description)
+  assert.equal(APP_CONFIG.githubRepo, 'cemaj/dota2-skinforge')
+  assert.equal(APP_CONFIG.bugReportUrl, '')
 })
 
 test('sanitizeModFolder rejects path traversal, reserved Dota dirs, and invalid characters', () => {

@@ -2,6 +2,7 @@ import { Check, Play, RefreshCw, RotateCcw, Search, Trash2 } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { countAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import { countAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import { countEquippedSlots } from '../../features/armory/state/loadoutSlots'
 import { computeLoadoutSignature } from '../../state/slices/loadoutSignature'
 import { useAppStore } from '../../state/useAppStore'
@@ -24,14 +25,15 @@ const Topbar = () => {
   const heroActiveStance = useAppStore((s) => s.heroActiveStance)
   const heroCustomizations = useAppStore((s) => s.heroCustomizations)
   const heroAbilityIcons = useAppStore((s) => s.heroAbilityIcons)
+  const heroAbilityEffects = useAppStore((s) => s.heroAbilityEffects)
   const lastAppliedSignature = useAppStore((s) => s.lastAppliedSignature)
   const setGlobalSearchOpen = useAppStore((s) => s.setGlobalSearchOpen)
 
   const totalEquipped = countEquippedSlots(heroSlots)
-  const totalChanges = totalEquipped + countAbilityIconOverrides(heroAbilityIcons)
+  const totalChanges = totalEquipped + countAbilityIconOverrides(heroAbilityIcons) + countAbilityEffectOverrides(heroAbilityEffects)
   const currentSignature = useMemo(
-    () => computeLoadoutSignature(heroSlots, heroActiveStance, heroCustomizations, heroAbilityIcons),
-    [heroSlots, heroActiveStance, heroCustomizations, heroAbilityIcons]
+    () => computeLoadoutSignature(heroSlots, heroActiveStance, heroCustomizations, heroAbilityIcons, heroAbilityEffects),
+    [heroSlots, heroActiveStance, heroCustomizations, heroAbilityIcons, heroAbilityEffects]
   )
   const hasUnappliedChanges =
     totalChanges > 0 && (!status?.installed || (lastAppliedSignature !== null && currentSignature !== lastAppliedSignature))

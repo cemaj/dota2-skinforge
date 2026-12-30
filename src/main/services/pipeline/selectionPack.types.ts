@@ -1,4 +1,5 @@
 import type { HeroAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import type { HeroAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import type { OverlaySummary, SkippedCosmeticSelection } from '../../../shared/ipc/payloads.types'
 
 export interface SelectionPick {
@@ -13,6 +14,7 @@ export interface BuildSelectionOptions {
   dotaGameDir: string
   picks: SelectionPick[]
   abilityIcons?: HeroAbilityIconOverrides
+  abilityEffects?: HeroAbilityEffectOverrides
   outDir?: string
   signal?: AbortSignal
 }

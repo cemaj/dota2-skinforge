@@ -126,8 +126,17 @@ test('downloadUpdate and installUpdate reject missing SHA-256 and untrusted down
   assert.equal(foreignRepoRes.ok, false)
   assert.match(foreignRepoRes.error || '', /untrusted update download URL/i)
 
-  const missingShaDownload = await downloadUpdate(
+  const upstreamRepoRes = await downloadUpdate(
     'https://github.com/javadag/dota2-skinforge/releases/download/v1.0.0/setup.exe',
+    'setup.exe',
+    undefined,
+    'a'.repeat(64)
+  )
+  assert.equal(upstreamRepoRes.ok, false)
+  assert.match(upstreamRepoRes.error || '', /untrusted update download URL/i)
+
+  const missingShaDownload = await downloadUpdate(
+    'https://github.com/cemaj/dota2-skinforge/releases/download/v1.0.0/setup.exe',
     'setup.exe'
   )
   assert.equal(missingShaDownload.ok, false)

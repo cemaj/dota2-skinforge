@@ -25,6 +25,7 @@ const CatalogSidebar = () => {
   const toggleFavoriteHero = useAppStore((s) => s.toggleFavoriteHero)
   const heroSlots = useAppStore((s) => s.heroSlots)
   const heroAbilityIcons = useAppStore((s) => s.heroAbilityIcons)
+  const heroAbilityEffects = useAppStore((s) => s.heroAbilityEffects)
 
   const query = normalizeSearchText(searchQuery)
   const favoriteSet = new Set(favoriteHeroes)
@@ -42,7 +43,8 @@ const CatalogSidebar = () => {
       if (equippedOnly) {
         const hasSlots = Object.keys(heroSlots[h.tag] || {}).length > 0
         const hasIcons = Object.keys(heroAbilityIcons[h.tag] || {}).length > 0
-        if (!hasSlots && !hasIcons) return []
+        const hasEffects = Object.keys(heroAbilityEffects[h.tag] || {}).length > 0
+        if (!hasSlots && !hasIcons && !hasEffects) return []
       }
       if (query) {
         const score = scoreCatalogEntry(h, query)
@@ -136,6 +138,7 @@ const CatalogSidebar = () => {
             isFavorite={favoriteSet.has(h.tag)}
             slotCount={Object.keys(heroSlots[h.tag] || {}).length}
             iconCount={Object.keys(heroAbilityIcons[h.tag] || {}).length}
+            effectCount={Object.keys(heroAbilityEffects[h.tag] || {}).length}
             onSelect={() => setSelectedHero(h)}
             onToggleFavorite={() => toggleFavoriteHero(h.tag)}
           />

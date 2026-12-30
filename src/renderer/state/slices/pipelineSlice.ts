@@ -1,6 +1,7 @@
 import type { StateCreator } from 'zustand'
 import { countEquippedSlots } from '../../features/armory/state/loadoutSlots'
 import { countAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import { countAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import type { PipelineStatus, StepProgress } from '../../../shared/ipc/payloads.types'
 import i18n from '../../i18n'
 import type { AppStoreState } from '../useAppStore'
@@ -73,7 +74,8 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
 
     const totalSelected = countEquippedSlots(equipped)
     const totalIcons = countAbilityIconOverrides(state.heroAbilityIcons)
-    if (totalSelected + totalIcons === 0) {
+    const totalEffects = countAbilityEffectOverrides(state.heroAbilityEffects)
+    if (totalSelected + totalIcons + totalEffects === 0) {
       state.addLog(i18n.t('logs.nothingSelected'), 'warn')
       await state.openAlert(i18n.t('dialogs.nothingSelectedTitle'), i18n.t('dialogs.nothingSelectedMessage'))
       return
@@ -81,10 +83,16 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
 
     clearProgressTimer()
     set({ isBusy: true, canCancel: true, progress: { step: 1, total: 8, message: i18n.t('logs.preparingPack') } })
-    state.addLog(i18n.t('logs.buildingPack', { slots: totalSelected, icons: totalIcons }), 'info')
+    state.addLog(i18n.t('logs.buildingPack', { slots: totalSelected, icons: totalIcons, effects: totalEffects }), 'info')
 
     try {
-      const res = await window.skinforge.installMods(state.dotaPath, equipped, state.heroCustomizations, state.heroAbilityIcons)
+      const res = await window.skinforge.installMods(
+        state.dotaPath,
+        equipped,
+        state.heroCustomizations,
+        state.heroAbilityIcons,
+        state.heroAbilityEffects
+      )
       if (res?.success) {
         const count = res.patchedCount || 0
         state.addLog(
@@ -111,7 +119,13 @@ export const createPipelineSlice: StateCreator<AppStoreState, [], [], PipelineSl
         for (const warning of res.report?.warnings ?? []) state.addLog(warning, 'warn')
 
         const status = await window.skinforge.checkStatus(state.dotaPath)
-        const sig = computeLoadoutSignature(state.heroSlots, state.heroActiveStance, state.heroCustomizations, state.heroAbilityIcons)
+        const sig = computeLoadoutSignature(
+          state.heroSlots,
+          state.heroActiveStance,
+          state.heroCustomizations,
+          state.heroAbilityIcons,
+          state.heroAbilityEffects
+        )
         writeJsonStorage(STORAGE_KEYS.lastAppliedSignature, sig)
         set({ status, patchAlertVisible: false, lastAppliedSignature: sig })
 

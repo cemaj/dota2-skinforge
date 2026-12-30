@@ -36,6 +36,15 @@ test('buildConfigBackup and parseConfigBackup roundtrip cleanly with accurate su
   assert.deepEqual(parsed.backup.settings, { autoDetect: true, modFolder: 'skinforge' })
 })
 
+test('config backup round-trips ability effect overrides', () => {
+  const effects = { 'drow ranger': { drow_ranger_wave_of_silence: '23697:1' } }
+  const backup = buildConfigBackup({ skinforge_ability_effects: effects }, undefined, '2026-12-26T00:00:00.000Z')
+  const parsed = parseConfigBackup(JSON.stringify(backup))
+  assert.equal(parsed.ok, true)
+  if (!parsed.ok) return
+  assert.deepEqual(parsed.backup.storage.skinforge_ability_effects, effects)
+})
+
 test('parseConfigBackup strips unknown storage keys and rejects invalid payloads', () => {
   const withExtra = JSON.stringify({
     app: 'dota2-skinforge',

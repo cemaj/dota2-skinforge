@@ -9,6 +9,13 @@ test('isNewerVersion accurately handles semver comparison and prereleases', () =
   assert.equal(isNewerVersion('1.4.0', '1.4.0'), false)
   // Prerelease comparison: stable release is newer than prerelease of same version
   assert.equal(isNewerVersion('1.4.0-beta.1', '1.4.0'), true)
+  // Fork build suffixes compare numerically
+  assert.equal(isNewerVersion('1.8.0-fork.1', '1.8.0-fork.2'), true)
+  assert.equal(isNewerVersion('1.8.0-fork.2', '1.8.0-fork.1'), false)
+  assert.equal(isNewerVersion('1.8.0-fork.1', '1.8.0-fork.1'), false)
+  assert.equal(isNewerVersion('1.7.13-fork.1', '1.8.0-fork.1'), true)
+  assert.equal(isNewerVersion('1.8.0-fork.1', '1.8.0'), true)
+  assert.equal(isNewerVersion('1.8.0', '1.8.0-fork.1'), false)
 })
 
 test('parseChecksums parses standard sha256sum output format', () => {

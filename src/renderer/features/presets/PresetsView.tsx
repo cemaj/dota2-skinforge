@@ -2,6 +2,7 @@ import { Check, Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { countEquippedSlots } from '../armory/state/loadoutSlots'
 import { countAbilityIconOverrides } from '../../../shared/armory/abilityIcons'
+import { countAbilityEffectOverrides } from '../../../shared/armory/abilityEffects'
 import Button from '../../components/ui/Button'
 import { useAppStore } from '../../state/useAppStore'
 
@@ -35,9 +36,13 @@ const PresetsView = () => {
             const activeIconHeroes = Object.entries(preset.abilityIcons ?? {})
               .filter(([, icons]) => icons && Object.keys(icons).length > 0)
               .map(([hero]) => hero)
-            const heroCount = new Set([...activeSlotHeroes, ...activeIconHeroes]).size
+            const activeEffectHeroes = Object.entries(preset.abilityEffects ?? {})
+              .filter(([, effects]) => effects && Object.keys(effects).length > 0)
+              .map(([hero]) => hero)
+            const heroCount = new Set([...activeSlotHeroes, ...activeIconHeroes, ...activeEffectHeroes]).size
             const totalSlots = countEquippedSlots(preset.heroSlots)
             const totalIcons = countAbilityIconOverrides(preset.abilityIcons ?? {})
+            const totalEffects = countAbilityEffectOverrides(preset.abilityEffects ?? {})
 
             return (
               <div
@@ -52,6 +57,7 @@ const PresetsView = () => {
                     <span>
                       {t('presets.summaryHeroes', { count: heroCount })} · {t('presets.summarySlots', { count: totalSlots })}
                       {totalIcons > 0 && ` · ${t('presets.summaryIcons', { count: totalIcons })}`}
+                      {totalEffects > 0 && ` · ${t('presets.summaryEffects', { count: totalEffects })}`}
                     </span>
                   </div>
                 </div>
